@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hermes system at a glance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · Diagram Design</p>
+    <h1>Hermes system at a glance</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-simple-title architecture-simple-desc">
+        <title id="architecture-simple-title">Hermes system at a glance</title>
+        <desc id="architecture-simple-desc">Your Mac, the rented VPS and outside services: chats and photos are uploaded to the dashboard, saved to the VPS vault, synced to the Mac, and read by Hermes, which talks to Telegram and Anthropic.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+          <marker id="arrow-rev" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-rev-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Zones (drawn before arrows and nodes) -->
+        <rect x="24" y="80" width="216" height="450" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="40" y="84" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="72" y="93" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">YOUR MAC</text>
+
+        <rect x="270" y="80" width="460" height="450" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="292" y="84" width="150" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="367" y="93" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">RENTED VPS · DOCKER</text>
+
+        <rect x="754" y="80" width="182" height="450" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="770" y="84" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="820" y="93" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">OUTSIDE SERVICES</text>
+
+        <!-- Arrows first (behind boxes) -->
+        <!-- You -> Dashboard: upload -->
+        <path d="M 216,162 H 290" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- You -> Telegram: commands -->
+        <path d="M 128,130 V 58 Q 128,44 142,44 H 831 Q 845,44 845,58 V 130" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+        <!-- Mac vault <-> VPS vault: Syncthing -->
+        <path d="M 216,422 H 244 Q 252,422 252,414 V 290 Q 252,282 260,282 H 290" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-start="url(#arrow-rev)" marker-end="url(#arrow)"/>
+        <!-- Dashboard -> VPS vault: dedupe and save -->
+        <path d="M 370,194 V 250" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Cron -> VPS vault: reports -->
+        <path d="M 370,390 V 314" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- VPS vault <-> Hermes: read and write -->
+        <path d="M 450,282 H 540" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-start="url(#arrow-rev)" marker-end="url(#arrow)"/>
+        <!-- Hermes <-> Honcho: memory -->
+        <path d="M 620,314 V 390" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-start="url(#arrow-rev)" marker-end="url(#arrow)"/>
+        <!-- Hermes <-> Telegram: chat -->
+        <path d="M 620,250 V 170 Q 620,162 628,162 H 774" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-start="url(#arrow-rev-link)" marker-end="url(#arrow-link)"/>
+        <!-- Hermes -> Anthropic: selected lines -->
+        <path d="M 700,282 H 774" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+        <!-- Arrow labels (opaque masks) -->
+        <rect x="231" y="142" width="44" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="253" y="151" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">UPLOAD</text>
+
+        <rect x="560" y="26" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="590" y="35" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">COMMANDS</text>
+
+        <rect x="216" y="340" width="28" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="230" y="349" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SYNC</text>
+
+        <rect x="378" y="214" width="50" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="403" y="223" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">DEDUPE</text>
+
+        <rect x="378" y="340" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="406" y="349" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">REPORTS</text>
+
+        <rect x="457" y="262" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="495" y="271" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">READ/WRITE</text>
+
+        <rect x="628" y="340" width="52" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="654" y="349" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">MEMORY</text>
+
+        <rect x="678" y="142" width="36" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="696" y="151" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">CHAT</text>
+
+        <rect x="716" y="262" width="44" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="738" y="271" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">ANALYZE</text>
+
+        <!-- Node: You (input) -->
+        <rect x="40" y="130" width="176" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="130" width="176" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="128" y="158" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">You</text>
+        <text x="128" y="174" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">export · upload · read</text>
+
+        <!-- Node: Obsidian vault on Mac (store) -->
+        <rect x="40" y="390" width="176" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="390" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="128" y="418" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Obsidian vault</text>
+        <text x="128" y="434" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Mac copy · synced</text>
+
+        <!-- Node: Dashboard (backend) -->
+        <rect x="290" y="130" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="290" y="130" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="370" y="158" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Dashboard</text>
+        <text x="370" y="174" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">upload · dedupe (to build)</text>
+
+        <!-- Node: VPS vault (focal) -->
+        <rect x="290" y="250" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="290" y="250" width="160" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="370" y="278" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">VPS vault</text>
+        <text x="370" y="294" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">source of truth</text>
+
+        <!-- Node: Cron (backend) -->
+        <rect x="290" y="390" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="290" y="390" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="370" y="418" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Cron jobs</text>
+        <text x="370" y="434" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">reminders · reports</text>
+
+        <!-- Node: Hermes (focal) -->
+        <rect x="540" y="250" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="540" y="250" width="160" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="620" y="278" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Hermes</text>
+        <text x="620" y="294" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">dr. Love · Mr. Analytics</text>
+
+        <!-- Node: Honcho (backend) -->
+        <rect x="540" y="390" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="540" y="390" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="620" y="418" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Honcho</text>
+        <text x="620" y="434" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">memory · from vault</text>
+
+        <!-- Node: Telegram (external) -->
+        <rect x="774" y="130" width="142" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="774" y="130" width="142" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="845" y="158" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Telegram</text>
+        <text x="845" y="174" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">private, only you</text>
+
+        <!-- Node: Anthropic API (external) -->
+        <rect x="774" y="250" width="142" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="774" y="250" width="142" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="845" y="278" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Anthropic API</text>
+        <text x="845" y="294" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">selected lines only</text>
+
+        <!-- Legend strip -->
+        <line x1="24" y1="548" x2="936" y2="548" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="24" y="558" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="44" y="567" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Focal: source of truth, agent</text>
+
+        <rect x="270" y="558" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="290" y="567" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Service</text>
+
+        <rect x="390" y="558" width="14" height="10" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="410" y="567" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">External</text>
+
+        <rect x="500" y="558" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="520" y="567" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Your Mac store</text>
+
+        <line x1="640" y1="563" x2="668" y2="563" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="676" y="567" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Data or control flow</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
