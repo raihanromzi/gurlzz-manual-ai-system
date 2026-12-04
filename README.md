@@ -1,0 +1,49 @@
+# Hermes: personal assistant system
+
+A private, single-user assistant. It runs on a rented VPS as a Docker agent called Hermes, with an Obsidian vault as the source of truth, a dashboard for uploads and reports, and Telegram for commands and reminders.
+
+The repository currently holds the approved design and the implementation plan. **There is no application code yet.**
+
+## Status
+
+| Area | State |
+| --- | --- |
+| Architecture | Approved. See [docs/architecture.md](docs/architecture.md) |
+| Diagram | See [docs/architecture-diagram.html](docs/architecture-diagram.html) |
+| Implementation plan | Drafted, not yet approved. See [tasks/plan.md](tasks/plan.md) |
+| Task checklist | All tasks pending. See [tasks/todo.md](tasks/todo.md) |
+| Code, build, tests | Not started. No commands are configured |
+
+## How it fits together
+
+- **VPS vault:** the source of truth. Hermes can read and write only this vault.
+- **Obsidian vault on your Mac:** a copy kept in sync by Syncthing over Tailscale.
+- **Dashboard:** on the VPS, behind Tailscale and a login. Used for chat uploads, the diary template, photo uploads, and read-only views and reports.
+- **Hermes:** the agent. It runs two personas and is the only component that calls the Anthropic API.
+- **Honcho:** derived memory, self-hosted and rebuildable from the vault. Its model calls go through Hermes.
+- **Telegram:** a private bot for commands, summaries and the nightly diary reminder.
+
+For the full design, read [docs/architecture.md](docs/architecture.md).
+
+## Getting started
+
+There is nothing to run yet. The first implementation tasks are in [tasks/todo.md](tasks/todo.md):
+
+1. Record the implementation decisions.
+2. Prove the Honcho model route with synthetic data.
+3. Create a runnable skeleton and document its commands here.
+
+Until the plan is approved, use only synthetic data. The plan does not allow real private data until the deletion, consent and provider-retention checks are done.
+
+## Working in this repo
+
+- Read [AGENTS.md](AGENTS.md) first. It holds the project rules and boundaries. `CLAUDE.md` and `AGENT.md` are symlinks to it.
+- Read [tasks/plan.md](tasks/plan.md) and [tasks/todo.md](tasks/todo.md) before starting implementation.
+- Do not start implementation until the plan is approved.
+- Keep the approved architecture in `docs/` unchanged unless the change is explicitly requested. Record any conflict you find and propose the change first.
+- Never commit secrets, real chat exports, diary entries, photos, or generated private reports.
+- Use synthetic fixtures for development and tests.
+
+## Contributing
+
+Propose changes in an issue or pull request. Changes to the architecture need a reviewed decision recorded in `docs/` before any code depends on them.
