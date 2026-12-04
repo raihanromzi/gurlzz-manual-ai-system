@@ -1,5 +1,9 @@
 # Hermes: personal assistant system
 
+<p align="center">
+  <img src="docs/girl.svg" alt="An ASCII girl whose eyes blink and whose hair sways" width="284">
+</p>
+
 A private, single-user assistant. It runs on a rented VPS as a Docker agent called Hermes, with an Obsidian vault as the source of truth, a dashboard for uploads and reports, and Telegram for commands and reminders.
 
 The repository currently holds the approved design and the implementation plan. **There is no application code yet.**
