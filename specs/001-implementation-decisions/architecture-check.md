@@ -88,3 +88,14 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
   stable tailnet name, and set up and test a recovery method (for example, a second passkey kept
   on another device, or printed recovery codes stored outside the vault).
 - **Owner status**: open
+
+### F-6: The Honcho plugin's default server is an external host
+
+- **Decision affected**: Task 2 (Honcho model route) and Task 13 (persona scopes)
+- **Architecture section**: `docs/architecture.md`, "Honcho is derived and self-hosted"; "Keep services private"
+- **Finding**: the Hermes Honcho plugin (`hermes-plugin-honcho` 1.2.0, pinned 894b8832) sends conversation turns, derived conclusions and peer/session ids to `api.honcho.dev` unless `HONCHO_BASE_URL` (or its `base_url` setting) points elsewhere. It also sends `X-Honcho-Host`, `X-Honcho-Plugin` and `X-Honcho-Agent-Model` headers.
+- **Local handling (2026-12-06)**: `HONCHO_BASE_URL` is `http://api:8000`. The Hermes container is on the internal network. A direct connection test to `api.honcho.dev` and `github.com` fails with a name-resolution error. Synthetic chat turns reach the local Honcho database.
+- **Also found**: the plugin's install step and its enable step both need GitHub or PyPI access from the container, which the isolation blocks. `honcho-ai` 2.11.0 is installed through a pinned, checksum-checked image layer instead. The enable step is recorded in `config.yaml`, not through Hermes's own transaction.
+- **Still to do**: confirm that production sets `HONCHO_BASE_URL` to the self-hosted server before any real data, and test that a missing value fails closed rather than falling back to the default host.
+- **Owner status**: open
+

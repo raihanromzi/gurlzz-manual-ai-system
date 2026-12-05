@@ -42,18 +42,23 @@ x-honcho-env: &honcho-env
   DIALECTIC_LEVELS__minimal__MODEL_CONFIG__TRANSPORT: openai
   DIALECTIC_LEVELS__minimal__MODEL_CONFIG__MODEL: mock-model
   DIALECTIC_LEVELS__minimal__MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
+  DIALECTIC_LEVELS__minimal__MODEL_CONFIG__OVERRIDES__API_KEY_ENV: HERMES_API_KEY
   DIALECTIC_LEVELS__low__MODEL_CONFIG__TRANSPORT: openai
   DIALECTIC_LEVELS__low__MODEL_CONFIG__MODEL: mock-model
   DIALECTIC_LEVELS__low__MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
+  DIALECTIC_LEVELS__low__MODEL_CONFIG__OVERRIDES__API_KEY_ENV: HERMES_API_KEY
   DIALECTIC_LEVELS__medium__MODEL_CONFIG__TRANSPORT: openai
   DIALECTIC_LEVELS__medium__MODEL_CONFIG__MODEL: mock-model
   DIALECTIC_LEVELS__medium__MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
+  DIALECTIC_LEVELS__medium__MODEL_CONFIG__OVERRIDES__API_KEY_ENV: HERMES_API_KEY
   DIALECTIC_LEVELS__high__MODEL_CONFIG__TRANSPORT: openai
   DIALECTIC_LEVELS__high__MODEL_CONFIG__MODEL: mock-model
   DIALECTIC_LEVELS__high__MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
+  DIALECTIC_LEVELS__high__MODEL_CONFIG__OVERRIDES__API_KEY_ENV: HERMES_API_KEY
   DIALECTIC_LEVELS__max__MODEL_CONFIG__TRANSPORT: openai
   DIALECTIC_LEVELS__max__MODEL_CONFIG__MODEL: mock-model
   DIALECTIC_LEVELS__max__MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
+  DIALECTIC_LEVELS__max__MODEL_CONFIG__OVERRIDES__API_KEY_ENV: HERMES_API_KEY
 
 services:
   api:
@@ -90,13 +95,16 @@ services:
     restart: unless-stopped
 
   hermes:
-    image: nousresearch/hermes-agent:latest
+    build: ./hermes-honcho
+    image: local-hermes-honcho
     command: ["gateway", "run"]
     environment:
       API_SERVER_ENABLED: "true"
       API_SERVER_HOST: 0.0.0.0
       API_SERVER_KEY: local-hermes-key-not-real
       MOCK_PROVIDER_KEY: local-mock-key-not-real
+      HONCHO_BASE_URL: http://api:8000
+      HONCHO_API_KEY: local-honcho-key-not-real
     volumes:
       - hermes-data:/opt/data
     depends_on:
