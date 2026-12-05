@@ -66,7 +66,7 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Migration test (2026-12-06, local stack only, synthetic data)**: `EMBEDDING_VECTOR_DIMENSIONS` set to 384 in `docker/local/docker-compose.yml`. `scripts/configure_embeddings.py --yes` moved both vector columns to `vector(384)`. After restart, `/health` returned ok, stored embeddings are 384-dimensional, and the proof script's embedding calls reached the mock. The migration works, but it is only a local test. Production still needs a decision on the embedding model and its output size.
 - **Route note**: the first rerun failed because the `down -v` reset also deleted the Hermes config copy. Restoring it with `docker compose cp` fixed Hermes. Mock chat replies (`{}`) are not valid representation output, so the deriver still logs structured-output failures. This is a mock limit, not a route failure.
 - **Still to do**: choose the real local embedding model and its output size (384 or 1536), then ask the owner to approve the model download (name, source, size).
-- **Owner status (2026-12-06)**: decided: local embeddings, 384 dimensions (see [decisions.md](decisions.md), section 6). Model choice open; the model must output 384 values and needs the owner's approval before download.
+- **Owner status (2026-12-06)**: decided: local embeddings, 384 dimensions (see [decisions.md](decisions.md), section 6). Model: all-MiniLM-L6-v2 (Apache-2.0, 384 outputs), downloaded locally on 2026-12-06 and git-ignored. Still open: the embedding wrapper that serves it to Honcho.
 
 ### F-5: Hermes API server can run agent work with the unsandboxed local terminal
 

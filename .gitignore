@@ -35,3 +35,6 @@ feature.json
 docker/local/logs/
 docker/local/tiktoken-cache/
 __pycache__/
+
+# Local embedding model weights (downloaded, not committed)
+docker/local/embedding-model/
