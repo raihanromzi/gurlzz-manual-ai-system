@@ -1,0 +1,47 @@
+# Architecture Check
+
+**Feature**: [spec.md](spec.md) | **Decisions**: [decisions.md](decisions.md) | **Date**: 2026-12-05
+
+Each decision is checked against the approved architecture in
+[docs/architecture.md](../../docs/architecture.md) and [docs/architecture-diagram.html](../../docs/architecture-diagram.html).
+Conflicts are recorded as findings. The approved architecture is not changed.
+
+## Check table
+
+| Choice | Check | Result |
+| --- | --- | --- |
+| SvelteKit + Svelte 5 + adapter-node | The dashboard runs on the VPS behind Tailscale and login. The Node server must bind to a private address, with no public port (constitution, principle II). | Pass, conditional. See F-1. |
+| shadcn-svelte | Component source is copied into the repository. No external UI service receives data. | Pass |
+| Chat import as a write path | The dashboard upload is the only import write path (`docs/architecture.md`, "Dashboard chat upload"). Validation and deduplication by hash run before any vault write. See below. | Pass for the design. Implemented in task 9. |
+| Remote functions (experimental) | Would add a new server call surface beyond load functions and form actions. | Not selected. See below. |
+
+## Chat-import write exception
+
+The architecture makes the dashboard the one place chat exports enter the vault. This is the
+explicit write exception to the read-only dashboard. Bounding it:
+
+- Only text exports are accepted, uploaded by hand in the dashboard.
+- Each message is hashed, and duplicates are removed before anything is written.
+- The raw upload is kept, as the architecture requires.
+- Imported content is treated as data, never as instructions (constitution, principle IV).
+
+The validation and deduplication rules are implemented and tested in task 9. This check only
+confirms that the design keeps the exception bounded.
+
+## Remote functions (not selected)
+
+SvelteKit's remote functions are experimental and opt-in. They would add a server call surface
+beyond load functions and form actions. Load functions and form actions cover the dashboard's needs,
+so remote functions are not selected. See [research.md](research.md), Decision 1.
+
+## Findings
+
+### F-1: Bind address for the dashboard server
+
+- **Decision affected**: 1. Dashboard framework
+- **Architecture section**: `docs/architecture.md`, "Security": no public ports for the dashboard
+- **Conflict**: the bind address of the SvelteKit Node server is not yet verified. A server bound
+  to all interfaces would expose the dashboard outside the tailnet.
+- **Proposed change**: none to the architecture. Verify the bind address during task 4 (secure
+  private access), and add a test that checks the server is not reachable from outside Tailscale.
+- **Owner status**: open

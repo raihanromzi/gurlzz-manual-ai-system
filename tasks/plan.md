@@ -31,7 +31,8 @@ OpenUI Gateway is a hosted inference option, not an approved data route in the c
 | Scores overstate inference or leak private coaching | Label uncertainty, provenance and audience separation; test report content with fixtures. |
 
 ## Open decisions before affected work
-1. Which language, dashboard framework, authentication method and VPS/OS? Select in task 1; no stack is implied by the diagrams.
+Status of the task 1 decisions (selected and unresolved, with dependencies) is recorded in `specs/001-implementation-decisions/decisions.md`.
+1. Which language, dashboard framework, authentication method and VPS/OS? Select in task 1; no stack is implied by the diagrams. Dashboard framework is selected (SvelteKit + Svelte 5 + shadcn-svelte); the other four remain open.
 2. Which WhatsApp export variants, locale/timezone, identity matching and exact duplicate rules? Decide before task 9, including collisions and re-exports.
 3. What are the exact metric definitions, scale, evidence, report layout and reminder times? Define before tasks 15–19; never infer ground truth from a score.
 4. What are backup locations, encryption/key custody, snapshot access and deletion procedure for immutable copies? Decide before task 6; reconcile deletion promises with technical limits.
