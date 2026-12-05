@@ -34,3 +34,4 @@ reports/
 feature.json
 docker/local/logs/
 docker/local/tiktoken-cache/
+__pycache__/
