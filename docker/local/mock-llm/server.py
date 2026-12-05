@@ -30,6 +30,23 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _sse(self, model):
+        """Stream one assistant message as OpenAI-style server-sent events."""
+        created = int(time.time())
+        chunks = [
+            {"id": "mock-chat-1", "object": "chat.completion.chunk", "created": created, "model": model,
+             "choices": [{"index": 0, "delta": {"role": "assistant", "content": "{}"}, "finish_reason": None}]},
+            {"id": "mock-chat-1", "object": "chat.completion.chunk", "created": created, "model": model,
+             "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+        ]
+        body = "".join(f"data: {json.dumps(c)}\n\n" for c in chunks) + "data: [DONE]\n\n"
+        raw = body.encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
     def do_GET(self):
         if self.path == "/health":
             return self._json(200, {"status": "ok"})
@@ -45,8 +62,11 @@ class Handler(BaseHTTPRequestHandler):
         model = data.get("model", "")
         preview = json.dumps(data.get("messages", data.get("input", "")))[:200]
         log({"method": "POST", "path": self.path, "model": model, "bytes": length,
-             "input_preview": preview, "auth": bool(self.headers.get("Authorization"))})
+             "input_preview": preview, "auth": bool(self.headers.get("Authorization")),
+             "client": self.client_address[0]})
 
+        if self.path == "/v1/chat/completions" and data.get("stream"):
+            return self._sse(model)
         if self.path == "/v1/chat/completions":
             return self._json(200, {
                 "id": "mock-chat-1", "object": "chat.completion", "created": int(time.time()),

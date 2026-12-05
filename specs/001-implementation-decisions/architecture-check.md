@@ -55,6 +55,24 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Proposed change**: before the VPS build, bake the two files into the Honcho image at build time, or record the host as an approved build-time-only source. No change to the architecture doc is needed.
 - **Owner status**: open
 
+### F-4: Honcho embeddings need a provider outside the Hermes route
+
+- **Decision affected**: Task 2 (Honcho model route)
+- **Architecture section**: `docs/architecture.md`, "Hermes is the only intended Anthropic caller"
+- **Conflict**: Honcho calls an embeddings endpoint (default `text-embedding-3-small`, an OpenAI model). Hermes exposes no embeddings route, and Anthropic has no embeddings API. So embedding requests would reach a second provider, and the design names none.
+- **Local handling**: embeddings go from the Honcho API straight to the mock. Chat goes through Hermes. This is not the production route.
+- **Proposed change**: choose an embedding provider and record it as an architecture decision. Options: a local embedding model (no outbound call), or an approved hosted embeddings service with its own consent and retention review.
+- **Owner status**: open
+
+### F-5: Hermes API server can run agent work with the unsandboxed local terminal
+
+- **Decision affected**: Task 2 (Hermes configuration)
+- **Architecture section**: `docs/architecture.md`, "Hermes can read and write only the vault"
+- **Conflict**: with the default config, the Hermes API server is reachable on the network and dispatches agent work to the local, unsandboxed terminal. Hermes logs a warning about this.
+- **Local handling**: `platform_toolsets.api_server: []` in `docker/local/hermes/config.yaml`. Chat completions still work; the warning remains because the terminal backend is still `local`.
+- **Proposed change**: confirm by a test that tool calls through the API have no effect. Then either set a sandboxed terminal backend or keep the empty toolset and firewall the port. Do this before the VPS build.
+- **Owner status**: open until tested
+
 ### F-2: Passkey login needs HTTPS and a recovery method
 
 - **Decision affected**: 4. Authentication approach

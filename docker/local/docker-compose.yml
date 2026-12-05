@@ -16,39 +16,44 @@ x-honcho-env: &honcho-env
   DERIVER_REPRESENTATION_BATCH_MAX_AGE_SECONDS: "0"
   DERIVER_REPRESENTATION_BATCH_WORK_UNIT_TARGET_TOKENS: "0"
   LLM_OPENAI_API_KEY: local-mock-key-not-real
+  HERMES_API_KEY: local-hermes-key-not-real
   # Point every LLM-backed module at the mock (one base URL per module).
   DERIVER_MODEL_CONFIG__TRANSPORT: openai
   DERIVER_MODEL_CONFIG__MODEL: mock-model
-  DERIVER_MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DERIVER_MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
+  DERIVER_MODEL_CONFIG__OVERRIDES__API_KEY_ENV: HERMES_API_KEY
   DERIVER_MODEL_CONFIG__STRUCTURED_OUTPUT_MODE: json_object
   SUMMARY_MODEL_CONFIG__TRANSPORT: openai
   SUMMARY_MODEL_CONFIG__MODEL: mock-model
-  SUMMARY_MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  SUMMARY_MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
+  SUMMARY_MODEL_CONFIG__OVERRIDES__API_KEY_ENV: HERMES_API_KEY
   DREAM_DEDUCTION_MODEL_CONFIG__TRANSPORT: openai
   DREAM_DEDUCTION_MODEL_CONFIG__MODEL: mock-model
-  DREAM_DEDUCTION_MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DREAM_DEDUCTION_MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
+  DREAM_DEDUCTION_MODEL_CONFIG__OVERRIDES__API_KEY_ENV: HERMES_API_KEY
   DREAM_INDUCTION_MODEL_CONFIG__TRANSPORT: openai
   DREAM_INDUCTION_MODEL_CONFIG__MODEL: mock-model
-  DREAM_INDUCTION_MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DREAM_INDUCTION_MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
+  DREAM_INDUCTION_MODEL_CONFIG__OVERRIDES__API_KEY_ENV: HERMES_API_KEY
   EMBEDDING_MODEL_CONFIG__TRANSPORT: openai
   EMBEDDING_MODEL_CONFIG__MODEL: mock-embedding
   EMBEDDING_MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
   EMBEDDING_VECTOR_DIMENSIONS: "1536"
   DIALECTIC_LEVELS__minimal__MODEL_CONFIG__TRANSPORT: openai
   DIALECTIC_LEVELS__minimal__MODEL_CONFIG__MODEL: mock-model
-  DIALECTIC_LEVELS__minimal__MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DIALECTIC_LEVELS__minimal__MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
   DIALECTIC_LEVELS__low__MODEL_CONFIG__TRANSPORT: openai
   DIALECTIC_LEVELS__low__MODEL_CONFIG__MODEL: mock-model
-  DIALECTIC_LEVELS__low__MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DIALECTIC_LEVELS__low__MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
   DIALECTIC_LEVELS__medium__MODEL_CONFIG__TRANSPORT: openai
   DIALECTIC_LEVELS__medium__MODEL_CONFIG__MODEL: mock-model
-  DIALECTIC_LEVELS__medium__MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DIALECTIC_LEVELS__medium__MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
   DIALECTIC_LEVELS__high__MODEL_CONFIG__TRANSPORT: openai
   DIALECTIC_LEVELS__high__MODEL_CONFIG__MODEL: mock-model
-  DIALECTIC_LEVELS__high__MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DIALECTIC_LEVELS__high__MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
   DIALECTIC_LEVELS__max__MODEL_CONFIG__TRANSPORT: openai
   DIALECTIC_LEVELS__max__MODEL_CONFIG__MODEL: mock-model
-  DIALECTIC_LEVELS__max__MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DIALECTIC_LEVELS__max__MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
 
 services:
   api:
@@ -79,6 +84,21 @@ services:
       mock-llm: { condition: service_healthy }
     volumes:
       - ./tiktoken-cache:/tiktoken-cache:ro
+    networks: [backend]
+    restart: unless-stopped
+
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    command: ["gateway", "run"]
+    environment:
+      API_SERVER_ENABLED: "true"
+      API_SERVER_HOST: 0.0.0.0
+      API_SERVER_KEY: local-hermes-key-not-real
+      MOCK_PROVIDER_KEY: local-mock-key-not-real
+    volumes:
+      - hermes-data:/opt/data
+    depends_on:
+      mock-llm: { condition: service_healthy }
     networks: [backend]
     restart: unless-stopped
 
@@ -125,3 +145,4 @@ networks:
 
 volumes:
   pgdata:
+  hermes-data:

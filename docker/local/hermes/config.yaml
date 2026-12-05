@@ -1,0 +1,13 @@
+# Hermes config for the local route proof. No secret values here.
+# The provider is a custom OpenAI-compatible endpoint: the local mock stands in
+# for Anthropic. The key is read from the env var named in key_env.
+model:
+  default: mock-model
+  provider: custom
+  base_url: http://mock-llm:8080/v1
+  key_env: MOCK_PROVIDER_KEY
+
+# No tools on the API endpoint: the default gives agent work the local,
+# unsandboxed terminal. Chat completions need no tools.
+platform_toolsets:
+  api_server: []
