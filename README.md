@@ -16,7 +16,7 @@ The repository currently holds the approved design and the implementation plan. 
 | Diagram | See [docs/architecture-diagram.html](docs/architecture-diagram.html) |
 | Implementation plan | Approved by the owner on 2026-12-05. See [tasks/plan.md](tasks/plan.md) |
 | Task 1: decisions | In progress. Settled: TypeScript, SvelteKit + Svelte 5 + shadcn-svelte, Ubuntu 24.04 LTS, passkey login, JSON fixtures. Open: VPS provider. See [decisions](specs/001-implementation-decisions/decisions.md) |
-| Task 2: Honcho route | Partly proven locally: Honcho → Hermes → mock for chat. Embeddings and the Honcho plugin still open. See [tasks/todo.md](tasks/todo.md) and [architecture-check.md](specs/001-implementation-decisions/architecture-check.md) |
+| Task 2: Honcho route | Partly proven locally: Honcho → Hermes → mock for chat, and Honcho → local embedder (all-MiniLM-L6-v2, 384 dimensions) for embeddings. The Honcho plugin is still open. See [tasks/todo.md](tasks/todo.md) and [architecture-check.md](specs/001-implementation-decisions/architecture-check.md) |
 | Tasks 4–20 | Not started. See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](DESIGN.md) |
 | CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |
