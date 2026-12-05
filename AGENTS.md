@@ -37,6 +37,15 @@ Node 24+ and npm are required on the host, or use the Docker harness. Run from t
 - Project skills live in `.gemini/skills/`. `.claude/skills` is a symlink to that folder.
 - This file is the single source of agent instructions. `CLAUDE.md` and `AGENT.md` are symlinks to it; edit only this file.
 
+## Engineering skills (apply to all code and feature work)
+These are the owner's installed skills. Apply them to every code change, feature, and plan so the output follows senior-engineer practice and stays token-efficient. They are global plugins, not copies in this repo.
+- `/karpathy-guidelines` (andrej-karpathy-skills:karpathy-guidelines): make surgical changes, surface assumptions, and define verifiable success criteria before coding.
+- `/ponytail`: keep the scope tight and the output lean.
+- `/superpowers` (brainstorming, writing-plans, test-driven-development, verification-before-completion): design before building, plan before editing, and verify before claiming done.
+- `/mattpocock-skills` (tdd, diagnosing-bugs, codebase-design, code-review): test-first changes, systematic debugging, and clear module boundaries.
+- `/ecc` (for example `ecc:code-reviewer`, `ecc:security-review`, `ecc:verification-loop`): review, security, and verification passes before a change is committed.
+- If a skill conflicts with a rule in this file, this file wins. Note the conflict in the reply.
+
 ## Frontend (dashboard)
 - Stack, chosen by the owner for speed: SvelteKit + Svelte 5 + shadcn-svelte, with Tailwind CSS. Recorded in `specs/001-implementation-decisions/`.
 - Read `DESIGN.md` before writing or changing any UI. Its "Project Rules" section sets the shadcn components, 0px corners, Binance tokens, and the required skills (`/frontend:frontend`, `shadcn`, `/unslop-ui`).
