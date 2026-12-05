@@ -61,3 +61,12 @@ Entries are never deleted.
 - **Choice**: JSON
 - **Reason**: The owner chose it. JSON is easy to validate in tests and easy to generate with scripts.
 - **Architecture requirement satisfied**: fixtures must be synthetic (constitution, principle V). JSON fixtures can hold only synthetic values by design of the fixture generator, which is verified in task 3.
+
+---
+
+## 6. Embedding vector size
+
+- **Status**: selected for the local stack (2026-12-06); production size follows the same choice
+- **Choice**: 384 dimensions. Honcho's embedding column is migrated from `vector(1536)` to `vector(384)` with `scripts/configure_embeddings.py`.
+- **Reason**: The owner chose it. A 384-value local model runs in less memory and faster than a 1536-value model. The migration was tested on the local stack (see [architecture-check.md](architecture-check.md), finding F-4).
+- **Still open**: the embedding model itself. It must output exactly 384 values. Its name, source and size need the owner's approval before download.
