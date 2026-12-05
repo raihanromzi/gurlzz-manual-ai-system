@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-05
 
-**Status**: Draft
+**Status**: Complete (2026-12-05). Tasks T001–T017 done. Language, OS, authentication, and fixture format settled; VPS provider open.
 
 **Input**: User description: "Record implementation decisions (tasks/todo.md, Task 1): select language, dashboard framework, VPS/OS, authentication approach, and fixture format; record reasons and unresolved dependencies; review decisions against docs/architecture.md, including the import-write exception."
 

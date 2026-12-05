@@ -18,6 +18,7 @@
 - Follow the task dependencies and checkpoints in `tasks/plan.md`. Do not start implementation until the user has approved the plan.
 - Use synthetic fixtures for development and tests. Exercise behavior and privacy boundaries; report checks that could not run.
 - Preserve the approved architecture documents in `docs/` unless explicitly asked to change them. Record incompatible findings and propose changes before assuming an alternative.
+- Document status: after any change, addition, or deletion of a project file, update every doc that states status or references it (`README.md` status table, `tasks/todo.md` status line and task checkboxes, `specs/*/spec.md` Status line, and `AGENTS.md` itself), then check that every link still resolves. Do not delete a doc without the owner's confirmation.
 - Commit messages MUST follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `<type>[optional scope]: <description>`, with an optional body and footers. Use a common type such as `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`, `perf`, or `style`. Mark breaking changes with `!` after the type or a `BREAKING CHANGE:` footer.
 - Project skills live in `.gemini/skills/`. `.claude/skills` is a symlink to that folder.
 - This file is the single source of agent instructions. `CLAUDE.md` and `AGENT.md` are symlinks to it; edit only this file.

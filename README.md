@@ -14,9 +14,11 @@ The repository currently holds the approved design and the implementation plan. 
 | --- | --- |
 | Architecture | Approved. See [docs/architecture.md](docs/architecture.md) |
 | Diagram | See [docs/architecture-diagram.html](docs/architecture-diagram.html) |
-| Implementation plan | Drafted, not yet approved. See [tasks/plan.md](tasks/plan.md) |
-| Task checklist | All tasks pending. See [tasks/todo.md](tasks/todo.md) |
-| Code, build, tests | Not started. No commands are configured |
+| Implementation plan | Approved by the owner on 2026-12-05. See [tasks/plan.md](tasks/plan.md) |
+| Task 1: decisions | In progress. Settled: TypeScript, SvelteKit + Svelte 5 + shadcn-svelte, Ubuntu 24.04 LTS, passkey login, JSON fixtures. Open: VPS provider. See [decisions](specs/001-implementation-decisions/decisions.md) |
+| Tasks 2–20 | Not started. See [tasks/todo.md](tasks/todo.md) |
+| Design system | Binance reference and dashboard rules. See [DESIGN.md](DESIGN.md) |
+| Code, build, tests | Not started. Docker is available locally; no harness yet |
 
 ## How it fits together
 
@@ -31,19 +33,19 @@ For the full design, read [docs/architecture.md](docs/architecture.md).
 
 ## Getting started
 
-There is nothing to run yet. The first implementation tasks are in [tasks/todo.md](tasks/todo.md):
+There is nothing to run yet. The next implementation tasks are in [tasks/todo.md](tasks/todo.md):
 
-1. Record the implementation decisions.
+1. Finish Task 1: choose the VPS provider.
 2. Prove the Honcho model route with synthetic data.
 3. Create a runnable skeleton and document its commands here.
 
-Until the plan is approved, use only synthetic data. The plan does not allow real private data until the deletion, consent and provider-retention checks are done.
+Use only synthetic data. The plan does not allow real private data until the deletion, consent and provider-retention checks are done.
 
 ## Working in this repo
 
 - Read [AGENTS.md](AGENTS.md) first. It holds the project rules and boundaries. `CLAUDE.md` and `AGENT.md` are symlinks to it.
 - Read [tasks/plan.md](tasks/plan.md) and [tasks/todo.md](tasks/todo.md) before starting implementation.
-- Do not start implementation until the plan is approved.
+- The plan is approved. Work follows its order and checkpoints.
 - Keep the approved architecture in `docs/` unchanged unless the change is explicitly requested. Record any conflict you find and propose the change first.
 - Never commit secrets, real chat exports, diary entries, photos, or generated private reports.
 - Use synthetic fixtures for development and tests.

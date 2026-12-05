@@ -1,9 +1,9 @@
 # Hermes implementation tasks
 
-All tasks are pending. Use synthetic fixtures until the privacy gate in task 10. File paths are prospective, not promises of an already selected stack. Split any task exceeding one focused session. Every implementation task must exercise relevant behavior; commands are to be established in task 3.
+**Status (2026-12-05)**: Task 1 in progress (all choices settled except the VPS provider; see `specs/001-implementation-decisions/decisions.md`). Tasks 2–20 not started. The plan is approved. Use synthetic fixtures until the privacy gate in task 10. File paths are prospective, not promises of an already selected stack. Split any task exceeding one focused session. Every implementation task must exercise relevant behavior; commands are to be established in task 3.
 
 ## Task 1: Record implementation decisions
-- [ ] Select language, dashboard framework, VPS/OS, authentication approach, and fixture format; record reasons and unresolved dependencies.
+- [ ] Select language, dashboard framework, VPS/OS, authentication approach, and fixture format; record reasons and unresolved dependencies. *(Status: four of five settled; VPS provider open.)*
 - Verification: review decisions against `docs/architecture.md`, including the import-write exception.
 - Depends on: none. Likely files: `tasks/plan.md`, decision record. Scope: S.
 
