@@ -16,6 +16,7 @@ Node 24+ and npm are required on the host, or use the Docker harness. Run from t
 - `npm run build`: production build with the Node adapter into `build/`.
 - Docker harness: `docker build --target verify -t hermes-dashboard:verify .` runs `npm run verify` in a clean container. `docker build --target runtime -t hermes-dashboard:runtime .` builds the served image; run it with `docker run -p 127.0.0.1:3000:3000 hermes-dashboard:runtime`, bound to localhost only.
 - CI: `.github/workflows/ci.yml` runs `npm run verify` and the Docker verify stage on every push to `main`, every pull request, and on manual dispatch. A red run blocks the change.
+- Local route proof (Task 2, partial): from `docker/local`, `docker compose up -d --build`; then `docker compose exec -T api python - < prove_route.py`; wait about 60 s and read `docker/local/logs/requests.jsonl`. Needs `docker/local/tiktoken-cache/` (see the compose file). Local-only deriver settings `DERIVER_REPRESENTATION_BATCH_MAX_AGE_SECONDS=0` and `DERIVER_REPRESENTATION_BATCH_WORK_UNIT_TARGET_TOKENS=0` release queued work immediately; production defaults hold it.
 - Svelte MCP was not connected during Task 3. Docs were checked against the installed packages; re-run the Svelte MCP steps once it is connected.
 
 ## Boundaries

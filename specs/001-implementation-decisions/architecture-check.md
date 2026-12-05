@@ -46,6 +46,15 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
   private access), and add a test that checks the server is not reachable from outside Tailscale.
 - **Owner status**: open
 
+### F-3: Honcho fetches tokenizer files from an unapproved host at runtime
+
+- **Decision affected**: Task 2 (Honcho model route)
+- **Architecture section**: `docs/architecture.md`, the list of approved outbound hosts (Anthropic via Hermes, plus the tailnet)
+- **Conflict**: Honcho's `api` and `deriver` download `o200k_base` and `cl100k_base` from `openaipublic.blob.core.windows.net` at startup (tiktoken). The host is not approved. With no route to it, both services crash-loop.
+- **Local handling**: the two files are downloaded once, mounted read-only, and kept out of git (`docker/local/tiktoken-cache/`). Runtime then makes no call to that host. `o200k_base` matches its published SHA-256 (446a9538...). `cl100k_base` (223921b7...) is not checked against a published hash.
+- **Proposed change**: before the VPS build, bake the two files into the Honcho image at build time, or record the host as an approved build-time-only source. No change to the architecture doc is needed.
+- **Owner status**: open
+
 ### F-2: Passkey login needs HTTPS and a recovery method
 
 - **Decision affected**: 4. Authentication approach
