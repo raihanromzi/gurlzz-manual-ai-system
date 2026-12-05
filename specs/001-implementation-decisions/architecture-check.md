@@ -63,7 +63,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Local handling**: embeddings go from the Honcho API straight to the mock. Chat goes through Hermes. This is not the production route.
 - **Decision (2026-12-06, owner delegated the choice)**: embeddings run as a local model inside the private Docker network. No hosted embeddings provider is used. A hosted provider would send private chat lines to a second company, which the approved architecture does not allow.
 - **Vector size check (2026-12-06)**: Honcho's `message_embeddings.embedding` column is `vector(1536)`, and `src/startup/embedding_validator.py` stops the API at boot if the configured size differs. A local model must therefore output 1536 values, or the schema must change through a Honcho migration. No model has been downloaded.
-- **Still to do**: choose a local model with 1536 outputs, or test a migration to a smaller size on the local stack only. Then ask the owner to approve the model download (name, source, size).
+- **Migration test (2026-12-06, local stack only, synthetic data)**: `EMBEDDING_VECTOR_DIMENSIONS` set to 384 in `docker/local/docker-compose.yml`. `scripts/configure_embeddings.py --yes` moved both vector columns to `vector(384)`. After restart, `/health` returned ok, stored embeddings are 384-dimensional, and the proof script's embedding calls reached the mock. The migration works, but it is only a local test. Production still needs a decision on the embedding model and its output size.
+- **Route note**: the first rerun failed because the `down -v` reset also deleted the Hermes config copy. Restoring it with `docker compose cp` fixed Hermes. Mock chat replies (`{}`) are not valid representation output, so the deriver still logs structured-output failures. This is a mock limit, not a route failure.
+- **Still to do**: choose the real local embedding model and its output size (384 or 1536), then ask the owner to approve the model download (name, source, size).
 - **Owner status**: decided (local embeddings); model choice open
 
 ### F-5: Hermes API server can run agent work with the unsandboxed local terminal

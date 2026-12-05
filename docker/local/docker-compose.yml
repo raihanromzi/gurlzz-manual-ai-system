@@ -38,7 +38,7 @@ x-honcho-env: &honcho-env
   EMBEDDING_MODEL_CONFIG__TRANSPORT: openai
   EMBEDDING_MODEL_CONFIG__MODEL: mock-embedding
   EMBEDDING_MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
-  EMBEDDING_VECTOR_DIMENSIONS: "1536"
+  EMBEDDING_VECTOR_DIMENSIONS: "384"
   DIALECTIC_LEVELS__minimal__MODEL_CONFIG__TRANSPORT: openai
   DIALECTIC_LEVELS__minimal__MODEL_CONFIG__MODEL: mock-model
   DIALECTIC_LEVELS__minimal__MODEL_CONFIG__OVERRIDES__BASE_URL: http://hermes:8642/v1
@@ -106,6 +106,7 @@ services:
     build: ./mock-llm
     environment:
       MOCK_LOG: /logs/requests.jsonl
+      MOCK_EMBED_DIM: "384"
     volumes:
       - ./logs:/logs
     healthcheck:
