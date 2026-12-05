@@ -20,3 +20,13 @@
 - Preserve the approved architecture documents in `docs/` unless explicitly asked to change them. Record incompatible findings and propose changes before assuming an alternative.
 - Project skills live in `.gemini/skills/`. `.claude/skills` is a symlink to that folder.
 - This file is the single source of agent instructions. `CLAUDE.md` and `AGENT.md` are symlinks to it; edit only this file.
+
+## Frontend (dashboard)
+- Stack, chosen by the owner for speed: SvelteKit + Svelte 5 + shadcn-svelte, with Tailwind CSS. Recorded in `specs/001-implementation-decisions/`.
+- Write Svelte 5 with runes (`$state`, `$derived`, `$props`). Do not use `$effect` to sync state; use `$derived`.
+- Add UI components with `npx shadcn-svelte@latest add <component>`. Components are copied into the repo under `src/lib/components/ui`; edit them there.
+- Svelte MCP (install with `npx sv add ai-tools` inside a SvelteKit project; source: https://github.com/sveltejs/ai-tools). Use it in this order:
+  1. `list-sections` first for any Svelte or SvelteKit question, then `get-documentation` for every section relevant to the task.
+  2. `svelte-autofixer` on all Svelte code before showing it to the user. Repeat until it returns no issues or suggestions.
+  3. `playground-link` only after the user confirms. Never use it for code written to project files.
+- If the Svelte MCP is not connected, read the current docs at svelte.dev and shadcn-svelte.com, and say in the reply that the MCP was unavailable.
