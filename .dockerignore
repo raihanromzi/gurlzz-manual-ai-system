@@ -1,0 +1,17 @@
+node_modules
+.svelte-kit
+build
+coverage
+.git
+.env
+.env.*
+!.env.example
+exports
+vault
+data
+photos
+diary
+reports
+docs
+specs
+tasks

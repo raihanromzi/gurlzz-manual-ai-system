@@ -1,6 +1,6 @@
 # Hermes implementation tasks
 
-**Status (2026-12-05)**: Task 1 in progress (all choices settled except the VPS provider; see `specs/001-implementation-decisions/decisions.md`). Tasks 2–20 not started. The plan is approved. Use synthetic fixtures until the privacy gate in task 10. File paths are prospective, not promises of an already selected stack. Split any task exceeding one focused session. Every implementation task must exercise relevant behavior; commands are to be established in task 3.
+**Status (2026-12-06)**: Task 1 in progress (all choices settled except the VPS provider; see `specs/001-implementation-decisions/decisions.md`). Task 3 done: skeleton, fixtures, and commands verified (see `AGENTS.md`). Tasks 2 and 4–20 not started. The plan is approved. Use synthetic fixtures until the privacy gate in task 10. File paths are prospective, not promises of an already selected stack. Split any task exceeding one focused session. Every implementation task must exercise relevant behavior; commands are to be established in task 3.
 
 ## Task 1: Record implementation decisions
 - [ ] Select language, dashboard framework, VPS/OS, authentication approach, and fixture format; record reasons and unresolved dependencies. *(Status: four of five settled; VPS provider open.)*
@@ -13,7 +13,7 @@
 - Depends on: 1. Likely files: integration notes, disposable test config. Scope: M.
 
 ## Task 3: Establish a runnable development skeleton
-- [ ] Create the selected minimal application skeleton, synthetic fixtures, secret exclusions, and documented run, test, lint and build commands.
+- [x] Create the selected minimal application skeleton, synthetic fixtures, secret exclusions, and documented run, test, lint and build commands. *(Done 2026-12-06: SvelteKit + TypeScript; Vitest on synthetic fixtures; `.gitignore`/`.dockerignore` exclude secrets and private data; Docker `verify` and `runtime` stages pass. Tailwind and shadcn-svelte are deferred to the first UI task.)*
 - Verification: run each configured check and a minimal smoke test; document the exact commands in `AGENTS.md`.
 - Depends on: 1. Likely files: application manifest, configuration, test fixture, `AGENTS.md`. Scope: M.
 

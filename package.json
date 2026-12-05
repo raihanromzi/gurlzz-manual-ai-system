@@ -1,0 +1,31 @@
+{
+	"name": "hermes-dashboard",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+		"lint": "prettier --check \"src/**/*.{ts,svelte,json,md}\" \"*.{ts,js}\" package.json tsconfig.json",
+		"format": "prettier --write \"src/**/*.{ts,svelte,json,md}\" \"*.{ts,js}\" package.json tsconfig.json",
+		"test": "vitest run",
+		"verify": "npm run lint && npm run check && npm run test && npm run build"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-node": "^6.0.6",
+		"@sveltejs/kit": "^3.5.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"prettier": "^3.10.2",
+		"prettier-plugin-svelte": "^4.2.0",
+		"svelte": "^5.60.2",
+		"svelte-check": "^4.7.9",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.1",
+		"vitest": "^5.1.2"
+	}
+}

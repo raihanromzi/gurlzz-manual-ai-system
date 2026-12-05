@@ -3,7 +3,19 @@
 ## Project and sources
 - Single-user, private relationship and personal-growth assistant; see `docs/architecture.md` and `docs/architecture-diagram.html` for the approved architecture.
 - Read `tasks/plan.md` and `tasks/todo.md` before implementation. Confirm open decisions before relying on them.
-- The repository currently contains architecture and planning documents only. No application, dependency manager, test runner, lint, build, or deployment command is configured. Add verified commands here when introduced.
+- The repository holds the architecture, planning documents, and a SvelteKit + TypeScript skeleton (Task 3). Use the commands below. Add a command here only after it has been run and passes.
+
+## Commands (verified)
+Node 24+ and npm are required on the host, or use the Docker harness. Run from the repository root.
+- `npm ci`: install exact dependencies from `package-lock.json`.
+- `npm run dev`: start the dev server (local only; not for real data).
+- `npm run verify`: run lint, type check, tests, and build. This is the pre-commit check.
+- `npm run lint`: Prettier check on project files. `npm run format` rewrites them.
+- `npm run check`: `svelte-check` type and diagnostics check, warnings fail.
+- `npm test`: Vitest unit tests on synthetic fixtures under `src/`.
+- `npm run build`: production build with the Node adapter into `build/`.
+- Docker harness: `docker build --target verify -t hermes-dashboard:verify .` runs `npm run verify` in a clean container. `docker build --target runtime -t hermes-dashboard:runtime .` builds the served image; run it with `docker run -p 127.0.0.1:3000:3000 hermes-dashboard:runtime`, bound to localhost only.
+- Svelte MCP was not connected during Task 3. Docs were checked against the installed packages; re-run the Svelte MCP steps once it is connected.
 
 ## Boundaries
 - Treat the VPS vault as the source of truth; Honcho is derived and must be rebuildable. Keep only the vault mounted into Hermes.
@@ -18,6 +30,7 @@
 - Follow the task dependencies and checkpoints in `tasks/plan.md`. Do not start implementation until the user has approved the plan.
 - Use synthetic fixtures for development and tests. Exercise behavior and privacy boundaries; report checks that could not run.
 - Preserve the approved architecture documents in `docs/` unless explicitly asked to change them. Record incompatible findings and propose changes before assuming an alternative.
+- Auto commit and push: after each completed change, run `npm run verify` (when the change touches project code), commit with a Conventional Commits message, and push to `origin main` without asking. Stop and report instead if a check fails, if a staged file matches a secret or private-data pattern in `.gitignore`, or if a push is rejected.
 - Document status: after any change, addition, or deletion of a project file, update every doc that states status or references it (`README.md` status table, `tasks/todo.md` status line and task checkboxes, `specs/*/spec.md` Status line, and `AGENTS.md` itself), then check that every link still resolves. Do not delete a doc without the owner's confirmation.
 - Commit messages MUST follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `<type>[optional scope]: <description>`, with an optional body and footers. Use a common type such as `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`, `perf`, or `style`. Mark breaking changes with `!` after the type or a `BREAKING CHANGE:` footer.
 - Project skills live in `.gemini/skills/`. `.claude/skills` is a symlink to that folder.

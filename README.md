@@ -18,7 +18,7 @@ The repository currently holds the approved design and the implementation plan. 
 | Task 1: decisions | In progress. Settled: TypeScript, SvelteKit + Svelte 5 + shadcn-svelte, Ubuntu 24.04 LTS, passkey login, JSON fixtures. Open: VPS provider. See [decisions](specs/001-implementation-decisions/decisions.md) |
 | Tasks 2–20 | Not started. See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](DESIGN.md) |
-| Code, build, tests | Not started. Docker is available locally; no harness yet |
+| Code, build, tests | Task 3 skeleton in place (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` and the Docker harness pass. See [AGENTS.md](AGENTS.md#commands-verified) |
 
 ## How it fits together
 
@@ -33,11 +33,18 @@ For the full design, read [docs/architecture.md](docs/architecture.md).
 
 ## Getting started
 
-There is nothing to run yet. The next implementation tasks are in [tasks/todo.md](tasks/todo.md):
+The skeleton runs. Commands are listed in [AGENTS.md](AGENTS.md#commands-verified). The short version:
+
+```bash
+npm ci
+npm run verify
+docker build --target verify -t hermes-dashboard:verify .
+```
+
+The next implementation tasks are in [tasks/todo.md](tasks/todo.md):
 
 1. Finish Task 1: choose the VPS provider.
 2. Prove the Honcho model route with synthetic data.
-3. Create a runnable skeleton and document its commands here.
 
 Use only synthetic data. The plan does not allow real private data until the deletion, consent and provider-retention checks are done.
 
