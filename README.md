@@ -18,6 +18,7 @@ The repository currently holds the approved design and the implementation plan. 
 | Task 1: decisions | In progress. Settled: TypeScript, SvelteKit + Svelte 5 + shadcn-svelte, Ubuntu 24.04 LTS, passkey login, JSON fixtures. Open: VPS provider. See [decisions](specs/001-implementation-decisions/decisions.md) |
 | Tasks 2–20 | Not started. See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](DESIGN.md) |
+| CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |
 | Code, build, tests | Task 3 skeleton in place (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` and the Docker harness pass. See [AGENTS.md](AGENTS.md#commands-verified) |
 
 ## How it fits together
