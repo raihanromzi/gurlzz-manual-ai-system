@@ -58,7 +58,8 @@ reported as such, not claimed as passing.
   `AGENTS.md` once they are verified (task 3).
 - Failed integration proofs block dependent work and require a reviewed decision.
 - Real-data use requires the task-10 gate to be satisfied, with evidence reviewed at Checkpoint 3.
-- Commits MUST NOT include secrets or private data. Commit messages MUST describe the change.
+- Commits MUST NOT include secrets or private data. Commit messages MUST follow Conventional
+  Commits 1.0.0 (`<type>[optional scope]: <description>`), as detailed in `AGENTS.md`.
 - Agent runtime guidance lives in `AGENTS.md`. `CLAUDE.md` and `AGENT.md` are symlinks to it and
   MUST NOT be edited separately.
 
@@ -76,4 +77,4 @@ reported as such, not claimed as passing.
 - Compliance: every plan review and checkpoint in `tasks/plan.md` MUST verify these principles.
   Any complexity or exception MUST be justified in writing and recorded in the plan.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-05
+**Version**: 1.1.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-05
