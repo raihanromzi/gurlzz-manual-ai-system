@@ -61,8 +61,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Architecture section**: `docs/architecture.md`, "Hermes is the only intended Anthropic caller"
 - **Conflict**: Honcho calls an embeddings endpoint (default `text-embedding-3-small`, an OpenAI model). Hermes exposes no embeddings route, and Anthropic has no embeddings API. So embedding requests would reach a second provider, and the design names none.
 - **Local handling**: embeddings go from the Honcho API straight to the mock. Chat goes through Hermes. This is not the production route.
-- **Proposed change**: choose an embedding provider and record it as an architecture decision. Options: a local embedding model (no outbound call), or an approved hosted embeddings service with its own consent and retention review.
-- **Owner status**: open
+- **Decision (2026-12-06, owner delegated the choice)**: embeddings run as a local model inside the private Docker network. No hosted embeddings provider is used. A hosted provider would send private chat lines to a second company, which the approved architecture does not allow.
+- **Still to do**: pick the model and check its vector size against Honcho's schema (`EMBEDDING_VECTOR_DIMENSIONS`, default 1536). The model file download needs the owner's approval first. If the size can't match, reopen this finding.
+- **Owner status**: decided (local embeddings); model choice open
 
 ### F-5: Hermes API server can run agent work with the unsandboxed local terminal
 
