@@ -643,7 +643,7 @@ screen, component, and style change in the dashboard.
 ### Component library
 - Build every UI with **shadcn** components. This project uses **shadcn-svelte** (SvelteKit + Svelte 5).
   Add components with `npx shadcn-svelte@latest add <component>`; the code lives in `src/lib/components/ui`.
-- The `shadcn` skill (installed under `.agents/skills/shadcn`) is written for shadcn/ui and React. Use its
+- The `shadcn` skill (installed under `.gemini/skills/shadcn`) is written for shadcn/ui and React. Use its
   conventions for composition, theming, and component docs, and translate them to Svelte 5 syntax.
 
 ### Shape: sharp squares
