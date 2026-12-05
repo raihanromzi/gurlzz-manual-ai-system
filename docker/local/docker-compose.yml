@@ -1,0 +1,127 @@
+# Local route proof: Honcho (pinned commit) -> mock OpenAI-compatible endpoint.
+# Synthetic data only. Every service is on an internal network with no internet
+# route and no published ports. The mock stands in for the Hermes endpoint and
+# Anthropic; it proves routing, not model quality.
+#
+# Usage (from docker/local):
+#   docker compose up -d --build
+#   docker compose exec api python -c "import urllib.request as u;print(u.urlopen('http://localhost:8000/health').read())"
+
+x-honcho-env: &honcho-env
+  DB_CONNECTION_URI: postgresql+psycopg://postgres:postgres@database:5432/postgres
+  CACHE_URL: redis://redis:6379/0?suppress=true
+  CACHE_ENABLED: "true"
+  TIKTOKEN_CACHE_DIR: /tiktoken-cache
+  # Local proof only: claim representation work immediately instead of after the 1800s default.
+  DERIVER_REPRESENTATION_BATCH_MAX_AGE_SECONDS: "0"
+  DERIVER_REPRESENTATION_BATCH_WORK_UNIT_TARGET_TOKENS: "0"
+  LLM_OPENAI_API_KEY: local-mock-key-not-real
+  # Point every LLM-backed module at the mock (one base URL per module).
+  DERIVER_MODEL_CONFIG__TRANSPORT: openai
+  DERIVER_MODEL_CONFIG__MODEL: mock-model
+  DERIVER_MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DERIVER_MODEL_CONFIG__STRUCTURED_OUTPUT_MODE: json_object
+  SUMMARY_MODEL_CONFIG__TRANSPORT: openai
+  SUMMARY_MODEL_CONFIG__MODEL: mock-model
+  SUMMARY_MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DREAM_DEDUCTION_MODEL_CONFIG__TRANSPORT: openai
+  DREAM_DEDUCTION_MODEL_CONFIG__MODEL: mock-model
+  DREAM_DEDUCTION_MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DREAM_INDUCTION_MODEL_CONFIG__TRANSPORT: openai
+  DREAM_INDUCTION_MODEL_CONFIG__MODEL: mock-model
+  DREAM_INDUCTION_MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  EMBEDDING_MODEL_CONFIG__TRANSPORT: openai
+  EMBEDDING_MODEL_CONFIG__MODEL: mock-embedding
+  EMBEDDING_MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  EMBEDDING_VECTOR_DIMENSIONS: "1536"
+  DIALECTIC_LEVELS__minimal__MODEL_CONFIG__TRANSPORT: openai
+  DIALECTIC_LEVELS__minimal__MODEL_CONFIG__MODEL: mock-model
+  DIALECTIC_LEVELS__minimal__MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DIALECTIC_LEVELS__low__MODEL_CONFIG__TRANSPORT: openai
+  DIALECTIC_LEVELS__low__MODEL_CONFIG__MODEL: mock-model
+  DIALECTIC_LEVELS__low__MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DIALECTIC_LEVELS__medium__MODEL_CONFIG__TRANSPORT: openai
+  DIALECTIC_LEVELS__medium__MODEL_CONFIG__MODEL: mock-model
+  DIALECTIC_LEVELS__medium__MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DIALECTIC_LEVELS__high__MODEL_CONFIG__TRANSPORT: openai
+  DIALECTIC_LEVELS__high__MODEL_CONFIG__MODEL: mock-model
+  DIALECTIC_LEVELS__high__MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+  DIALECTIC_LEVELS__max__MODEL_CONFIG__TRANSPORT: openai
+  DIALECTIC_LEVELS__max__MODEL_CONFIG__MODEL: mock-model
+  DIALECTIC_LEVELS__max__MODEL_CONFIG__OVERRIDES__BASE_URL: http://mock-llm:8080/v1
+
+services:
+  api:
+    build:
+      context: https://github.com/plastic-labs/honcho.git#5a6e523534e884b0b1535f423f06d91d31561750
+      dockerfile: Dockerfile
+    entrypoint: ["sh", "docker/entrypoint.sh"]
+    environment: *honcho-env
+    depends_on:
+      database: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      mock-llm: { condition: service_healthy }
+    volumes:
+      - ./tiktoken-cache:/tiktoken-cache:ro
+    networks: [backend]
+    restart: unless-stopped
+
+  deriver:
+    build:
+      context: https://github.com/plastic-labs/honcho.git#5a6e523534e884b0b1535f423f06d91d31561750
+      dockerfile: Dockerfile
+    entrypoint: ["/app/.venv/bin/python", "-m", "src.deriver"]
+    environment: *honcho-env
+    depends_on:
+      api: { condition: service_started }
+      database: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      mock-llm: { condition: service_healthy }
+    volumes:
+      - ./tiktoken-cache:/tiktoken-cache:ro
+    networks: [backend]
+    restart: unless-stopped
+
+  mock-llm:
+    build: ./mock-llm
+    environment:
+      MOCK_LOG: /logs/requests.jsonl
+    volumes:
+      - ./logs:/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks: [backend]
+
+  database:
+    image: pgvector/pgvector:pg15
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [backend]
+
+  redis:
+    image: redis:8.2
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks: [backend]
+
+networks:
+  backend:
+    internal: true
+
+volumes:
+  pgdata:

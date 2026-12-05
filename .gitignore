@@ -32,3 +32,5 @@ reports/
 .DS_Store
 .claude/settings.local.json
 feature.json
+docker/local/logs/
+docker/local/tiktoken-cache/
