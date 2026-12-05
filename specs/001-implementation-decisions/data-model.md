@@ -41,7 +41,7 @@ A conflict between a decision and the approved architecture.
 | Decision | Status | Notes |
 | --- | --- | --- |
 | Dashboard framework | `selected` | SvelteKit + Svelte 5 + shadcn-svelte, chosen by the owner |
-| Programming language | `unresolved` | Owner to confirm; TypeScript proposed |
-| VPS and OS | `unresolved` | Owner to select |
-| Authentication approach | `unresolved` | Owner to select; architecture requires login plus Tailscale |
-| Fixture format | `unresolved` | Owner to select; must be synthetic |
+| Programming language | `selected` | TypeScript, chosen by the owner |
+| VPS and OS | `selected` | Ubuntu 24.04 LTS, chosen by the owner; VPS provider still open (needed before task 2) |
+| Authentication approach | `selected` | Passkeys, chosen by the owner; verify HTTPS and recovery in task 4 (F-2) |
+| Fixture format | `selected` | JSON, chosen by the owner; must be synthetic |

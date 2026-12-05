@@ -26,30 +26,38 @@ Entries are never deleted.
 
 ## 2. Programming language
 
-- **Status**: unresolved
-- **Dependency**: the owner confirms the language. TypeScript is proposed, because SvelteKit and shadcn-svelte both document it and type checking catches privacy-boundary mistakes early.
-- **Resolving task**: task 1 in `tasks/todo.md`
+- **Status**: selected
+- **Choice**: TypeScript
+- **Reason**: The owner chose it. SvelteKit and shadcn-svelte both document TypeScript, and type checks catch mistakes at privacy boundaries early (for example, a field that should never reach the model).
+- **Architecture requirement satisfied**: none directly. This is an implementation choice that supports constitution principles II and IV.
 
 ---
 
 ## 3. VPS and operating system
 
-- **Status**: unresolved
-- **Dependency**: the owner selects the VPS provider and operating system. The architecture requires SSH keys only, no password or root login, and no public ports (`docs/architecture.md`, "Security").
-- **Resolving task**: task 1 in `tasks/todo.md`
+- **Status**: selected
+- **Choice**: Ubuntu 24.04 LTS on a rented VPS. The provider is not yet chosen; it does not change the OS decision.
+- **Reason**: The owner chose it. It has long-term support and is widely documented for Docker and Tailscale.
+- **Architecture requirement satisfied**: the security rules in `docs/architecture.md`, "Security": SSH keys only, no password or root login, and no public ports. These are set up in task 4.
+- **Dependency still open**: the provider. It is needed before task 2 (Honcho proof), since that task runs on the VPS.
 
 ---
 
 ## 4. Authentication approach
 
-- **Status**: unresolved
-- **Dependency**: the owner selects the login method. The architecture requires a login in addition to Tailscale (`docs/architecture.md`, "Dashboard").
-- **Resolving task**: task 1 in `tasks/todo.md`
+- **Status**: selected
+- **Choice**: passkeys (WebAuthn) for the dashboard login, in addition to Tailscale.
+- **Reason**: The owner chose it. A passkey is phishing-resistant and leaves no password to store or leak.
+- **Architecture requirement satisfied**: the dashboard requires a login in addition to Tailscale (`docs/architecture.md`, "Dashboard").
+- **Conditions to verify in task 4** (see [architecture-check.md](architecture-check.md), finding F-2):
+  - Passkeys need a secure origin. The dashboard must be served over HTTPS under a stable tailnet name.
+  - Losing every passkey device must not lock the owner out. A recovery method must be set up and tested.
 
 ---
 
 ## 5. Fixture format
 
-- **Status**: unresolved
-- **Dependency**: the owner selects the format for synthetic chats, diary entries, and photos. Fixtures must contain no real data (constitution, principle V).
-- **Resolving task**: task 1 in `tasks/todo.md`
+- **Status**: selected
+- **Choice**: JSON
+- **Reason**: The owner chose it. JSON is easy to validate in tests and easy to generate with scripts.
+- **Architecture requirement satisfied**: fixtures must be synthetic (constitution, principle V). JSON fixtures can hold only synthetic values by design of the fixture generator, which is verified in task 3.

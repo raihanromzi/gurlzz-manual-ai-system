@@ -32,7 +32,7 @@ OpenUI Gateway is a hosted inference option, not an approved data route in the c
 
 ## Open decisions before affected work
 Status of the task 1 decisions (selected and unresolved, with dependencies) is recorded in `specs/001-implementation-decisions/decisions.md`.
-1. Which language, dashboard framework, authentication method and VPS/OS? Select in task 1; no stack is implied by the diagrams. Dashboard framework is selected (SvelteKit + Svelte 5 + shadcn-svelte); the other four remain open.
+1. Which language, dashboard framework, authentication method and VPS/OS? Settled in task 1: TypeScript; SvelteKit + Svelte 5 + shadcn-svelte; passkey login (needs HTTPS and recovery, see architecture-check F-2); Ubuntu 24.04 LTS. Still open: the VPS provider, needed before task 2.
 2. Which WhatsApp export variants, locale/timezone, identity matching and exact duplicate rules? Decide before task 9, including collisions and re-exports.
 3. What are the exact metric definitions, scale, evidence, report layout and reminder times? Define before tasks 15–19; never infer ground truth from a score.
 4. What are backup locations, encryption/key custody, snapshot access and deletion procedure for immutable copies? Decide before task 6; reconcile deletion promises with technical limits.

@@ -38,35 +38,36 @@ once the MCP is connected and the first Svelte code exists.
 
 ## Decision 2: Programming language
 
-- **Decision**: Unresolved. SvelteKit is commonly written in TypeScript, but the owner has not
-  confirmed it. This is recorded as unresolved with the dependency "owner confirms language" (FR-003).
-- **Rationale for leaving open**: The spec requires the owner to make the choice, not the plan.
-- **Proposed for confirmation**: TypeScript, because SvelteKit and shadcn-svelte both document
-  TypeScript usage and type checking catches privacy-boundary mistakes early.
+- **Decision**: TypeScript (owner's choice).
+- **Rationale**: SvelteKit and shadcn-svelte both document TypeScript usage. Type checks help catch
+  mistakes at privacy boundaries early.
 
 ## Decision 3: VPS and operating system
 
-- **Decision**: Unresolved. Dependency: owner selects the VPS provider and OS (task 1).
+- **Decision**: Ubuntu 24.04 LTS (owner's choice). The VPS provider is still open and is needed before task 2.
+- **Rationale**: Long-term support, and widely documented for Docker and Tailscale.
 
 ## Decision 4: Authentication approach
 
-- **Decision**: Unresolved. The architecture requires a login in addition to Tailscale. The
-  method (for example email and password, or an identity provider) is not chosen. Dependency:
-  owner selects the method (task 1).
+- **Decision**: Passkeys (WebAuthn), in addition to Tailscale (owner's choice).
+- **Rationale**: Phishing-resistant, with no password to store.
+- **Verify in task 4**: passkeys need a secure origin (HTTPS under a stable tailnet name), and a
+  recovery method for losing every passkey device.
 
 ## Decision 5: Fixture format
 
-- **Decision**: Unresolved. Dependency: owner selects the format for synthetic chats, diary
-  entries, and photos (task 1). The format must contain no real data (constitution, principle V).
+- **Decision**: JSON (owner's choice).
+- **Rationale**: Easy to validate and to generate with scripts. Fixtures must still be synthetic.
 
 ## Architecture check (User Story 2)
 
 | Choice | Check against `docs/architecture.md` | Result |
 | --- | --- | --- |
-| SvelteKit + adapter-node | Dashboard is on the VPS behind Tailscale and login. Node server binds privately; no public port (principle II). | Pass if the bind address is private. Must be verified in task 4. |
+| SvelteKit + adapter-node | Dashboard is on the VPS behind Tailscale and login. Node server binds privately; no public port (principle II). | Pass if the bind address is private. Verify in task 4 (F-1). |
 | shadcn-svelte | Component source copied into the repo. No external UI service. | Pass |
+| Ubuntu 24.04 LTS | Supports the SSH-key-only, no-root, no-public-port rules. | Pass; configure in task 4 |
+| Passkey login | Login in addition to Tailscale, as the architecture requires. Needs HTTPS under a tailnet name and recovery (F-2). | Pass, conditional |
 | Chat import as a write path | Dashboard upload is the import write path (architecture: dashboard chat upload). | Pass; validation and dedup belong to task 9. |
 | Remote functions (experimental) | Would add a new server call surface. | Not selected. Use form actions and load functions. |
 
-No conflicts with the approved architecture were found. No findings need an owner decision beyond
-the unresolved choices above.
+Findings are listed in [architecture-check.md](architecture-check.md).

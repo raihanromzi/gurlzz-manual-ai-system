@@ -45,3 +45,15 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Proposed change**: none to the architecture. Verify the bind address during task 4 (secure
   private access), and add a test that checks the server is not reachable from outside Tailscale.
 - **Owner status**: open
+
+### F-2: Passkey login needs HTTPS and a recovery method
+
+- **Decision affected**: 4. Authentication approach
+- **Architecture section**: `docs/architecture.md`, "Dashboard": login in addition to Tailscale
+- **Conflict**: passkeys (WebAuthn) only work on a secure origin, and their identity is bound to a
+  domain name. The dashboard has no HTTPS name or recovery method yet. Without a recovery method,
+  losing every passkey device would lock the owner out.
+- **Proposed change**: none to the architecture. In task 4, serve the dashboard over HTTPS under a
+  stable tailnet name, and set up and test a recovery method (for example, a second passkey kept
+  on another device, or printed recovery codes stored outside the vault).
+- **Owner status**: open
