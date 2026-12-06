@@ -200,3 +200,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Applied**: `backend/local/native/env.sh` sets `DIALECTIC_LEVELS__HIGH__TOOL_CHOICE=required`. The Honcho API was restarted with it.
 - **Still open**: only the high level is tested. Other levels, and which level Hermes's plugin uses by default, are not checked. Question echoes are still stored as conclusions (noise that competes with facts). Those need a separate fix.
 
+### F-18: Forced search passes at all tested dialectic levels (2026-12-06)
+
+- **Test**: the same job and food question, three runs at each level, with `tool_choice=required` on minimal, low, medium and high.
+- **Result**: pass 12 of 12. Every answer gave the job ("pharmacist in Bogor") and the food restriction (no satay or peanut sauce). Answers took about 3 to 4 s each.
+- **Applied**: `backend/local/native/env.sh` sets `tool_choice=required` for the four levels. The level `max` is not tested and keeps its default.
+- **Still open**: question echoes are still stored as conclusions. Only one question was tested, with synthetic data. Test more questions before any real export.
+

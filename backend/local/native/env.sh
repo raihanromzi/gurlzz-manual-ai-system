@@ -27,5 +27,5 @@ for L in minimal low medium high max; do
   export DIALECTIC_LEVELS__${L}__MODEL_CONFIG__OVERRIDES__BASE_URL=http://127.0.0.1:20128/v1
   export DIALECTIC_LEVELS__${L}__MODEL_CONFIG__OVERRIDES__API_KEY_ENV=NINEROUTER_API_KEY
 done
-# Force a memory search at the high dialectic level. With the default 'auto', the cheap model often answered without searching (F-17).
-export DIALECTIC_LEVELS__HIGH__TOOL_CHOICE=required
+# Force a memory search at the minimal, low, medium and high dialectic levels. With the default 'auto', the cheap model often answered without searching (F-17, F-18). The max level is not tested yet.
+for L in MINIMAL LOW MEDIUM HIGH; do export DIALECTIC_LEVELS__${L}__TOOL_CHOICE=required; done
