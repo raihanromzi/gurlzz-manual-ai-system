@@ -176,3 +176,13 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Owner status**: extraction works on synthetic data. Chat is down until the Codex connection in 9router is reconnected (owner action), or Hermes's chat is switched to a route that is active. Real chats still wait for the dialectic check and the consent decision.
 - **Update (2026-12-06)**: Hermes's chat config was still on the inactive Codex route. It now uses `Production Key/deepseek-v4-flash`. A synthetic chat through Hermes answered "OK" in 7 s. The dialectic chat check has not been re-run yet.
 
+### F-15: Dialectic answers from memory: partial (2026-12-06)
+
+- **Setup**: after F-14, Hermes chat and Honcho's background calls both use `Production Key/deepseek-v4-flash`. The queue drained to 0 (3,484 units). A dialectic question was asked of the `api` peer: "What is Mira's job, and what food must I avoid when planning her dinner?"
+- **Result: partial.**
+  - Food: correct. It recalled satay and peanut sauce, and that she doesn't want them suggested for dinner.
+  - Job: wrong. It answered "Job: unknown", even though the conclusion "api works as a pharmacist in Bogor" exists.
+  - Representation: generic. It lists "api asks about the person's preferences…" and does not surface the synthetic facts.
+- **Likely cause**: retrieval. The job conclusion is not ranked highly enough for the dialectic question, or the representation query pulls the generic observations. Not yet proven.
+- **Owner status**: memory works in part. Not ready for real chats. The retrieval path needs a fix and a re-test before real data is used.
+

@@ -108,7 +108,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - Export by hand, text only. No WhatsApp connector (ban risk, and it could reach other people's chats).
 
 ## Open points
-- **Memory quality.** Fails through the new chat route. A synthetic test (F-12) recorded no user facts, only generic conclusions such as "api is a memory assistant", and the dialectic answered "I do not know". The backlog and extraction prompt must be fixed and re-tested before any real export.
+- **Memory quality.** Partly works. With the cheap route, extraction records the synthetic facts (F-14) and the dialectic recalls the food restriction, but it misses the job (F-15). Fix retrieval and re-test before any real export.
 - **Provider retention.** Chat lines sent through 9router are held by the provider under its own terms. Check those terms before real chats (see decision 9).
 - **Dedupe step in the dashboard.** Not written yet. It must run on upload, before the chat reaches the vault.
 - **Consent.** Decide whether she agrees again to local-only analysis.
