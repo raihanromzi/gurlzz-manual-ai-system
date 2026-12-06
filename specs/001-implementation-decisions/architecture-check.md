@@ -273,3 +273,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Not changed**: `.specify/memory/constitution.md` still names encrypted backups on the VPS and Mac. It is governance text, so it needs an explicit amendment before it is edited. Also `tasks/plan.md` is already marked superseded and was left as it is.
 - **Consequence**: a disk failure, theft or deletion of the vault folder loses the data. The vault has git history on the same disk, which does not protect against that.
 
+### F-26: Chat files kept out of vault git history (2026-12-06)
+
+- **Risk**: the vault is a git repository, so a deleted chat file would stay in history. A restore from history would bring deleted chats back.
+- **Decision**: decision 11. `chats/` is ignored by the vault's `.gitignore`, and a pre-commit hook refuses staged chat files.
+- **Checked on synthetic data**: a normal add of a file under `chats/` is ignored. A forced add is refused by the hook, with exit code 1. The test file was removed and the repo is clean apart from Obsidian's own files.
+- **Not yet checked**: a real commit path through the dashboard (the import service is Task 9).
+

@@ -24,10 +24,10 @@ Only `at`, `event` (`agree`, `stop`, `delete`), `version` (for agree) and `scope
 - Coaching for the owner is excluded from anything she reads.
 - After a stop, reports stop writing about her. Existing reports are removed under a full deletion.
 
-## Open risk found in this design: git history keeps deleted chats
+## Risk found in this design (resolved by decision 11): git history keeps deleted chats
 The vault is a git repository (Task 5). If a chat file is ever committed, deleting the file leaves it in history, which breaks the deletion promise and also makes "restore from history" bring deleted data back.
 - Options: (a) never commit chat files, by ignoring `chats/` in the vault `.gitignore` and keeping them out of history; (b) rewrite history when a deletion includes `vault_history`.
-- Recommendation: (a) plus a check that refuses any commit containing `chats/`. Task 8 must implement it. Owner decision needed.
+- **Decided (decision 11)**: option (a). `chats/` is git-ignored in the vault, and a pre-commit hook refuses staged chat files. `vault_history` stays in the deletion scope for any other file, but it is not needed for chats.
 
 ## Not yet decided
 - Consent wording and whether she agrees again (`consent-draft.md`, open points).

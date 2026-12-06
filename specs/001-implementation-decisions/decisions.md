@@ -118,3 +118,11 @@ Entries are never deleted.
   - FileVault must stay on (checked on 2026-12-06: on).
 - **Open**: the owner accepts the loss risk. Revisit if the data becomes irreplaceable or a second Mac or disk is added.
 
+
+## 11. Chat files stay out of vault git history (2026-12-06)
+
+- **Status**: selected by the owner.
+- **Choice**: `chats/` (raw and normalized exports) is in the vault's `.gitignore`, and a pre-commit hook refuses any staged chat file. Chats are never committed, so a deletion request has nothing in git history to rewrite.
+- **Reason**: a deleted file stays in git history, so deletion would not be complete, and restoring from history would bring deleted chats back (see `consent-design.md`).
+- **Consequence**: chat files exist only as plain files on the Mac, so they are not versioned. A deletion removes them outright (Task 8). Diary and reports remain under git.
+- **Applied**: the vault repository in `~/Documents/Hermes/hermes-vault` (commit `63160e5`). The hook is in `.git/hooks` and is not versioned.
