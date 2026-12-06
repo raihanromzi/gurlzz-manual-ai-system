@@ -82,7 +82,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 | Honcho | Level 2 memory, derived from the vault and rebuildable from it. Runs natively on the Mac with Postgres (pgvector) and Redis, all on localhost. Its background calls (extraction, summaries, dialectic) use a cheap route in 9router (`Production Key/deepseek-v4-flash`), separate from the chat model |
 | Embedder | Local all-MiniLM-L6-v2 (384 dimensions) for memory search. Runs on localhost |
 | Level 1 memory | Short-term context inside one conversation; forgotten afterward |
-| Obsidian vault | A folder of Markdown files on the Mac, opened by Obsidian and read by Hermes. Level 3 memory and the source of truth |
+| Obsidian vault | The folder `~/hermes-vault` on the Mac, opened in Obsidian with "Open folder as vault" and read by Hermes. A local git repository keeps the history, with no remote. Level 3 memory and the source of truth. It must not sit in a cloud-synced folder such as Dropbox |
 | Cron jobs | Export reminder (every two weeks), nightly diary reminder, monthly, quarterly and yearly reports. They run only while the Mac is awake |
 | Model provider | An external provider, reached through 9router. Chat lines and memory extraction leave the Mac for that provider. No Anthropic, no Telegram |
 
