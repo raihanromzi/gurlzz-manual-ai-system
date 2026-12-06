@@ -75,7 +75,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 | Dashboard | Runs on the Mac, bound to localhost only. Shows the Mr. Analytics metrics, the periodic reports as an animated landing page, and the date album. Chat exports, diary template and photo upload happen here. Login required |
 | Dashboard chat upload | Receives her hand-exported chat (text only). Removes duplicates by hashing each message, then saves to the vault. The raw upload is kept. No topic exclusions. Not written yet |
 | Hermes | Agent running natively on the Mac (`backend/local/native`). Calls only the chat model through 9router. Exposes an OpenAI-compatible endpoint on localhost that Honcho uses for its model calls |
-| Chat model | 9router on localhost (OpenAI-compatible, `http://127.0.0.1:20128/v1`), routing to the provider account set up in 9router. Currently `cx/gpt-5.6-terra` through a Codex (ChatGPT) login. Hermes requires at least 64K context. Chat, summaries and memory extraction go through it; see decision 9 |
+| Chat model | 9router on localhost (OpenAI-compatible, `http://127.0.0.1:20128/v1`), routing to the provider account set up in 9router. Currently `Production Key/deepseek-v4-flash`, the only active route in 9router (the Codex route is inactive). Hermes requires at least 64K context. Chat, summaries and memory extraction go through it; see decision 9 |
 | Hermes config files | `souls.md` (personality), `agents.md` (rules), `user.md` (your own profile facts). Written down and kept |
 | dr. Love persona | Relationship coach. File: `personas/dr_love.md` |
 | Mr. Analytics persona | Dashboard analytics. File: `personas/mr_analytics.md` |

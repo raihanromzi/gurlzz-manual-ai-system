@@ -30,5 +30,5 @@ Logs are in `$NATIVE_HOME/logs`. Nothing here sends data off the Mac.
 
 ## Honcho background model
 
-`env.sh` routes Honcho's deriver, summaries, and dialectic calls to `Production Key/deepseek-v4-flash` through 9router (`127.0.0.1:20128`). Hermes's chat stays on `cx/gpt-5.6-terra`. Honcho's key is read from `~/hermes-native/secrets/ninerouter.env`. The model name contains a space, so it must stay quoted in `env.sh`.
+`env.sh` routes Honcho's deriver, summaries, and dialectic calls to `Production Key/deepseek-v4-flash` through 9router (`127.0.0.1:20128`). Hermes's chat uses the same route (`~/hermes-native/data/config.yaml`), since it is the only active route in 9router. Honcho's key is read from `~/hermes-native/secrets/ninerouter.env`. The model name contains a space, so it must stay quoted in `env.sh`.
 
