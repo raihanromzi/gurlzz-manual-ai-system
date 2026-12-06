@@ -129,3 +129,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Open**: Hermes still handles these calls about one at a time (about 0.45 s apart in the 20-call test), so a sustained burst of more than about 60 seconds of work can still push a dialectic call past 30 s. Check this on the VPS with real load. If it recurs, options are a larger Hermes or Honcho concurrency limit, a 429 retry with backoff in the plugin, or a longer plugin timeout. Each would be a separate change.
 - **Owner status**: fixed locally; re-check the 30 s timeout under real load on the VPS
 
+### F-10: Mac-only stack retest with the local model (2026-12-06)
+
+- **Decision affected**: decisions 7 and 8 (Mac only, local model)
+- **Test (2026-12-06, Docker, CPU)**: Hermes answered a synthetic chat through `qwen2.5-hermes-64k` (64K context) in 70 s, and returned a valid reply. The tool-isolation check passed: a request that asked for a shell command got text back with no tool call, and the canary file was not created.
+- **Open**: Docker still reports 7.7 GB in `docker info`, although the owner set 12 GB. The earlier crash left a `SIGKILL / OOM` note in the Hermes log, so confirm the limit in Docker Desktop before relying on it. Still to test: the Honcho memory-extraction quality with the local model, the route proof (it expects the mock), and Telegram removal from the running stack.
+- **Owner status**: chat and tool isolation pass locally; memory quality still open
+
