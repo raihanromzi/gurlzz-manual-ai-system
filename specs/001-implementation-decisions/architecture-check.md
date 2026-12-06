@@ -280,3 +280,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Checked on synthetic data**: a normal add of a file under `chats/` is ignored. A forced add is refused by the hook, with exit code 1. The test file was removed and the repo is clean apart from Obsidian's own files.
 - **Not yet checked**: a real commit path through the dashboard (the import service is Task 9).
 
+### F-27: Stop and deletion module on synthetic data (2026-12-07)
+
+- **Built**: `frontend/src/lib/server/deletion/deletion.ts`. `withdraw` moves active consent to stopped. `assertCollectionAllowed` blocks collection unless consent is active. `runDeletion` removes every reachable copy in the given scope. Each target reports `removed`, `nothing_found`, `not_reached` or `failed` (with an error code only). Tombstones keep SHA-256 hashes of deleted files, so `isTombstoned` refuses the same bytes on import or restore. The tombstone file holds hashes only, never content.
+- **Checked on synthetic markers (36 tests pass)**: a full deletion removes markers from the vault chats, raw exports, reports and logs, and leaves the diary untouched. Partial deletion removes only the named category. An unreachable copy is reported as `not_reached`, not as success. A failing target does not stop the others. Deleted bytes are refused afterwards. Stop blocks collection.
+- **Not wired (open)**: the Honcho (Postgres, Redis, echo conclusions F-19 and F-20) and Hermes adapters return `not_reached` today. The version store (git history, decision 11) and the dashboard stop and delete controls are not connected. Honcho deletion is permanent and needs the owner's confirmation before any real run.
+

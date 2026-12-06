@@ -20,7 +20,9 @@ The repository currently holds the approved design and the implementation plan. 
 | Task 4: local access | Done (2026-12-06), with the recovery test waived and not passed. Passkey sign-in works on the Mac and the phone; the store still holds both passkeys. Services listen on localhost. See [tasks/todo.md](tasks/todo.md) |
 | Task 5: vault | Done. The vault is `/Users/raihanromzi/Documents/Hermes/hermes-vault`, a git repository opened in Obsidian. See [tasks/todo.md](tasks/todo.md) |
 | Task 6: backup | Removed by the owner (decision 10): no separate backup; the data stays on this Mac. |
-| Tasks 7–20 | Not started; several need owner decisions (consent wording, provider retention). See [tasks/todo.md](tasks/todo.md) |
+| Task 7: consent | Design and state module done on synthetic data; consent wording is a draft not yet agreed by her. See [consent design](specs/001-implementation-decisions/consent-design.md) |
+| Task 8: stop and deletion | Module done on synthetic data (F-27). Honcho and Hermes adapters and dashboard controls are not wired; Honcho deletion needs owner confirmation. See [tasks/todo.md](tasks/todo.md) |
+| Tasks 9–20 | Not started; several need owner decisions (consent wording, provider retention). See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](frontend/DESIGN.md) |
 | CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |
 | Code, build, tests | Task 3 skeleton in `frontend/` (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` passes. Backend stack and native Mac scripts in `backend/`. See [AGENTS.md](AGENTS.md#commands-verified) |
