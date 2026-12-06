@@ -42,7 +42,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [-] Review local access and version recovery. Backup restore evidence is not required (decision 10).
 
 ## Task 7: Define consent and data provenance
-- [~] Draft consent wording saved for review: `specs/001-implementation-decisions/consent-draft.md` (not agreed by her).
+- [x] Design and state module done on synthetic data (`specs/001-implementation-decisions/consent-design.md`, `frontend/src/lib/server/consent/`, 11 tests). Open: the consent wording (draft `consent-draft.md`, not agreed) and the git-history risk for deleted chats (owner decision, see the design note). Original task text:
 - [ ] Record consent and withdrawal state and attributable data categories without storing private content in logs; define the partial deletion scope and what is visible in reports.
 - Verification: review state transitions and synthetic records, including diary preservation and the provider-side copies made through 9router, which the system cannot delete.
 - Depends on: 1. Likely files: consent design, data schema. Scope: S. (Task 6 removed, decision 10.)

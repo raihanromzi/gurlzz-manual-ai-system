@@ -1,0 +1,34 @@
+# Consent state and deletion scope (Task 7 design)
+
+Status: design and state module done on synthetic data (2026-12-06). Code: `frontend/src/lib/server/consent/consent.ts`, tests in `consent.test.ts` (11 pass). Nothing here is connected to real data yet. The consent wording is still a draft (`consent-draft.md`).
+
+## States
+- `pending`: no agreement yet. Nothing is collected or analysed.
+- `active` (with a consent version): collection and analysis allowed.
+- `stopped` (remembers the last version): collection and analysis blocked. Agreeing again needs a new version.
+
+Events: `agree(version)` (from pending or stopped), `stop` (from active only). Refused transitions throw `ConsentError`, so an impossible state cannot be written.
+
+## Deletion scope
+- Full request: every category in `DELETION_CATEGORIES`.
+- Partial request: only the named categories. An empty or unknown list is refused.
+- Categories: `vault_chats`, `raw_exports`, `vault_history` (git history), `analysis_reports`, `honcho_memory`, `hermes_memory`, `hermes_logs`, `trash`.
+- Never in scope: the diary. Provider-side copies are not a category: the system cannot delete them, and the consent text says so.
+- Stop does not delete. Deletion does not change the consent state unless the request also stops.
+
+## What the consent log stores
+Only `at`, `event` (`agree`, `stop`, `delete`), `version` (for agree) and `scope` (for delete). No message text, names, counts of her words, or file paths. The log never holds the data it refers to.
+
+## What is visible in reports
+- Her reports (overview and mood graph of the owner's diary) are readable by her through the owner.
+- Coaching for the owner is excluded from anything she reads.
+- After a stop, reports stop writing about her. Existing reports are removed under a full deletion.
+
+## Open risk found in this design: git history keeps deleted chats
+The vault is a git repository (Task 5). If a chat file is ever committed, deleting the file leaves it in history, which breaks the deletion promise and also makes "restore from history" bring deleted data back.
+- Options: (a) never commit chat files, by ignoring `chats/` in the vault `.gitignore` and keeping them out of history; (b) rewrite history when a deletion includes `vault_history`.
+- Recommendation: (a) plus a check that refuses any commit containing `chats/`. Task 8 must implement it. Owner decision needed.
+
+## Not yet decided
+- Consent wording and whether she agrees again (`consent-draft.md`, open points).
+- Honcho and Hermes deletion mechanics: Task 8.
