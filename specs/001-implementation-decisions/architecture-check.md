@@ -136,3 +136,11 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Open**: Docker still reports 7.7 GB in `docker info`, although the owner set 12 GB. The earlier crash left a `SIGKILL / OOM` note in the Hermes log, so confirm the limit in Docker Desktop before relying on it. Still to test: the Honcho memory-extraction quality with the local model, the route proof (it expects the mock), and Telegram removal from the running stack.
 - **Owner status**: chat and tool isolation pass locally; memory quality still open
 
+### F-11: Native Mac stack runs end to end; memory quality still open (2026-12-06)
+
+- **Decision affected**: decisions 7 and 8 (Mac only, local model)
+- **Setup**: Hermes 0.23.6 (source tag `v0.23.6`, commit `a6d60eda`), Honcho at the pinned commit `5a6e5235`, `honcho-ai` 2.11.0 (SHA-256 checked earlier), Postgres 15 with pgvector 0.8.7 built from source, Redis 8.12.1, Ollama with `qwen2.5-hermes-64k`, and the embedder. All services bind to `127.0.0.1` only. The Hermes override from the project (`override-dependencies`) was needed to resolve Pillow. Setup files are in `~/hermes-native/`, outside the repository.
+- **Tests**: a synthetic chat through Hermes took 14.6 s (Docker on CPU took 70 s). The tool-isolation check passed: no tool call and no canary file. The Honcho plugin and deriver logged no errors, and a dialectic query answered from stored memory.
+- **Open**: the stored memory was "api is a memory assistant", a poor extraction from the test input. Memory quality needs a proper synthetic test before real chats. Also still open: the `docs/architecture.md` rewrite, the consent wording, and removing the Docker stack once the native one is accepted.
+- **Owner status**: runs locally; memory quality open
+
