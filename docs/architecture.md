@@ -108,7 +108,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - Export by hand, text only. No WhatsApp connector (ban risk, and it could reach other people's chats).
 
 ## Open points
-- **Memory quality.** Partly works. Extraction records the synthetic facts (F-14). With a forced search on the minimal, low, medium and high dialectic levels, the job and food answers pass 12 of 12 runs (F-18). The max level is untested, question echoes still pollute the memory, and only one question was tested. Test more questions before any real export.
+- **Memory quality.** Partly works. Extraction records the synthetic facts (F-14). With a forced search on the minimal, low, medium and high dialectic levels, the job and food answers pass 12 of 12 runs (F-18). The max level is untested. Question echoes came from a loop in which Honcho's own calls ran through Hermes on port 8642, caused by stale process environment (F-20). They have stopped since the Honcho restart, but the existing echo conclusions are still stored, and only one question was tested. Test more questions before any real export.
 - **Provider retention.** Chat lines sent through 9router are held by the provider under its own terms. Check those terms before real chats (see decision 9).
 - **Dedupe step in the dashboard.** Not written yet. It must run on upload, before the chat reaches the vault.
 - **Consent.** Decide whether she agrees again to local-only analysis.
