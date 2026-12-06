@@ -1,6 +1,6 @@
 # Native Mac-only stack
 
-Runs the whole system on the Mac, on localhost only: Postgres 15 with pgvector, Redis, Ollama (`qwen2.5-hermes-64k`), the embedder, Honcho, and Hermes 0.23.6. See `specs/001-implementation-decisions/decisions.md` (decisions 7 and 8) and `architecture-check.md` (F-11).
+Runs the whole system on the Mac, on localhost only: Postgres 15 with pgvector, Redis, the embedder, Honcho, and Hermes 0.23.6. The chat model goes through 9router on `127.0.0.1:20128`. See `specs/001-implementation-decisions/decisions.md` (decisions 7 and 8) and `architecture-check.md` (F-11).
 
 ## One-time setup
 
@@ -10,7 +10,7 @@ Runs the whole system on the Mac, on localhost only: Postgres 15 with pgvector, 
 4. Install Hermes with the project's uv overrides. Extract `override-dependencies` from its `pyproject.toml` into a file and run `SETUPTOOLS_SCM_PRETEND_VERSION=0.23.6 uv pip install --override overrides.txt -e $NATIVE_HOME/src/hermes-agent`. Install `honcho-ai==2.11.0` (wheel SHA-256 `4f28c1cf…199f0e`).
 5. In `$NATIVE_HOME/src/honcho`: `uv sync --frozen`. Initialize Postgres: `initdb -D $NATIVE_HOME/pgdata -U postgres --auth=trust --encoding=UTF8 --locale=C`, start it with `LC_ALL=C`, run `CREATE EXTENSION vector;`, then `.venv/bin/python scripts/provision_db.py` and `scripts/configure_embeddings.py --yes` (migrates to 384 dimensions).
 6. Copy the patched plugin into `$NATIVE_HOME/data/plugins/honcho` from `backend/local/hermes-honcho/deps/patched/hermes-plugin-honcho` (run `backend/local/hermes-honcho/fetch-plugin.sh` first), and copy `backend/local/hermes/config.yaml` to `$NATIVE_HOME/data/config.yaml`, then change `base_url` to `http://127.0.0.1:11434/v1`.
-7. Pull the model and make the 64K variant: `ollama pull qwen2.5:7b-instruct` and `ollama create qwen2.5-hermes-64k -f backend/local/ollama/Modelfile.hermes-64k`.
+7. Start 9router bound to localhost only: `9router -H 127.0.0.1 -n -t --skip-update`. Store its API key in `~/hermes-native/secrets/ninerouter.env` as `export NINEROUTER_API_KEY=...` (chmod 600, outside the repo).
 8. The embedder needs numpy, fastapi, uvicorn and pydantic in the Hermes venv.
 
 ## Run

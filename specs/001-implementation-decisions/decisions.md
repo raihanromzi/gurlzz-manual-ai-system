@@ -86,7 +86,7 @@ Entries are never deleted.
 
 ## 8. Chat model: local Ollama (2026-12-06)
 
-- **Status**: selected
+- **Status**: superseded by decision 9 (2026-12-06). Ollama is removed.
 - **Choice**: `qwen2.5:7b-instruct`, served by Ollama on the Mac, with a 64K-context variant (`qwen2.5-hermes-64k`) because Hermes requires at least 64K. Anthropic is removed as a provider and as a fallback.
 - **Reason**: The owner wants no model calls outside the Mac. The 7B model fits on 18 GB of memory. Its memory-extraction quality is not yet tested, so this is an open risk.
 - **Architecture requirement satisfied**: the "only Anthropic caller" rule in `CLAUDE.md` no longer applies, because there is no provider outside the Mac. The "send only task-relevant lines" rule still stands.
@@ -94,4 +94,17 @@ Entries are never deleted.
   - Memory-extraction quality (the Honcho deriver) is untested with the local model. It needs a synthetic test before real chats are used.
   - Consent text in `docs/architecture.md` says chats go to Anthropic. It must be updated, and the owner decides whether re-consent is needed.
   - Docker's memory limit (7.7 GB) is too low for the 64K variant. It must be raised to about 12 GB.
+
+## 9. Chat model: 9router on localhost (2026-12-06)
+
+- **Status**: selected by the owner
+- **Choice**: Hermes calls the chat model through 9router, an OpenAI-compatible router on `http://127.0.0.1:20128/v1`. The active route is `cx/gpt-5.6-terra`, through a Codex (ChatGPT) login connected in 9router. Ollama and the local 7B model are removed. Anthropic API is not used.
+- **Reason**: The owner already pays for ChatGPT Pro and Gemini AI Pro. Pay-per-token APIs were not wanted, and local inference slowed the Mac (about 2.2 GB for the model runner).
+- **Privacy change**: Chat lines and memory extraction now leave the Mac for the provider behind 9router. This supersedes decision 8's "nothing leaves the Mac" rule. Embeddings and the Postgres and Redis stores stay local.
+- **Safeguards applied**: 9router was restarted bound to `127.0.0.1` only. Its listener had been on all interfaces. The key is in `~/hermes-native/secrets/ninerouter.env` (chmod 600, outside the repo) and is never committed.
+- **Open**:
+  - The Codex login in 9router is under an address that is not the owner's own. Confirm the owner controls that account before any real chat is sent through it.
+  - Check the provider's terms for using a consumer subscription through a third-party router.
+  - Her consent was given for cloud analysis at the start, but the consent text in `docs/architecture.md` must be re-checked with the owner.
+  - Memory-extraction quality through the new model is untested. Run synthetic chats first.
 

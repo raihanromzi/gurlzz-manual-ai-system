@@ -41,14 +41,14 @@ Updated 2026-12-06 for the owner's decision 7 and 8 in `specs/001-implementation
 ```mermaid
 flowchart TD
     U[You] -->|Export only her chat, text only, then upload in dashboard| DASH
-    subgraph MAC[Your Mac, nothing leaves it]
+    subgraph MAC[Your Mac, services on localhost]
         DASH[Dashboard, localhost only, login required]
         V[(Obsidian vault, source of truth)]
         O[Obsidian app] <--> V
         H[Hermes agent: dr. Love and Mr. Analytics personas]
         M[Honcho API and deriver, Lv2, derived from vault]
         DB[(Postgres with pgvector, Redis)]
-        L[Ollama: qwen2.5 7B, 64K context]
+        L[9router on localhost: routes to your provider account]
         E[Embedder: all-MiniLM-L6-v2]
         CR[Cron: export reminder, diary reminder, periodic reports]
         H <--> V
@@ -75,7 +75,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 | Dashboard | Runs on the Mac, bound to localhost only. Shows the Mr. Analytics metrics, the periodic reports as an animated landing page, and the date album. Chat exports, diary template and photo upload happen here. Login required |
 | Dashboard chat upload | Receives her hand-exported chat (text only). Removes duplicates by hashing each message, then saves to the vault. The raw upload is kept. No topic exclusions. Not written yet |
 | Hermes | Agent running natively on the Mac (`backend/local/native`). Calls only the local model. Exposes an OpenAI-compatible endpoint on localhost that Honcho uses for its model calls |
-| Local model | Ollama on the Mac, serving `qwen2.5:7b-instruct` with a 64K context variant. Hermes requires at least 64K. Chat, summaries and memory extraction run here |
+| Chat model | 9router on localhost (OpenAI-compatible, `http://127.0.0.1:20128/v1`), routing to the provider account set up in 9router. Currently `cx/gpt-5.6-terra` through a Codex (ChatGPT) login. Hermes requires at least 64K context. Chat, summaries and memory extraction go through it; see decision 9 |
 | Hermes config files | `souls.md` (personality), `agents.md` (rules), `user.md` (your own profile facts). Written down and kept |
 | dr. Love persona | Relationship coach. File: `personas/dr_love.md` |
 | Mr. Analytics persona | Dashboard analytics. File: `personas/mr_analytics.md` |
@@ -84,7 +84,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 | Level 1 memory | Short-term context inside one conversation; forgotten afterward |
 | Obsidian vault | A folder of Markdown files on the Mac, opened by Obsidian and read by Hermes. Level 3 memory and the source of truth |
 | Cron jobs | Export reminder (every two weeks), nightly diary reminder, monthly, quarterly and yearly reports. They run only while the Mac is awake |
-| Model provider | None outside the Mac. No API key, no external provider, no fallback |
+| Model provider | An external provider, reached through 9router. Chat lines and memory extraction leave the Mac for that provider. No Anthropic, no Telegram |
 
 ## Data flow and storage rules
 - Your diary is written by you in the dashboard template. Entries are auto-saved to the vault.
@@ -92,7 +92,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - Photos are uploaded by hand in the dashboard only, and stored in the vault.
 - The monthly, quarterly and yearly reports analyze her chats and your diary. Dr. Love and Mr. Analytics write them together. They are auto-saved to the vault and published as an animated landing page.
 - The vault is the source of truth. If Honcho and the vault disagree, the vault wins. Honcho can be rebuilt from the vault at any time.
-- Nothing is sent off the Mac. The model, memory and embeddings all run locally.
+- Chat lines and memory extraction are sent to the provider behind 9router (decision 9). Embeddings and the Postgres and Redis stores stay on the Mac.
 - The vault is one copy on the Mac. There is no second copy to sync. Backups are a separate, encrypted copy (see Open points).
 
 ## Consent and data rules
@@ -114,7 +114,8 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - **Hermes built-in memory files.** `MEMORY.md` and `USER.md` run alongside Honcho at `~/.hermes/memories/`, outside the vault. Keep them, and they are on the deletion list. Confirm they are still updated before relying on the deletion list.
 - **Backups.** An encrypted backup separate from the vault is needed, and its location and key custody are still to be decided.
 - **Dashboard login.** Passkeys need a secure origin. Localhost counts as one, so confirm that a passkey works on the Mac with a recovery method (finding F-2).
-- **Speed.** Native inference runs about 27 tokens per second on this Mac, but the model still needs a real-data check for response time.
+- **Speed.** Measure response time through 9router with synthetic chats before real data.
+- **Provider consent.** Her consent was given for cloud analysis at the start. Confirm with her that the chosen provider account is acceptable, and that the Codex login is the owner's account (see decision 9).
 
 ## Security
 - Services bind to localhost only. No port is open to the network.
