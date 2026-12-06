@@ -229,3 +229,12 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Also stale, harmless**: the embedder (PID 11015) still carries the old environment. It does not call a model, so it was left running. A full `stop.sh` then `start.sh` will reset it.
 - **Lesson**: check the live environment of a running process (`ps -Eww`), not only `env.sh`, after any config change.
 
+
+### F-21: Dashboard passkey login built on localhost with a second passkey as recovery (2026-12-06)
+
+- **Decision (owner)**: passkeys on localhost, with Tailscale dropped. The recovery method is a second passkey on a second device.
+- **Built**: `frontend/src/lib/server/auth/` (store, sessions, config, cookie), `frontend/src/routes/api/auth/*`, `frontend/src/routes/setup`, `frontend/src/routes/login`, and the guard in `frontend/src/hooks.server.ts`. The library is `@simplewebauthn/server` 14.1.0 and `@simplewebauthn/browser` 14.0.0.
+- **Rules**: at most two passkeys. A third is refused. The last passkey cannot be removed. Setup needs a one-time token, which is written to `~/hermes-native/secrets/dashboard-setup-token` (mode 600) and deleted after two passkeys. Sessions last 12 hours, are kept in memory, and are sent as an HttpOnly, SameSite=Strict cookie. Each challenge is used once and expires after 5 minutes. A counter that does not advance is refused.
+- **Checked**: 20 tests pass (`npm test`; the new auth tests cover the rules, the store file mode, the setup token, sessions and challenges). `npm run verify` passes. Over HTTP, the built server redirects pages to `/setup`, returns 401 for the API when signed out, refuses a wrong setup token, and returns passkey options with `rp.id` = `localhost`. The setup page renders in the browser.
+- **Not checked**: a real passkey registration and sign-in on the Mac, and recovery (sign in with the second passkey after removing the first). The browser's virtual authenticator was not available in this session, so the WebAuthn ceremony has not run end to end.
+- **Open**: the sessions are in memory, so a restart signs the owner out (acceptable for localhost). The page styling is plain; the design rules in `frontend/DESIGN.md` (shadcn, Tailwind) are not applied yet.

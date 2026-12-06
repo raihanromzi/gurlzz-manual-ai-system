@@ -25,8 +25,9 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [ ] Review tasks 1–3 and decide how to resolve the open route checks (max level, more questions) before proceeding.
 
 ## Task 4: Secure local access
-- [ ] Bind every service to localhost only (Hermes 8642, Honcho 8000, embedder 8080, 9router 20128, Postgres, Redis); require a passkey login on the dashboard (owner choice 2026-12-06: passkey on localhost, Tailscale dropped), with a tested recovery method (F-2); keep secrets out of the vault and Git.
-- Verification: check the listeners (`lsof -nP -iTCP -sTCP:LISTEN`), confirm no port is reachable from another host, and test authorized and unauthorized dashboard access. 9router is bound to 127.0.0.1 (done 2026-12-06).
+- [~] Bind every service to localhost only (Hermes 8642, Honcho 8000, embedder 8080, 9router 20128, Postgres, Redis); require a passkey login on the dashboard (owner choice 2026-12-06: passkey on localhost, Tailscale dropped), with a tested recovery method (F-2); keep secrets out of the vault and Git.
+- Progress (2026-12-06): listeners checked; 9router bound to 127.0.0.1. Dashboard passkey login is built in `frontend/src/lib/server/auth/` with two passkeys (second = recovery), a setup token, sessions, and a guard in `frontend/src/hooks.server.ts`. Unit tests pass (`npm test`). Server checks pass: the page guard redirects, the API returns 401, and a wrong setup token is refused. Not yet run: a real passkey registration and sign-in on the Mac, and the recovery test (sign in with the second passkey after removing the first).
+- Verification: check the listeners (`lsof -nP -iTCP -sTCP:LISTEN`), confirm no port is reachable from another host, and test authorized and unauthorized dashboard access.
 - Depends on: 1, 3. Likely files: run scripts, dashboard auth config, security notes. Scope: M.
 
 ## Task 5: Set up vault layout and version recovery (Mac only)

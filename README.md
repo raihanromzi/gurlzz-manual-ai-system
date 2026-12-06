@@ -17,7 +17,8 @@ The repository currently holds the approved design and the implementation plan. 
 | Implementation plan | Approved by the owner on 2026-12-05. See [tasks/plan.md](tasks/plan.md) |
 | Task 1: decisions | Settled: TypeScript, SvelteKit + Svelte 5 + shadcn-svelte, passkey login, JSON fixtures, Mac-only hosting, chat model via 9router (decision 9; decision 8's local model is superseded). The VPS decision is superseded. See [decisions](specs/001-implementation-decisions/decisions.md) |
 | Task 2: Honcho route | Proven natively on the Mac (F-11): Honcho → Hermes → 9router (localhost) → provider for chat and memory, and Honcho → local embedder (all-MiniLM-L6-v2, 384 dimensions). A synthetic chat took 14.6 s, and the tool-isolation check passed. Memory: job and food answers pass 12 of 12 with a forced search at four dialectic levels (F-18). An echo loop from stale Honcho env was stopped (F-20). Open: 9router needs a localhost restart, and existing echo conclusions remain. Telegram is dropped. See [tasks/todo.md](tasks/todo.md) and [architecture-check.md](specs/001-implementation-decisions/architecture-check.md) |
-| Tasks 4–20 | Not started. See [tasks/todo.md](tasks/todo.md) |
+| Task 4: local access | In progress. Passkey login on localhost is built with two passkeys (the second is the recovery). Real passkey ceremony not yet run. Services listen on localhost. See [tasks/todo.md](tasks/todo.md) |
+| Tasks 5–20 | Not started. See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](frontend/DESIGN.md) |
 | CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |
 | Code, build, tests | Task 3 skeleton in `frontend/` (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` passes. Backend stack and native Mac scripts in `backend/`. See [AGENTS.md](AGENTS.md#commands-verified) |

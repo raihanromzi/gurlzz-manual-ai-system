@@ -20,6 +20,7 @@
 		"@sveltejs/adapter-node": "^6.0.6",
 		"@sveltejs/kit": "^3.5.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@types/node": "^24.19.4",
 		"prettier": "^3.10.2",
 		"prettier-plugin-svelte": "^4.2.0",
 		"svelte": "^5.60.2",
@@ -27,5 +28,9 @@
 		"typescript": "^6.0.3",
 		"vite": "^8.4.1",
 		"vitest": "^5.1.2"
+	},
+	"dependencies": {
+		"@simplewebauthn/browser": "^14.0.0",
+		"@simplewebauthn/server": "^14.1.0"
 	}
 }

@@ -49,9 +49,8 @@ Entries are never deleted.
 - **Choice**: passkeys (WebAuthn) for the dashboard login, in addition to Tailscale.
 - **Reason**: The owner chose it. A passkey is phishing-resistant and leaves no password to store or leak.
 - **Architecture requirement satisfied**: the dashboard requires a login in addition to Tailscale (`docs/architecture.md`, "Dashboard").
-- **Conditions to verify in task 4** (see [architecture-check.md](architecture-check.md), finding F-2):
-  - Passkeys need a secure origin. The dashboard must be served over HTTPS under a stable tailnet name.
-  - Losing every passkey device must not lock the owner out. A recovery method must be set up and tested.
+- **Updated 2026-12-06 (owner)**: Tailscale is dropped, so the login is a passkey on localhost. Browsers treat `http://localhost` as a secure origin, so no HTTPS name is needed. The recovery method is a second passkey on a second device (owner choice). The store allows at most two passkeys and refuses to remove the last one.
+- **Still to verify**: a real passkey ceremony on the Mac (not yet run); see [architecture-check.md](architecture-check.md), finding F-2.
 
 ---
 

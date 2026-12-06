@@ -114,7 +114,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - **Consent.** Decide whether she agrees again to local-only analysis.
 - **Hermes built-in memory files.** `MEMORY.md` and `USER.md` run alongside Honcho at `~/.hermes/memories/`, outside the vault. Keep them, and they are on the deletion list. Confirm they are still updated before relying on the deletion list.
 - **Backups.** An encrypted backup separate from the vault is needed, and its location and key custody are still to be decided.
-- **Dashboard login.** Passkeys need a secure origin. Localhost counts as one, so confirm that a passkey works on the Mac with a recovery method (finding F-2).
+- **Dashboard login.** Built: a passkey login on localhost with two passkeys, the second one as recovery (finding F-2). Still to confirm: a real passkey ceremony on the Mac, and recovery with the second passkey.
 - **Speed.** Measure response time through 9router with synthetic chats before real data.
 - **Provider consent.** Her consent was given for cloud analysis at the start. Confirm with her that the chosen provider account is acceptable, and that the Codex login is the owner's account (see decision 9).
 
