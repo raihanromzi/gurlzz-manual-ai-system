@@ -19,7 +19,8 @@ The repository currently holds the approved design and the implementation plan. 
 | Task 2: Honcho route | Proven natively on the Mac (F-11): Honcho → Hermes → 9router (localhost) → provider for chat and memory, and Honcho → local embedder (all-MiniLM-L6-v2, 384 dimensions). A synthetic chat took 14.6 s, and the tool-isolation check passed. Memory: job and food answers pass 12 of 12 with a forced search at four dialectic levels (F-18). An echo loop from stale Honcho env was stopped (F-20). Open: 9router needs a localhost restart, and existing echo conclusions remain. Telegram is dropped. See [tasks/todo.md](tasks/todo.md) and [architecture-check.md](specs/001-implementation-decisions/architecture-check.md) |
 | Task 4: local access | Done (2026-12-06), with the recovery test waived and not passed. Passkey sign-in works on the Mac and the phone; the store still holds both passkeys. Services listen on localhost. See [tasks/todo.md](tasks/todo.md) |
 | Task 5: vault | Done. The vault is `/Users/raihanromzi/Documents/Hermes/hermes-vault`, a git repository opened in Obsidian. See [tasks/todo.md](tasks/todo.md) |
-| Tasks 6–20 | Not started; several are blocked by owner decisions (backup disk, consent wording, provider retention). See [tasks/todo.md](tasks/todo.md) |
+| Task 6: backup | Removed by the owner (decision 10): no separate backup; the data stays on this Mac. |
+| Tasks 7–20 | Not started; several need owner decisions (consent wording, provider retention). See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](frontend/DESIGN.md) |
 | CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |
 | Code, build, tests | Task 3 skeleton in `frontend/` (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` passes. Backend stack and native Mac scripts in `backend/`. See [AGENTS.md](AGENTS.md#commands-verified) |
@@ -48,7 +49,7 @@ docker build --target verify -t hermes-dashboard:verify frontend
 
 The next implementation tasks are in [tasks/todo.md](tasks/todo.md):
 
-1. Review the open points in [docs/architecture.md](docs/architecture.md) (consent, provider retention, backups, memory quality).
+1. Review the open points in [docs/architecture.md](docs/architecture.md) (consent, provider retention, memory quality; backups were removed by decision 10).
 2. Prove the Honcho model route with synthetic data.
 
 Use only synthetic data. The plan does not allow real private data until the deletion, consent and provider-retention checks are done.

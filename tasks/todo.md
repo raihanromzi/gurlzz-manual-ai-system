@@ -4,7 +4,7 @@
 
 Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), and the application skeleton passes `npm run verify` (Task 3). Memory: extraction works (F-14), and the job and food answers pass 12 of 12 with a forced search at the minimal, low, medium and high levels (F-18). An echo loop caused by stale Honcho process environment was found and stopped (F-20). Existing echo conclusions are still stored.
 
-9router is now bound to 127.0.0.1:20128 (restarted 2026-12-06; the chat route was checked through Hermes). Max dialectic level passed 3 of 3 (F-22), with one allergy-wording caveat. Localhost listeners checked (F-22). Consent wording, provider retention, and backup choices need owner decisions (see "Owner decisions" at the end). Task 4 is done. Passkey sign-in works on both passkeys. The owner waived the recovery test (2026-12-06), which is NOT passed: the store still holds both passkeys, so the recovery path is unverified. Task 6 onward is blocked (see each task). The earlier status is in `specs/001-implementation-decisions/decisions.md` and `architecture-check.md`.
+9router is now bound to 127.0.0.1:20128 (restarted 2026-12-06; the chat route was checked through Hermes). Max dialectic level passed 3 of 3 (F-22), with one allergy-wording caveat. Localhost listeners checked (F-22). Consent wording and provider retention need owner decisions. Backup (Task 6) was removed by the owner (decision 10) (see "Owner decisions" at the end). Task 4 is done. Passkey sign-in works on both passkeys. The owner waived the recovery test (2026-12-06), which is NOT passed: the store still holds both passkeys, so the recovery path is unverified. Task 6 was removed. Task 7 is next; its consent wording still needs the owner (see the owner decisions). The earlier status is in `specs/001-implementation-decisions/decisions.md` and `architecture-check.md`.
 
 ## Task 1: Record implementation decisions
 - [x] Select language, dashboard framework, authentication approach, and fixture format; record reasons. *(Done 2026-12-06: TypeScript; SvelteKit + Svelte 5 + shadcn-svelte; login with a passkey; JSON fixtures. The VPS and OS choice is superseded: the system runs on the Mac only, decision 7.)*
@@ -35,23 +35,21 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Verification: create a synthetic change, an edit and a delete; recover each one from the chosen version store; confirm Hermes can mount only the vault.
 - Depends on: 4. Likely files: vault layout, operations notes. Scope: S.
 
-## Task 6: Rehearse encrypted backup and restore
-- [ ] Document and configure an encrypted backup of the vault on a separate disk, with key custody and a snapshot inventory. Confirm FileVault is on before real data.
-- Verification: restore synthetic files from the backup alone, and record deletion limits for backups and snapshots.
-- Depends on: 5. Likely files: backup configuration, restore runbook. Scope: M.
+## Task 6: Rehearse encrypted backup and restore (removed by owner, 2026-12-06)
+- [-] Removed. The owner runs the system on this Mac only and keeps the data here, accepting the loss risk (decision 10). No separate backup is configured. FileVault is on (checked 2026-12-06).
 
-### Checkpoint 2
-- [ ] Review local access, version recovery and backup restore evidence.
+### Checkpoint 2 (removed with Task 6)
+- [-] Review local access and version recovery. Backup restore evidence is not required (decision 10).
 
 ## Task 7: Define consent and data provenance
 - [ ] Record consent and withdrawal state and attributable data categories without storing private content in logs; define the partial deletion scope and what is visible in reports.
 - Verification: review state transitions and synthetic records, including diary preservation and the provider-side copies made through 9router, which the system cannot delete.
-- Depends on: 1, 6. Likely files: consent design, data schema. Scope: S.
+- Depends on: 1. Likely files: consent design, data schema. Scope: S. (Task 6 removed, decision 10.)
 
 ## Task 8: Implement stop and deletion controls
 - [ ] Make withdrawal block further collection and analysis of her data while preserving the user's diary. Implement inventory-driven partial and full deletion across the local copies and derived state: vault, raw exports, Honcho conclusions and messages, Hermes memory and logs, version store and backups.
 - Verification: rehearse with synthetic markers in the vault, raw exports, Honcho (including the echo conclusions, F-19 and F-20), Hermes memory, logs, the version store and backups. Report copies that cannot be reached honestly, and prevent deleted data from returning on restore.
-- Depends on: 2, 6, 7. Likely files: deletion service, operations runbook, tests. Scope: M; split per storage subsystem if needed.
+- Depends on: 2, 7. Likely files: deletion service, operations runbook, tests. Scope: M; split per storage subsystem if needed. Backups are not in the inventory (none exist, decision 10).
 
 ## Task 9: Import text chat exports
 - [ ] Add authenticated manual text-only upload with bounded validation, raw retention and deterministic deduplication before vault writes; handle repeated and partial imports safely.
@@ -61,7 +59,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 ## Task 10: Verify the real-data gate
 - [ ] Document provider retention and disclosure (the chat model reaches a provider through 9router), consent, FileVault, the deletion inventory, backup limits, and how unsupported deletion cases are resolved.
 - Verification: repeat the synthetic stop and deletion tests and the import tests; confirm no real export is accepted until the prerequisites are met.
-- Depends on: 2, 6, 8, 9. Likely files: readiness checklist, operations notes. Scope: S.
+- Depends on: 2, 8, 9. Likely files: readiness checklist, operations notes. Scope: S. Backup limits are not applicable (decision 10).
 
 ### Checkpoint 3
 - [ ] Review the evidence and authorize real-data use only when the data gate is satisfied.
@@ -132,6 +130,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [ ] Review all acceptance criteria, unresolved decisions and operational evidence before real use.
 
 ## Owner decisions needed
+- Backup (Task 6): removed 2026-12-06. The owner keeps the data on this Mac and accepts the loss risk (decision 10).
 - Reminder mechanism (Task 17): decided 2026-12-06 as dashboard only. Build it after Task 7 (consent).
 - Consent wording and provider retention disclosure (Tasks 7 and 10).
 - Whether to delete the existing echo conclusions in Honcho (F-20). This is permanent.

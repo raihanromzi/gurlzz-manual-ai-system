@@ -107,3 +107,14 @@ Entries are never deleted.
   - Her consent was given for cloud analysis at the start, but the consent text in `docs/architecture.md` must be re-checked with the owner.
   - Memory-extraction quality through the new model is untested. Run synthetic chats first.
 
+## 10. No separate encrypted backup (2026-12-06)
+
+- **Status**: selected by the owner. This removes a safeguard the architecture previously required.
+- **Choice**: no separate encrypted backup disk. The owner runs the system on this Mac only and keeps the data here. Task 6 (encrypted backup and restore) is removed from the plan.
+- **Reason**: the owner chose to be responsible for keeping the data on the Mac and did not want to attach an external disk.
+- **Consequences**:
+  - The vault has one copy, with git history on the same disk. A disk failure, theft or accidental deletion of the whole folder loses the data.
+  - Tasks 7, 8 and 10 no longer depend on Task 6. The deletion inventory still lists "encrypted backups"; none exist, so nothing is listed for them.
+  - FileVault must stay on (checked on 2026-12-06: on).
+- **Open**: the owner accepts the loss risk. Revisit if the data becomes irreplaceable or a second Mac or disk is added.
+

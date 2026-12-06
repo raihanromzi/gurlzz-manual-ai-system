@@ -264,3 +264,12 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 
 - **Recovery check (2026-12-06, not passed yet)**: the owner reported the Mac passkey removed. The store still holds both passkeys (labels "Passkey 1" and "Passkey 2"; the second is the phone), and the status endpoint reports 2. The log has no request history, so the failed step is not yet known. Task 4 stays open until the store shows one passkey and a phone sign-in works.
 - **Owner decision (2026-12-06)**: Task 4 is marked done with the recovery test waived, not passed. The second passkey's recovery path is unverified and must be tested before it is relied on.
+
+### F-25: Encrypted backup removed by the owner (2026-12-06)
+
+- **Decision**: the owner runs the system on this Mac only and keeps the data here, accepting the loss risk. Task 6 (encrypted backup on a separate disk) is removed. See decision 10 in `decisions.md`.
+- **Checked before the change**: no external disk is attached (`diskutil list external physical` is empty). FileVault is on (`fdesetup status`).
+- **Docs updated**: `docs/architecture.md` (backups row, deletion list, open points, security), `tasks/todo.md` (Task 6 removed, Checkpoint 2 removed, dependencies of Tasks 7, 8 and 10 updated), `README.md` status and open points.
+- **Not changed**: `.specify/memory/constitution.md` still names encrypted backups on the VPS and Mac. It is governance text, so it needs an explicit amendment before it is edited. Also `tasks/plan.md` is already marked superseded and was left as it is.
+- **Consequence**: a disk failure, theft or deletion of the vault folder loses the data. The vault has git history on the same disk, which does not protect against that.
+

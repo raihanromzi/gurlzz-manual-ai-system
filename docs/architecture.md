@@ -93,7 +93,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - The monthly, quarterly and yearly reports analyze her chats and your diary. Dr. Love and Mr. Analytics write them together. They are auto-saved to the vault and published as an animated landing page.
 - The vault is the source of truth. If Honcho and the vault disagree, the vault wins. Honcho can be rebuilt from the vault at any time.
 - Chat lines and memory extraction are sent to the provider behind 9router (decision 9). Embeddings and the Postgres and Redis stores stay on the Mac.
-- The vault is one copy on the Mac. There is no second copy to sync. Backups are a separate, encrypted copy (see Open points).
+- The vault is one copy on the Mac. There is no second copy and no backup. The owner keeps the data on this Mac and accepts the loss risk (decision 10 in `specs/001-implementation-decisions/decisions.md`).
 
 ## Consent and data rules
 - She consented to her chats being saved and analyzed, and to the features listed under "About her." That consent was given for analysis that went to a cloud provider. Chat lines now go to the provider behind 9router (decision 9). **Open:** the owner decides whether she needs to agree again, and must confirm which provider account is used.
@@ -103,7 +103,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - A reminder every two weeks prompts the export.
 - Chats, diaries and reports are kept until she asks for deletion. Nothing is purged automatically.
 - She can ask at any time for her chats and their analysis to be deleted. Every deletion request, partial or full, uses the one list below.
-- The deletion list, used for every request: the vault copies, raw exports, Honcho memory (Postgres and Redis), Hermes memory files (`MEMORY.md`, `USER.md`), trash, encrypted backups, and Hermes session logs. Provider-side copies are not on this list: chat lines sent through 9router are kept by that provider under its own retention terms, and this system cannot delete them. Disclose this before real chats.
+- The deletion list, used for every request: the vault copies, raw exports, Honcho memory (Postgres and Redis), Hermes memory files (`MEMORY.md`, `USER.md`), trash, and Hermes session logs. No encrypted backup exists (decision 10), so none is listed. Provider-side copies are not on this list: chat lines sent through 9router are kept by that provider under its own retention terms, and this system cannot delete them. Disclose this before real chats.
 - If she says stop, the same deletion list applies in full, and collection about her pauses. No new chat exports are accepted, and the reports and personas stop writing about her. Your diary is not affected.
 - Export by hand, text only. No WhatsApp connector (ban risk, and it could reach other people's chats).
 
@@ -113,7 +113,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - **Dedupe step in the dashboard.** Not written yet. It must run on upload, before the chat reaches the vault.
 - **Consent.** Decide whether she agrees again to local-only analysis.
 - **Hermes built-in memory files.** `MEMORY.md` and `USER.md` run alongside Honcho at `~/.hermes/memories/`, outside the vault. Keep them, and they are on the deletion list. Confirm they are still updated before relying on the deletion list.
-- **Backups.** An encrypted backup separate from the vault is needed, and its location and key custody are still to be decided.
+- **Backups.** Removed by the owner (decision 10). No separate backup is kept. The owner is responsible for keeping the data on this Mac, and the risk of losing it is accepted.
 - **Dashboard login.** Built: a passkey login on localhost with two passkeys, the second one as recovery (finding F-2). Still to confirm: a real passkey ceremony on the Mac, and recovery with the second passkey.
 - **Speed.** Measure response time through 9router with synthetic chats before real data.
 - **Provider consent.** Her consent was given for cloud analysis at the start. Confirm with her that the chosen provider account is acceptable, and that the Codex login is the owner's account (see decision 9).
@@ -124,4 +124,4 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - FileVault on the Mac before the first export.
 - Keep secrets out of Git and the vault. The local keys are placeholders.
 - Mount only this vault into Hermes.
-- Keep a separate encrypted backup. A second copy on the same disk is not a backup.
+- No separate backup (decision 10). The vault is kept on this Mac only, with FileVault on. Losing the disk loses the data.
