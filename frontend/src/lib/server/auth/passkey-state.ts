@@ -18,9 +18,11 @@ export function loadState(): AuthState {
 /** Compares the setup token in constant time, so a wrong guess gives no timing hint. */
 export function setupTokenMatches(given: unknown): boolean {
 	const expected = readSetupToken(SETUP_TOKEN_FILE);
-	if (!expected || typeof given !== 'string' || given.length !== expected.length) return false;
+	// Trim pasted whitespace, which is the usual cause of a mismatch.
+	const candidate = typeof given === 'string' ? given.trim() : '';
+	if (!expected || candidate.length !== expected.length) return false;
 	let diff = 0;
-	for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ given.charCodeAt(i);
+	for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ candidate.charCodeAt(i);
 	return diff === 0;
 }
 
