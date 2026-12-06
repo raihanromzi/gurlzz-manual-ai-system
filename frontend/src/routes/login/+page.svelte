@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { startAuthentication } from '@simplewebauthn/browser';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Alert from '#lib/components/ui/alert/index.js';
 
 	let message = $state('');
 	let busy = $state(false);
@@ -33,9 +36,17 @@
 	}
 </script>
 
-<h1>Sign in</h1>
-<p>Use one of your passkeys. Synthetic data only.</p>
-<button type="button" onclick={signIn} disabled={busy}>Sign in with passkey</button>
-{#if message}
-	<p role="alert">{message}</p>
-{/if}
+<Card.Root class="w-full">
+	<Card.Header>
+		<Card.Title class="text-xl font-semibold">Sign in</Card.Title>
+		<Card.Description>Use one of your passkeys. Synthetic data only.</Card.Description>
+	</Card.Header>
+	<Card.Content class="flex flex-col gap-4">
+		{#if message}
+			<Alert.Root variant="destructive">
+				<Alert.Description>{message}</Alert.Description>
+			</Alert.Root>
+		{/if}
+		<Button class="w-full" onclick={signIn} disabled={busy}>Sign in with passkey</Button>
+	</Card.Content>
+</Card.Root>

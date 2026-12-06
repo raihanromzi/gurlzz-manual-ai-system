@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/*
+ * Theme from DESIGN.md (Binance tokens, dark canvas, 0px corners).
+ * BinanceNova and BinancePlex are not bundled; the system sans-serif stands in until they are added.
+ */
+:root {
+	--radius: 0px;
+	--background: #0b0e11; /* canvas-dark */
+	--foreground: #eaecef; /* body */
+	--card: #1e2329; /* surface-card-dark */
+	--card-foreground: #eaecef;
+	--popover: #1e2329;
+	--popover-foreground: #eaecef;
+	--primary: #fcd535; /* primary */
+	--primary-foreground: #181a20; /* on-primary */
+	--secondary: #2b3139; /* surface-elevated-dark */
+	--secondary-foreground: #eaecef;
+	--muted: #2b3139;
+	--muted-foreground: #929aa5; /* muted-strong */
+	--accent: #2b3139;
+	--accent-foreground: #eaecef;
+	--destructive: #f6465d; /* trading-down, used for errors only */
+	--destructive-foreground: #ffffff;
+	--border: #2b3139; /* hairline-on-dark */
+	--input: #2b3139;
+	--ring: #3b82f6; /* info-ring */
+	color-scheme: dark;
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--radius-sm: 0px;
+	--radius-md: 0px;
+	--radius-lg: 0px;
+	--radius-xl: 0px;
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground antialiased;
+		font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+	}
+}
