@@ -1,10 +1,11 @@
-# Hermes config for the local route proof. No secret values here.
-# The provider is a custom OpenAI-compatible endpoint: the local mock stands in
-# for Anthropic. The key is read from the env var named in key_env.
+# Hermes config for the Mac-only local stack. No secret values here.
+# The chat model is served by Ollama on the Docker backend network (docker-compose.yml).
+# The 64K variant is required: Hermes refuses models with less than 64,000 tokens of context.
+# Create it once on the Mac: ollama create qwen2.5-hermes-64k -f ollama/Modelfile.hermes-64k
 model:
-  default: mock-model
+  default: qwen2.5-hermes-64k
   provider: custom
-  base_url: http://mock-llm:8080/v1
+  base_url: http://ollama:11434/v1
   key_env: MOCK_PROVIDER_KEY
 
 # No tools on the API endpoint: the default gives agent work the local,
@@ -20,16 +21,8 @@ plugins:
 memory:
   provider: honcho
 
-# Telegram: the bot token and allowed user come from the environment (docker-compose.yml).
-# base_url points at the local fake Bot API, not api.telegram.org.
-platforms:
-  telegram:
-    extra:
-      base_url: http://fake-telegram:8081
-      base_file_url: http://fake-telegram:8081/file
-
 # Concurrent Hermes runs. Hermes defaults to 10 and answers 429 above that; Honcho's dialectic
-# and deriver calls share this endpoint, so a burst got 429s and then 30 s client timeouts.
+# and deriver calls share this endpoint (F-9).
 gateway:
   api_server:
     max_concurrent_runs: 50

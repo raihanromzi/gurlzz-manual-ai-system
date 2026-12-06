@@ -35,7 +35,7 @@ Entries are never deleted.
 
 ## 3. VPS and operating system
 
-- **Status**: selected
+- **Status**: superseded (2026-12-06) by section 7. The original choice is kept for the record.
 - **Choice**: Ubuntu 24.04 LTS on a rented VPS. The provider is not yet chosen; it does not change the OS decision.
 - **Reason**: The owner chose it. It has long-term support and is widely documented for Docker and Tailscale.
 - **Architecture requirement satisfied**: the security rules in `docs/architecture.md`, "Security": SSH keys only, no password or root login, and no public ports. These are set up in task 4.
@@ -71,3 +71,27 @@ Entries are never deleted.
 - **Reason**: The owner chose it. A 384-value local model runs in less memory and faster than a 1536-value model. The migration was tested on the local stack (see [architecture-check.md](architecture-check.md), finding F-4).
 - **Model (2026-12-06, owner approved download)**: `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0), revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, safetensors weights of 90,868,376 bytes, SHA-256 `53aa5117…d9db` (matches the Hugging Face file ID). Hidden size 384. Stored in `docker/local/embedding-model/` (git-ignored, not committed).
 - **Serving (2026-12-06)**: `docker/local/embedder/` runs the model in numpy (no torch) on an OpenAI-compatible `/v1/embeddings` endpoint. It is built on the API image, so it downloads no new packages. Outputs are plausibility-checked (unit norm, similar sentences ~0.85, unrelated ~0.05), not compared to the reference library.
+
+---
+
+## 7. Hosting: Mac only (2026-12-06)
+
+- **Status**: selected
+- **Choice**: the whole system runs on the owner's Mac. There is no VPS, no Tailscale, and no Telegram. The dashboard is the interface, and it is reached only from the Mac.
+- **Reason**: The owner wants the system offline for privacy. Nothing leaves the Mac except what the owner chooses to export. Section 3 (VPS) and the Tailscale parts of section 1 and section 4 are superseded by this entry.
+- **Architecture requirement satisfied**: none of the approved VPS rules apply. The Mac-only rules are: no public ports, Docker services on an internal network, and the dashboard requires login. Each of these is re-checked in the Mac setup.
+- **Open**: the approved architecture docs (`docs/architecture.md`, `docs/architecture-diagram.html`) still describe the VPS. They need a rewrite, which the owner should review before it is merged.
+
+---
+
+## 8. Chat model: local Ollama (2026-12-06)
+
+- **Status**: selected
+- **Choice**: `qwen2.5:7b-instruct`, served by Ollama on the Mac, with a 64K-context variant (`qwen2.5-hermes-64k`) because Hermes requires at least 64K. Anthropic is removed as a provider and as a fallback.
+- **Reason**: The owner wants no model calls outside the Mac. The 7B model fits on 18 GB of memory. Its memory-extraction quality is not yet tested, so this is an open risk.
+- **Architecture requirement satisfied**: the "only Anthropic caller" rule in `CLAUDE.md` no longer applies, because there is no provider outside the Mac. The "send only task-relevant lines" rule still stands.
+- **Open**:
+  - Memory-extraction quality (the Honcho deriver) is untested with the local model. It needs a synthetic test before real chats are used.
+  - Consent text in `docs/architecture.md` says chats go to Anthropic. It must be updated, and the owner decides whether re-consent is needed.
+  - Docker's memory limit (7.7 GB) is too low for the 64K variant. It must be raised to about 12 GB.
+
