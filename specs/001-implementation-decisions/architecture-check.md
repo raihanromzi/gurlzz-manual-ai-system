@@ -167,3 +167,11 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Lesson**: the backlog is not just slow work. Honcho's background calls spend the subscription quota that the chat also uses. More workers make that worse. Restart the deriver only with a quota plan.
 - **Still open**: the backlog is not cleared. Clearing synthetic test data needs the owner's confirmation. Each Hermes API request still opens a new session; reusing sessions is a separate review. F-12 (extraction quality) is unchanged.
 
+### F-14: Memory extraction works with the cheap background route; chat check blocked (2026-12-06)
+
+- **Setup**: Honcho's deriver, summaries and dialectic use `Production Key/deepseek-v4-flash` through 9router (`env.sh`, 4 workers). Chat stays on `cx/gpt-5.6-terra`. The same four synthetic facts about a fictional person (pharmacist in Bogor, 7 a.m. shift, peanut allergy, favourite band, test marker) went through Hermes, then the queue was drained.
+- **Extraction: pass.** The queue drained to 0 (3,474 units, about 23 minutes). Honcho recorded conclusions for every synthetic fact, for example "api is allergic to peanuts", "api works as a pharmacist in Bogor", "api's shift starts at 7 in the morning", "api's favorite band is Sheila on 7", and the test marker. The earlier generic "api is a memory assistant" conclusions were no longer the top results.
+- **Dialectic chat: not verified.** The chat answer was "Model 'cx/gpt-5.6-terra' isn't available on custom. No active credentials for provider: codex". The Codex connection in 9router is inactive (`isActive=0`). That also breaks Hermes's chat. The dialectic query still reached the chat model, not the cheap route, so the chat path needs a separate check.
+- **Observed**: conclusions attribute the facts to the `api` peer, since the Hermes API sends every chat as `api`. Some conclusions repeat the same fact.
+- **Owner status**: extraction works on synthetic data. Chat is down until the Codex connection in 9router is reconnected (owner action), or Hermes's chat is switched to a route that is active. Real chats still wait for the dialectic check and the consent decision.
+

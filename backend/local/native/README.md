@@ -27,3 +27,8 @@ Logs are in `$NATIVE_HOME/logs`. Nothing here sends data off the Mac.
 `env.sh` sets `DERIVER_WORKERS=4`. The default of 1 processed about 4 units a minute and the queue kept growing. Each in-flight unit calls the chat model through 9router, so provider rate limits apply. Lower the value if 9router reports limits.
 
 **Warning (F-13):** with 4 workers, the deriver used the ChatGPT (Codex) subscription quota faster than it resets. 9router then returned HTTP 429, and Hermes stopped answering. The deriver is stopped now. Do not restart it at 4 workers until the quota plan is decided. Start it with `start.sh` only after that.
+
+## Honcho background model
+
+`env.sh` routes Honcho's deriver, summaries, and dialectic calls to `Production Key/deepseek-v4-flash` through 9router (`127.0.0.1:20128`). Hermes's chat stays on `cx/gpt-5.6-terra`. Honcho's key is read from `~/hermes-native/secrets/ninerouter.env`. The model name contains a space, so it must stay quoted in `env.sh`.
+

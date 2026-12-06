@@ -79,7 +79,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 | Hermes config files | `souls.md` (personality), `agents.md` (rules), `user.md` (your own profile facts). Written down and kept |
 | dr. Love persona | Relationship coach. File: `personas/dr_love.md` |
 | Mr. Analytics persona | Dashboard analytics. File: `personas/mr_analytics.md` |
-| Honcho | Level 2 memory, derived from the vault and rebuildable from it. Runs natively on the Mac with Postgres (pgvector) and Redis, all on localhost |
+| Honcho | Level 2 memory, derived from the vault and rebuildable from it. Runs natively on the Mac with Postgres (pgvector) and Redis, all on localhost. Its background calls (extraction, summaries, dialectic) use a cheap route in 9router (`Production Key/deepseek-v4-flash`), separate from the chat model |
 | Embedder | Local all-MiniLM-L6-v2 (384 dimensions) for memory search. Runs on localhost |
 | Level 1 memory | Short-term context inside one conversation; forgotten afterward |
 | Obsidian vault | A folder of Markdown files on the Mac, opened by Obsidian and read by Hermes. Level 3 memory and the source of truth |
