@@ -21,7 +21,7 @@ The repository currently holds the approved design and the implementation plan. 
 | Task 5: vault | Done. The vault is `/Users/raihanromzi/Documents/Hermes/hermes-vault`, a git repository opened in Obsidian. See [tasks/todo.md](tasks/todo.md) |
 | Task 6: backup | Removed by the owner (decision 10): no separate backup; the data stays on this Mac. |
 | Task 7: consent | Design and state module done on synthetic data; consent wording is a draft not yet agreed by her. See [consent design](specs/001-implementation-decisions/consent-design.md) |
-| Task 8: stop and deletion | Module done on synthetic data (F-27). Honcho and Hermes adapters and dashboard controls are not wired; Honcho deletion needs owner confirmation. See [tasks/todo.md](tasks/todo.md) |
+| Task 8: stop and deletion | Dashboard controls built (F-28): stop collection and delete her data (full or partial, with confirmation). Honcho and vault-trash copies are not wired and report `not_reached`; Honcho deletion needs owner confirmation. See [tasks/todo.md](tasks/todo.md) |
 | Tasks 9–20 | Not started; several need owner decisions (consent wording, provider retention). See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](frontend/DESIGN.md) |
 | CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |

@@ -16,6 +16,7 @@ export class NotReachedError extends Error {}
 
 export type Target =
 	| { kind: 'dir'; label: string; path: string }
+	| { kind: 'files'; label: string; paths: string[] }
 	| { kind: 'external'; label: string; remove: () => Promise<number> };
 
 export type Inventory = Partial<Record<DeletionCategory, Target[]>>;
@@ -87,6 +88,20 @@ async function runTarget(
 	try {
 		if (target.kind === 'dir') {
 			const { hashes } = await clearDir(target.path);
+			const outcome: Outcome = hashes.length === 0 ? 'nothing_found' : 'removed';
+			return { result: { ...base, outcome, files: hashes.length }, hashes };
+		}
+		if (target.kind === 'files') {
+			const hashes: string[] = [];
+			for (const file of target.paths) {
+				try {
+					const data = await fs.readFile(file);
+					hashes.push(contentHash(data));
+					await fs.unlink(file);
+				} catch (err) {
+					if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
+				}
+			}
 			const outcome: Outcome = hashes.length === 0 ? 'nothing_found' : 'removed';
 			return { result: { ...base, outcome, files: hashes.length }, hashes };
 		}

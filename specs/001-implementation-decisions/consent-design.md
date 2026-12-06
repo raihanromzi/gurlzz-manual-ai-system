@@ -31,4 +31,4 @@ The vault is a git repository (Task 5). If a chat file is ever committed, deleti
 
 ## Not yet decided
 - Consent wording and whether she agrees again (`consent-draft.md`, open points).
-- Honcho and Hermes deletion mechanics: the module (`frontend/src/lib/server/deletion/`, F-27) exists, but the Honcho and Hermes adapters are not wired. They report `not_reached` until the owner confirms the permanent-deletion procedure.
+- Honcho deletion mechanics: the module and dashboard controls exist (F-27, F-28), but the Honcho adapter is not wired and reports `not_reached` until the owner confirms the permanent-deletion procedure. Hermes memory files and logs are wired.

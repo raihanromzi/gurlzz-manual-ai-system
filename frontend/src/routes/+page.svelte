@@ -10,9 +10,89 @@
 
 	const summary = syntheticFixtures.map((f) => ({ name: f.name, messages: f.messages.length }));
 
+	const LABELS: Record<string, string> = {
+		vault_chats: 'Chats in the vault',
+		raw_exports: 'Raw exports',
+		vault_history: 'Vault git history',
+		analysis_reports: 'Analysis reports',
+		honcho_memory: 'Honcho memory',
+		hermes_memory: 'Hermes memory files',
+		hermes_logs: 'Hermes logs',
+		trash: 'Vault trash'
+	};
+
+	type Report = {
+		results: { label: string; outcome: string; files: number }[];
+	};
+
 	let confirmingId = $state<string | null>(null);
 	let busyId = $state<string | null>(null);
 	let message = $state('');
+
+	let busy = $state(false);
+	let kind = $state<'full' | 'partial'>('full');
+	let picked = $state<string[]>([]);
+	let alsoStop = $state(true);
+	let confirmingDelete = $state(false);
+	let report = $state<Report | null>(null);
+	let consentError = $state('');
+
+	const canStop = $derived(data.consent.state === 'active');
+	const scope = $derived(kind === 'full' ? data.categories : picked);
+	const canDelete = $derived(scope.length > 0 && !busy);
+
+	function toggle(category: string) {
+		picked = picked.includes(category)
+			? picked.filter((c) => c !== category)
+			: [...picked, category];
+		confirmingDelete = false;
+	}
+
+	async function post(url: string, body: unknown) {
+		const res = await fetch(url, {
+			method: 'POST',
+			headers: { 'content-type': 'application/json' },
+			body: JSON.stringify(body)
+		});
+		const json = await res.json().catch(() => null);
+		if (!res.ok) throw new Error(json?.message ?? `Request failed (${res.status}).`);
+		return json;
+	}
+
+	async function stop() {
+		busy = true;
+		consentError = '';
+		try {
+			await post('/api/consent/stop', {});
+			await invalidateAll();
+		} catch (err) {
+			consentError = err instanceof Error ? err.message : 'Stop failed.';
+		} finally {
+			busy = false;
+		}
+	}
+
+	async function deleteData() {
+		busy = true;
+		consentError = '';
+		report = null;
+		try {
+			const json = await post('/api/consent/delete', {
+				kind,
+				categories: kind === 'partial' ? picked : undefined,
+				alsoStop,
+				confirm: true
+			});
+			report = json.report;
+			confirmingDelete = false;
+			picked = [];
+			await invalidateAll();
+		} catch (err) {
+			consentError = err instanceof Error ? err.message : 'Deletion failed.';
+		} finally {
+			busy = false;
+		}
+	}
 
 	async function remove(id: string) {
 		busyId = id;
@@ -46,6 +126,99 @@
 		<li>{item.name}: {item.messages} synthetic messages</li>
 	{/each}
 </ul>
+
+<Card.Root class="w-full">
+	<Card.Header>
+		<Card.Title>Her data</Card.Title>
+		<Card.Description>
+			Consent: <strong>{data.consent.state}</strong>. Stop blocks new collection and analysis, and
+			deletes nothing. Your diary is never affected.
+		</Card.Description>
+	</Card.Header>
+	<Card.Content class="flex flex-col gap-4">
+		{#if consentError}
+			<Alert.Root variant="destructive">
+				<Alert.Description>{consentError}</Alert.Description>
+			</Alert.Root>
+		{/if}
+
+		<div>
+			<Button variant="outline" disabled={!canStop || busy} onclick={stop}>Stop collection</Button>
+			{#if !canStop}
+				<span class="text-muted-foreground ml-2 text-xs">Collection is not active.</span>
+			{/if}
+		</div>
+
+		<fieldset class="flex flex-col gap-2">
+			<legend class="font-medium">Delete</legend>
+			<label class="flex items-center gap-2 text-sm">
+				<input type="radio" name="kind" value="full" bind:group={kind} />
+				Everything in the deletion list
+			</label>
+			<label class="flex items-center gap-2 text-sm">
+				<input type="radio" name="kind" value="partial" bind:group={kind} />
+				Only the categories I pick
+			</label>
+			{#if kind === 'partial'}
+				<div class="ml-6 grid grid-cols-2 gap-2">
+					{#each data.categories as category (category)}
+						<label class="flex items-center gap-2 text-sm">
+							<input
+								type="checkbox"
+								checked={picked.includes(category)}
+								onchange={() => toggle(category)}
+							/>
+							{LABELS[category] ?? category}
+						</label>
+					{/each}
+				</div>
+			{/if}
+			<label class="flex items-center gap-2 text-sm">
+				<input type="checkbox" bind:checked={alsoStop} />
+				Also stop collection
+			</label>
+		</fieldset>
+
+		{#if confirmingDelete}
+			<div class="flex flex-col gap-2">
+				<p class="text-sm">
+					Delete {scope.length}
+					{scope.length === 1 ? 'category' : 'categories'} now? This cannot be undone. Provider-side copies
+					are not reached.
+				</p>
+				<div class="flex gap-2">
+					<Button variant="outline" size="sm" onclick={() => (confirmingDelete = false)}>
+						Cancel
+					</Button>
+					<Button variant="destructive" size="sm" disabled={!canDelete} onclick={deleteData}>
+						Confirm delete
+					</Button>
+				</div>
+			</div>
+		{:else}
+			<Button
+				variant="destructive"
+				size="sm"
+				class="w-fit"
+				disabled={!canDelete}
+				onclick={() => (confirmingDelete = true)}
+			>
+				Delete her data
+			</Button>
+		{/if}
+
+		{#if report}
+			<div class="text-sm">
+				<p class="font-medium">Last deletion</p>
+				<ul class="ml-4 list-disc">
+					{#each report.results as r (r.label)}
+						<li>{r.label}: {r.outcome.replace('_', ' ')}{r.files ? ` (${r.files} files)` : ''}</li>
+					{/each}
+				</ul>
+			</div>
+		{/if}
+	</Card.Content>
+</Card.Root>
 
 <Card.Root class="w-full">
 	<Card.Header>
