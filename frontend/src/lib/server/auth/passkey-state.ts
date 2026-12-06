@@ -22,7 +22,8 @@ export function setupTokenMatches(given: unknown): boolean {
 	const candidate = typeof given === 'string' ? given.trim() : '';
 	if (!expected || candidate.length !== expected.length) return false;
 	let diff = 0;
-	for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ candidate.charCodeAt(i);
+	for (let i = 0; i < expected.length; i++)
+		diff |= expected.charCodeAt(i) ^ candidate.charCodeAt(i);
 	return diff === 0;
 }
 
