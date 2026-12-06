@@ -1,0 +1,140 @@
+diff --git a/hermes-plugin-honcho/session.py b/hermes-plugin-honcho/session.py
+index cf69835e..9939569b 100644
+--- a/hermes-plugin-honcho/session.py
++++ b/hermes-plugin-honcho/session.py
+@@ -27,6 +27,8 @@ _ASYNC_SHUTDOWN = object()
+ 
+ # Honcho persists every message and get_or_create() re-hydrates on a miss, so the local copies stay bounded.
+ _SESSION_MESSAGE_RETENTION = 200
++# Honcho rejects a message-create request with more than 100 messages (422 too_long). F-8.
++_HONCHO_MESSAGE_BATCH = 100
+ _SESSION_IDLE_TTL_SECONDS = 3600
+ _SESSION_SWEEP_INTERVAL_SECONDS = 300
+ # Hard caps for a burst of distinct sessions inside one TTL window; the dicts evict least recently used,
+@@ -434,6 +436,9 @@ class HonchoSessionManager(SessionAuthMixin, SessionPeersMixin, SessionContextMi
+         if not new_messages:
+             return True
+ 
++        # Messages Honcho has accepted so far. A retry resumes after them instead of resending.
++        progress = {"sent": 0}
++
+         # Resolved inside the operation so a retry after a client rebuild gets fresh objects.
+         def _sync_messages() -> int:
+             user_peer = self._get_or_create_peer(session.user_peer_id)
+@@ -454,7 +459,10 @@ class HonchoSessionManager(SessionAuthMixin, SessionPeersMixin, SessionContextMi
+                 peer = (self._author_peer_for_session(honcho_session, session.honcho_session_id, author_peer_id)
+                         if author_peer_id else user_peer)
+                 honcho_messages.append(peer.message(m["content"]))
+-            honcho_session.add_messages(honcho_messages)
++            for start in range(progress["sent"], len(honcho_messages), _HONCHO_MESSAGE_BATCH):
++                chunk = honcho_messages[start:start + _HONCHO_MESSAGE_BATCH]
++                honcho_session.add_messages(chunk)
++                progress["sent"] = start + len(chunk)
+             return len(honcho_messages)
+ 
+         try:
+@@ -463,8 +471,8 @@ class HonchoSessionManager(SessionAuthMixin, SessionPeersMixin, SessionContextMi
+         except Exception as e:
+             logger.error("Failed to sync messages to Honcho: %s", e)
+             ok = False
+-        for msg in new_messages:
+-            msg["_synced"] = ok
++        for index, msg in enumerate(new_messages):
++            msg["_synced"] = ok or index < progress["sent"]
+         if ok:
+             # Under the cache lock so the eviction check never iterates a list being trimmed.
+             with self._cache_lock:
+diff --git a/hermes-plugin-honcho/tests/test_flush_batching.py b/hermes-plugin-honcho/tests/test_flush_batching.py
+new file mode 100644
+index 00000000..26e7b3aa
+--- /dev/null
++++ b/hermes-plugin-honcho/tests/test_flush_batching.py
+@@ -0,0 +1,88 @@
++"""Message sync respects Honcho's 100-message request limit (F-8).
++
++A backlog larger than 100 is sent in ordered chunks. A failure keeps the chunks
++Honcho accepted marked as synced, and a retry sends only what is left.
++"""
++
++import unittest
++from unittest.mock import MagicMock, patch
++
++from hermes_plugin_honcho import session as session_module
++from hermes_plugin_honcho.client import HonchoClientConfig
++from hermes_plugin_honcho.session import HonchoSession, HonchoSessionManager
++
++
++class _FakeHonchoSession:
++    """Records each add_messages call; can fail on chosen call numbers."""
++
++    def __init__(self, fail_on=()):
++        self.calls = []
++        self.fail_on = set(fail_on)
++
++    def add_messages(self, messages):
++        index = len(self.calls)
++        self.calls.append([m["content"] for m in messages])
++        if index in self.fail_on:
++            raise RuntimeError("422 too_long")
++        return messages
++
++
++def _session(count):
++    s = HonchoSession(key="t:1", user_peer_id="u", assistant_peer_id="a", honcho_session_id="hs")
++    for i in range(count):
++        s.add_message("user", f"m{i}")
++    return s
++
++
++class FlushBatchingTest(unittest.TestCase):
++    def setUp(self):
++        fake_client = MagicMock()
++        cfg = HonchoClientConfig(write_frequency="turn", api_key="test-key", enabled=True)
++        patcher = patch.object(session_module, "get_honcho_client", lambda *a, **k: fake_client)
++        patcher.start()
++        self.addCleanup(patcher.stop)
++        self.mgr = HonchoSessionManager(honcho=fake_client, config=cfg)
++        self.addCleanup(self.mgr.shutdown)
++        self.mgr._get_or_create_peer = lambda peer_id: MagicMock(message=lambda content: {"content": content})
++        self.mgr._authed_call = lambda label, fn: fn()
++
++    def _attach(self, s, fake):
++        self.mgr._sessions_cache[s.honcho_session_id] = fake
++
++    def test_backlog_over_limit_is_sent_in_ordered_chunks(self):
++        s = _session(250)
++        fake = _FakeHonchoSession()
++        self._attach(s, fake)
++
++        self.assertTrue(self.mgr._flush_session(s))
++
++        self.assertEqual([len(c) for c in fake.calls], [100, 100, 50])
++        self.assertEqual([m for c in fake.calls for m in c], [f"m{i}" for i in range(250)])
++        self.assertTrue(all(m["_synced"] for m in s.messages))
++
++    def test_failure_keeps_accepted_chunks_synced(self):
++        s = _session(250)
++        self._attach(s, _FakeHonchoSession(fail_on={1}))
++
++        self.assertFalse(self.mgr._flush_session(s))
++
++        synced = [m["_synced"] for m in s.messages]
++        self.assertEqual(synced[:100], [True] * 100)
++        self.assertEqual(synced[100:], [False] * 150)
++
++    def test_retry_sends_only_unsynced_messages(self):
++        s = _session(250)
++        self._attach(s, _FakeHonchoSession(fail_on={1}))
++        self.mgr._flush_session(s)
++
++        retry = _FakeHonchoSession()
++        self._attach(s, retry)
++        self.assertTrue(self.mgr._flush_session(s))
++
++        self.assertEqual([len(c) for c in retry.calls], [100, 50])
++        self.assertEqual([m for c in retry.calls for m in c], [f"m{i}" for i in range(100, 250)])
++        self.assertTrue(all(m["_synced"] for m in s.messages))
++
++
++if __name__ == "__main__":
++    unittest.main()

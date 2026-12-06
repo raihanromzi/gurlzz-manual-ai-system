@@ -113,8 +113,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 ### F-8: Honcho API rejects large plugin sync batches
 
 - **Decision affected**: Task 14 (rebuild derived memory)
-- **Finding (2026-12-06)**: during the Telegram test, the Honcho plugin's sync was rejected with `too_long` on `messages` (the API allows a bounded number per request). Dialectic queries also timed out at 30 s while Telegram traffic was running.
-- **Local handling**: none yet. Messages still reached Honcho in other tests.
-- **Still to do**: reproduce with a bounded batch, check the plugin's batch size setting, and confirm that a failed sync does not lose the vault's copy.
-- **Owner status**: open
-
+- **Finding (2026-12-06)**: the Honcho API accepts at most 100 messages per create request (`src/schemas/api.py`, `max_length=100`), and the Honcho SDK does not split larger lists. The Hermes plugin sent its whole unsynced backlog in one request, so a large backlog failed with `422 too_long`. Nothing was lost, because the failed messages stayed unsynced, but they never reached Honcho.
+- **Fix (2026-12-06)**: the plugin sends messages in ordered chunks of 100. A failure keeps the accepted chunks marked as synced, and a retry resumes after them without resending. The change is a patch against the pinned plugin commit (`docker/local/hermes-honcho/patches/honcho-plugin-f8-batching.patch`), with three regression tests (`hermes-plugin-honcho/tests/test_flush_batching.py` inside the patch).
+- **Test (2026-12-06)**: the three tests fail on the pinned code and pass with the patch (run with the Hermes venv's `unittest`, since pytest is not installed). A real flush of 250 synthetic messages to the local Honcho API stored all 250 rows.
+- **Still to do**: the patch is applied by hand to the Hermes volume's plugin copy. Before the VPS build, apply it to the plugin source in the image or in a build step, so a rebuild cannot drop it. Also check the dialectic timeouts seen during the Telegram test (30 s) under load.
+- **Owner status**: fixed locally; deployment step open
