@@ -11,3 +11,19 @@ model:
 # unsandboxed terminal. Chat completions need no tools.
 platform_toolsets:
   api_server: []
+
+# Honcho memory plugin (pinned in hermes-honcho/Dockerfile). Its server is the local
+# Honcho API; HONCHO_BASE_URL in docker-compose.yml sets it, so no turn goes to api.honcho.dev.
+plugins:
+  enabled:
+  - honcho
+memory:
+  provider: honcho
+
+# Telegram: the bot token and allowed user come from the environment (docker-compose.yml).
+# base_url points at the local fake Bot API, not api.telegram.org.
+platforms:
+  telegram:
+    extra:
+      base_url: http://fake-telegram:8081
+      base_file_url: http://fake-telegram:8081/file

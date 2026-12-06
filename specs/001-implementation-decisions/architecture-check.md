@@ -101,3 +101,20 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Still to do**: confirm that production sets `HONCHO_BASE_URL` to the self-hosted server before any real data, and test that a missing value fails closed rather than falling back to the default host.
 - **Owner status**: open
 
+### F-7: Hermes Telegram adapter contacts external DNS even with a custom server
+
+- **Decision affected**: Task 17 (private Telegram reminders)
+- **Architecture section**: `docs/architecture.md`, "Keep services private"; "no public ports"
+- **Finding (2026-12-06)**: at startup, the Telegram adapter runs DNS-over-HTTPS lookups for `api.telegram.org` against `dns.google` and `cloudflare-dns.com`, even when `platforms.telegram.extra.base_url` points at a custom server. The lookup names only the Telegram host, but it is still an outbound connection. In the local test these failed because the container is offline.
+- **Local handling**: the Telegram base URL points at the fake Bot API on the internal network. Authorization uses `TELEGRAM_ALLOWED_USERS`.
+- **Still to do**: on the VPS, confirm that either the lookups are off or the VPS egress rules allow only the chosen Telegram endpoint. Check Hermes's Telegram settings for an option that skips fallback-IP discovery.
+- **Owner status**: open
+
+### F-8: Honcho API rejects large plugin sync batches
+
+- **Decision affected**: Task 14 (rebuild derived memory)
+- **Finding (2026-12-06)**: during the Telegram test, the Honcho plugin's sync was rejected with `too_long` on `messages` (the API allows a bounded number per request). Dialectic queries also timed out at 30 s while Telegram traffic was running.
+- **Local handling**: none yet. Messages still reached Honcho in other tests.
+- **Still to do**: reproduce with a bounded batch, check the plugin's batch size setting, and confirm that a failed sync does not lose the vault's copy.
+- **Owner status**: open
+

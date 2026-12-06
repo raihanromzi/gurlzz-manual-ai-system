@@ -105,6 +105,8 @@ services:
       MOCK_PROVIDER_KEY: local-mock-key-not-real
       HONCHO_BASE_URL: http://api:8000
       HONCHO_API_KEY: local-honcho-key-not-real
+      TELEGRAM_BOT_TOKEN: 900000001:fake-test-token-not-real
+      TELEGRAM_ALLOWED_USERS: "111111111"
     volumes:
       - hermes-data:/opt/data
     depends_on:
@@ -123,6 +125,21 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    networks: [backend]
+
+  fake-telegram:
+    build: ./fake-telegram
+    image: local-fake-telegram
+    environment:
+      FAKE_TELEGRAM_TOKEN: 900000001:fake-test-token-not-real
+      FAKE_TELEGRAM_LOG: /logs/telegram.jsonl
+    volumes:
+      - ./logs:/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8081/health', timeout=2)"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     networks: [backend]
 
   mock-llm:
