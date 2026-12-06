@@ -293,3 +293,13 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Storage**: consent state and its log in `~/hermes-native/data/consent-state.json` (override `DASHBOARD_CONSENT_FILE`). Tombstones in `deletion-tombstones.json`. The log holds events, times, versions and scopes only.
 - **Inventory** (`deletion/config.ts`): vault `chats/normalized` and `chats/raw`, vault `reports/`, the Hermes `MEMORY.md` and `USER.md` files, and the `hermes.log` file. Honcho, vault git history and vault trash report `not_reached`. The vault `.trash` also holds diary files, so it is not wired.
 - **Checked**: 46 unit tests pass (service tests cover stop, alsoStop, partial, the log, and no content in the log). `npm run verify` passes. Not checked: a signed-in stop or delete from the browser, because the session needs a passkey sign-in. Svelte MCP was not used to autofix the new Svelte code.
+
+### F-29: Honcho deletion wired as a whole-workspace delete (2026-12-07)
+
+- **Findings (read-only probes of the live Honcho on 127.0.0.1:8000)**: workspace `hermes` holds 439 sessions, all active. Her chats are sent as peer `api` (F-14 and later), so they cannot be picked out per peer. Honcho has no peer delete. A missing workspace returns an empty 200 from the sessions list, so the workspace list (`POST /v3/workspaces/list`) is the existence check. Workspace delete returns 202, refuses with 409 while sessions are active, and runs asynchronously through the deriver queue.
+- **Built**: `frontend/src/lib/server/deletion/honcho.ts`. It lists the sessions, deletes each, deletes the workspace, then polls the workspace list until the workspace is gone (timeout reports `PENDING`). It refuses any non-localhost address. A connection failure reports `not_reached`.
+- **Gate**: the inventory calls the adapter only when `HONCHO_DELETE_ENABLED=1`. Otherwise the copy reports `not_reached`. The gate is off by default, so the live data was not touched.
+- **Checked**: 48 server tests pass against a fake Honcho (full run, absent workspace makes no delete calls, non-local refused, connection failure, 409, timeout). `npm run verify` passes. The live workspace still shows its 439 active sessions after the change.
+- **Consequences to decide before enabling**: the whole `hermes` workspace goes, including every conclusion (echo conclusions included, F-19 and F-20), and it is not reversible. Honcho is derived from the vault, but the rebuild (Task 14) does not exist yet, and the current `api` chats are not in the vault. Hermes may recreate the workspace on the next chat; that was not tested.
+- **Not checked**: a real delete on live data (not run, by design); the deriver's deletion processing time; whether Hermes recreates the workspace automatically.
+

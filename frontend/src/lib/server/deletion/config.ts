@@ -3,6 +3,7 @@
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { NotReachedError, type Inventory } from './deletion';
+import { deleteHonchoWorkspace } from './honcho';
 
 const home = homedir();
 
@@ -10,6 +11,8 @@ export const VAULT_DIR =
 	process.env.HERMES_VAULT_DIR ?? join(home, 'Documents', 'Hermes', 'hermes-vault');
 export const HERMES_HOME = process.env.HERMES_HOME ?? join(home, 'hermes-native');
 export const HERMES_MEMORY_DIR = process.env.HERMES_MEMORY_DIR ?? join(home, '.hermes', 'memories');
+export const HONCHO_URL = process.env.HONCHO_URL ?? 'http://127.0.0.1:8000/v3';
+export const HONCHO_WORKSPACE = process.env.HONCHO_WORKSPACE ?? 'hermes';
 /** Consent state and its log (no content). */
 export const CONSENT_FILE =
 	process.env.DASHBOARD_CONSENT_FILE ?? join(HERMES_HOME, 'data', 'consent-state.json');
@@ -18,8 +21,8 @@ export const TOMBSTONE_FILE =
 	process.env.DASHBOARD_TOMBSTONE_FILE ?? join(HERMES_HOME, 'data', 'deletion-tombstones.json');
 
 /**
- * What a deletion touches on this Mac. Honcho is not wired yet: its copies report
- * `not_reached` until the owner confirms the permanent-deletion procedure (F-27).
+ * What a deletion touches on this Mac. Honcho deletes the whole workspace (her chats are not
+ * separable by peer, F-29), and is off unless HONCHO_DELETE_ENABLED=1 is set.
  * The vault `.trash` also holds diary files, so it is not deleted yet either.
  */
 export function buildInventory(): Inventory {
@@ -48,9 +51,11 @@ export function buildInventory(): Inventory {
 		honcho_memory: [
 			{
 				kind: 'external',
-				label: 'Honcho memory (Postgres, Redis)',
+				label: `Honcho workspace ${HONCHO_WORKSPACE} (sessions, messages, conclusions)`,
 				remove: async () => {
-					throw new NotReachedError();
+					// Off until the owner turns it on: the deletion is permanent (F-27, F-29).
+					if (process.env.HONCHO_DELETE_ENABLED !== '1') throw new NotReachedError();
+					return deleteHonchoWorkspace({ baseUrl: HONCHO_URL, workspace: HONCHO_WORKSPACE });
 				}
 			}
 		],
