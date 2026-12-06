@@ -41,3 +41,4 @@ docker/local/embedding-model/
 
 # Honcho client wheel for the local Hermes image (third-party download)
 docker/local/hermes-honcho/deps/
+docker/local/hermes-honcho/deps/

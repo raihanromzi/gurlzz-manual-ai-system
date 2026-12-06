@@ -94,6 +94,16 @@ services:
     networks: [backend]
     restart: unless-stopped
 
+  plugin-init:
+    build: ./hermes-honcho
+    image: local-hermes-honcho
+    # One-shot: refresh the Honcho plugin in the Hermes volume from the image before Hermes starts.
+    entrypoint: ["/bin/sh", "-c", "test -f /opt/honcho-seed/hermes_plugin_honcho/session.py && rm -rf /opt/data/plugins/honcho.new && cp -R /opt/honcho-seed/hermes_plugin_honcho /opt/data/plugins/honcho.new && rm -rf /opt/data/plugins/honcho && mv /opt/data/plugins/honcho.new /opt/data/plugins/honcho"]
+    restart: "no"
+    volumes:
+      - hermes-data:/opt/data
+    networks: [backend]
+
   hermes:
     build: ./hermes-honcho
     image: local-hermes-honcho
@@ -112,6 +122,7 @@ services:
     depends_on:
       mock-llm: { condition: service_healthy }
       embedder: { condition: service_healthy }
+      plugin-init: { condition: service_completed_successfully }
     networks: [backend]
     restart: unless-stopped
 
