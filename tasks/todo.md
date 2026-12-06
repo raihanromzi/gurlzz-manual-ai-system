@@ -4,7 +4,7 @@
 
 Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), and the application skeleton passes `npm run verify` (Task 3). Memory: extraction works (F-14), and the job and food answers pass 12 of 12 with a forced search at the minimal, low, medium and high levels (F-18). An echo loop caused by stale Honcho process environment was found and stopped (F-20). Existing echo conclusions are still stored.
 
-9router is now bound to 127.0.0.1:20128 (restarted 2026-12-06; the chat route was checked through Hermes). Max dialectic level passed 3 of 3 (F-22), with one allergy-wording caveat. Localhost listeners checked (F-22). Consent wording and provider retention need owner decisions. Backup (Task 6) was removed by the owner (decision 10) (see "Owner decisions" at the end). Task 4 is done. Passkey sign-in works on both passkeys. The owner waived the recovery test (2026-12-06), which is NOT passed: the store still holds both passkeys, so the recovery path is unverified. Task 6 was removed. Task 7 is next; its consent wording still needs the owner (see the owner decisions). The earlier status is in `specs/001-implementation-decisions/decisions.md` and `architecture-check.md`.
+9router is now bound to 127.0.0.1:20128 (restarted 2026-12-06; the chat route was checked through Hermes). Max dialectic level passed 3 of 3 (F-22), with one allergy-wording caveat. Localhost listeners checked (F-22). Consent wording and provider retention need owner decisions. Backup (Task 6) was removed by the owner (decision 10) (see "Owner decisions" at the end). Task 4 is done. Passkey sign-in works on both passkeys. The owner waived the recovery test (2026-12-06), which is NOT passed: the store still holds both passkeys, so the recovery path is unverified. Task 6 was removed. Task 7 is next. The consent draft is saved (`specs/001-implementation-decisions/consent-draft.md`) and needs the owner's review and her agreement. The earlier status is in `specs/001-implementation-decisions/decisions.md` and `architecture-check.md`.
 
 ## Task 1: Record implementation decisions
 - [x] Select language, dashboard framework, authentication approach, and fixture format; record reasons. *(Done 2026-12-06: TypeScript; SvelteKit + Svelte 5 + shadcn-svelte; login with a passkey; JSON fixtures. The VPS and OS choice is superseded: the system runs on the Mac only, decision 7.)*
@@ -42,6 +42,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [-] Review local access and version recovery. Backup restore evidence is not required (decision 10).
 
 ## Task 7: Define consent and data provenance
+- [~] Draft consent wording saved for review: `specs/001-implementation-decisions/consent-draft.md` (not agreed by her).
 - [ ] Record consent and withdrawal state and attributable data categories without storing private content in logs; define the partial deletion scope and what is visible in reports.
 - Verification: review state transitions and synthetic records, including diary preservation and the provider-side copies made through 9router, which the system cannot delete.
 - Depends on: 1. Likely files: consent design, data schema. Scope: S. (Task 6 removed, decision 10.)
