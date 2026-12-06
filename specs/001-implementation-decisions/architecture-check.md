@@ -144,3 +144,17 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Open**: the stored memory was "api is a memory assistant", a poor extraction from the test input. Memory quality needs a proper synthetic test before real chats. Also still open: the `docs/architecture.md` rewrite, the consent wording, and removing the Docker stack once the native one is accepted.
 - **Owner status**: runs locally; memory quality open
 
+### F-12: Honcho memory test through the 9router chat route fails (2026-12-06)
+
+- **Decision affected**: decision 9 (chat model via 9router) and task 2 (memory quality)
+- **Setup**: four synthetic facts about a fictional person were sent through Hermes (`cx/gpt-5.6-terra` via 9router), so they took the real path into the `hermes` workspace. The facts covered a job and shift, a peanut allergy, a favourite band, and a test marker. The deriver then had to process them. Honcho was queried for conclusions, the peer representation, and a dialectic chat question.
+- **Result**: fail.
+  - The deriver's queue never emptied during the test window: 2,178 units were still pending when it was checked, including earlier test traffic. The deriver processes about one unit every 10 s.
+  - No conclusion mentions the synthetic facts. The conclusions are generic and repeated: "api is a memory assistant", over and over.
+  - The representation is generic: "api asks about the person's preferences…".
+  - The dialectic chat answered "I do not know Mira's job or dinner restriction."
+  - Some deriver batches produced zero observations, so some messages were dropped without a conclusion.
+- **Likely causes** (not yet proven): the Hermes API sends every chat as peer `api`, and the assistant's own messages dominate what the deriver extracts. The local deriver backlog means the test window was too short. The deriver's extraction prompt may also need changes for this model.
+- **Not tested**: whether the deriver extracts facts when the queue is empty. The backlog must clear first.
+- **Owner status**: memory quality through 9router fails. Do not use real chats until a re-test passes.
+
