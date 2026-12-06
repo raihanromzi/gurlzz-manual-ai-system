@@ -255,3 +255,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Cause**: the login page started sign-in with a POST that had no body and no `Content-Type`. SvelteKit answered 403 to that request. The same request with `Content-Type: application/json` returns 200. The setup page already sent the header.
 - **Fix**: `frontend/src/routes/login/+page.svelte` sends `content-type: application/json` with `{}`. `npm run verify` passed; the dashboard was rebuilt and restarted on 127.0.0.1:3000 with the same origin and auth file.
 - **Verified (owner, 2026-12-06)**: sign-in with the Mac passkey and with the phone passkey both work after the fix. The recovery test (remove the Mac passkey, then sign in with the phone) is still to do.
+
+### F-24: Dashboard shows and removes passkeys (2026-12-06)
+
+- **Built**: `GET /api/auth/passkeys` (signed-in only) lists each passkey's id, label, creation time and transports, without public keys or counters. The home page (`frontend/src/routes/+page.svelte`, loaded by `+page.server.ts`) lists them with a Remove control. Removal needs a second click to confirm, then calls `DELETE /api/auth/passkeys/[id]`. The server still refuses to remove the last passkey.
+- **Checked**: `npm run verify` passes (svelte-check reports 0 errors and 0 warnings). Signed out, the list returns 401 and the home page redirects to `/login`. The svelte-autofixer step was not run, because the Svelte MCP is not connected.
+- **Still open**: the owner's recovery test (remove the Mac passkey while signed in on the phone, then sign in again with the phone).
