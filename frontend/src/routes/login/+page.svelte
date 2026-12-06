@@ -17,7 +17,11 @@
 		busy = true;
 		message = '';
 		try {
-			const optionsRes = await fetch('/api/auth/login/options', { method: 'POST' });
+			const optionsRes = await fetch('/api/auth/login/options', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: '{}'
+			});
 			if (!optionsRes.ok) throw new Error(await failure(optionsRes));
 			const options = await optionsRes.json();
 			const response = await startAuthentication({ optionsJSON: options });
