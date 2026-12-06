@@ -8,7 +8,7 @@
 - Depends on: none. Likely files: `tasks/plan.md`, decision record. Scope: S.
 
 ## Task 2: Prove the Honcho model route
-- [ ] With synthetic data and pinned versions, prove or disprove self-hosted Honcho deriver → Hermes OpenAI-compatible endpoint → Anthropic, including config paths, auth, memory-file behavior and observable outbound hosts.
+- [ ] With synthetic data and pinned versions, prove or disprove self-hosted Honcho deriver → Hermes OpenAI-compatible endpoint → the chat model (now 9router, decision 9; formerly Anthropic), including config paths, auth, memory-file behavior and observable outbound hosts.
 - Verification: record requests, redacted configuration, versions, results and unsupported assumptions; never substitute a third-party plugin silently.
 - Depends on: 1. Likely files: integration notes, disposable test config. Scope: M.
 

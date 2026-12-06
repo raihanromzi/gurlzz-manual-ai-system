@@ -1,5 +1,8 @@
 # Feature Specification: Implementation Decisions Record
 
+> **Superseded (2026-12-06, decisions 7, 8 and 9):** this document describes the earlier VPS, Tailscale, Syncthing, Telegram and Anthropic design. The current design is Mac only, with the chat model reached through 9router. Read the VPS and Anthropic wording as superseded. Kept for reference until the owner approves a rewrite.
+
+
 **Feature Branch**: none (no branch hook; repository is on `main`)
 
 **Created**: 2026-12-05

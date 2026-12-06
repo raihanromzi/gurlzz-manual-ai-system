@@ -4,7 +4,7 @@
   <img src="docs/girl.svg" alt="An ASCII girl whose eyes blink and whose hair sways" width="284">
 </p>
 
-A private, single-user assistant. It runs on a rented VPS as a Docker agent called Hermes, with an Obsidian vault as the source of truth, a dashboard for uploads and reports, and Telegram for commands and reminders.
+A private, single-user assistant. It runs on one Mac as an agent called Hermes, with an Obsidian vault as the source of truth, a localhost dashboard for uploads and reports, and a chat model reached through 9router.
 
 The repository currently holds the approved design and the implementation plan. **There is no application code yet.**
 
@@ -12,7 +12,7 @@ The repository currently holds the approved design and the implementation plan. 
 
 | Area | State |
 | --- | --- |
-| Architecture | Updated 2026-12-06 to Mac only, with a local model. Earlier VPS design replaced. See [docs/architecture.md](docs/architecture.md) |
+| Architecture | Updated 2026-12-06 to Mac only, with the chat model reached through 9router. Earlier VPS design replaced. See [docs/architecture.md](docs/architecture.md) |
 | Diagram | Updated 2026-12-06 for the Mac-only design. See [docs/architecture-diagram.html](docs/architecture-diagram.html) |
 | Implementation plan | Approved by the owner on 2026-12-05. See [tasks/plan.md](tasks/plan.md) |
 | Task 1: decisions | Settled: TypeScript, SvelteKit + Svelte 5 + shadcn-svelte, passkey login, JSON fixtures, Mac-only hosting, chat model via 9router (decision 9; decision 8's local model is superseded). The VPS decision is superseded. See [decisions](specs/001-implementation-decisions/decisions.md) |
@@ -26,7 +26,7 @@ The repository currently holds the approved design and the implementation plan. 
 
 - **Obsidian vault on your Mac:** the source of truth. Hermes can read and write only this vault.
 - **Dashboard:** runs on the Mac, bound to localhost, with a login. Used for chat uploads, the diary template, photo uploads, and read-only views and reports.
-- **Hermes:** the agent. It runs two personas and calls only the local model.
+- **Hermes:** the agent. It runs two personas and calls only the chat model through 9router.
 - **Chat model:** routed through 9router on localhost to the provider account you set up there. Chat lines and memory extraction leave the Mac for that provider (decision 9).
 - **Honcho:** derived memory, self-hosted on the Mac and rebuildable from the vault. Its model calls go through Hermes.
 - **No Telegram, no VPS, no Tailscale.** The system runs only on this Mac.
@@ -46,7 +46,7 @@ docker build --target verify -t hermes-dashboard:verify frontend
 
 The next implementation tasks are in [tasks/todo.md](tasks/todo.md):
 
-1. Finish Task 1: choose the VPS provider.
+1. Review the open points in [docs/architecture.md](docs/architecture.md) (consent, provider retention, backups, memory quality).
 2. Prove the Honcho model route with synthetic data.
 
 Use only synthetic data. The plan does not allow real private data until the deletion, consent and provider-retention checks are done.

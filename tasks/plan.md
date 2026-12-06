@@ -1,5 +1,8 @@
 # Implementation plan: Hermes personal assistant
 
+> **Superseded (2026-12-06, decisions 7, 8 and 9):** this document describes the earlier VPS, Tailscale, Syncthing, Telegram and Anthropic design. The current design is Mac only, with the chat model reached through 9router. Read the VPS and Anthropic wording as superseded. Kept for reference until the owner approves a rewrite.
+
+
 Sources: `docs/architecture.md` and `docs/architecture-diagram.html` (approved). Tasks: `tasks/todo.md`. This is a plan, not an implementation or a claim that integrations have been verified.
 
 ## Goal and sequencing

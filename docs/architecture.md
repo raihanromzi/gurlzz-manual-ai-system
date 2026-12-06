@@ -1,6 +1,6 @@
-# Hermes Agent Architecture (Mac only, local model)
+# Hermes Agent Architecture (Mac only, chat model via 9router)
 
-Updated 2026-12-06 for the owner's decision 7 and 8 in `specs/001-implementation-decisions/decisions.md`. The VPS, Tailscale, Syncthing, Telegram and Anthropic parts of the earlier design are replaced by the Mac-only design below.
+Updated 2026-12-06 for the owner's decisions 7, 8 and 9 in `specs/001-implementation-decisions/decisions.md`. The VPS, Tailscale, Syncthing, Telegram and Anthropic parts of the earlier design are replaced by the Mac-only design below. The chat model is now reached through 9router (decision 9), so chat lines leave the Mac for that provider.
 
 ## Purpose and users
 - Hermes is your personal agent. It has two personas and three goals:
@@ -46,10 +46,10 @@ flowchart TD
         V[(Obsidian vault, source of truth)]
         O[Obsidian app] <--> V
         H[Hermes agent: dr. Love and Mr. Analytics personas]
-        M[Honcho API and deriver, Lv2, derived from vault]
+        M[Honcho API and deriver, Level 2 memory from vault]
         DB[(Postgres with pgvector, Redis)]
         L[9router on localhost: routes to your provider account]
-        E[Embedder: all-MiniLM-L6-v2]
+        E[Embedder: local, 384 dimensions]
         CR[Cron: export reminder, diary reminder, periodic reports]
         H <--> V
         H <--> M
@@ -74,7 +74,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 |---|---|
 | Dashboard | Runs on the Mac, bound to localhost only. Shows the Mr. Analytics metrics, the periodic reports as an animated landing page, and the date album. Chat exports, diary template and photo upload happen here. Login required |
 | Dashboard chat upload | Receives her hand-exported chat (text only). Removes duplicates by hashing each message, then saves to the vault. The raw upload is kept. No topic exclusions. Not written yet |
-| Hermes | Agent running natively on the Mac (`backend/local/native`). Calls only the local model. Exposes an OpenAI-compatible endpoint on localhost that Honcho uses for its model calls |
+| Hermes | Agent running natively on the Mac (`backend/local/native`). Calls only the chat model through 9router. Exposes an OpenAI-compatible endpoint on localhost that Honcho uses for its model calls |
 | Chat model | 9router on localhost (OpenAI-compatible, `http://127.0.0.1:20128/v1`), routing to the provider account set up in 9router. Currently `cx/gpt-5.6-terra` through a Codex (ChatGPT) login. Hermes requires at least 64K context. Chat, summaries and memory extraction go through it; see decision 9 |
 | Hermes config files | `souls.md` (personality), `agents.md` (rules), `user.md` (your own profile facts). Written down and kept |
 | dr. Love persona | Relationship coach. File: `personas/dr_love.md` |
@@ -96,19 +96,20 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - The vault is one copy on the Mac. There is no second copy to sync. Backups are a separate, encrypted copy (see Open points).
 
 ## Consent and data rules
-- She consented to her chats being saved and analyzed, and to the features listed under "About her." That consent was given for analysis that went to a cloud provider. **Open:** the owner decides whether she needs to agree again, since analysis now stays on the Mac.
+- She consented to her chats being saved and analyzed, and to the features listed under "About her." That consent was given for analysis that went to a cloud provider. Chat lines now go to the provider behind 9router (decision 9). **Open:** the owner decides whether she needs to agree again, and must confirm which provider account is used.
 - She agreed to photos of her being stored and analyzed. No persona analyzes photos, and no image content goes to the model. Her agreement to analysis is unused for now.
 - She can read every note that analyzes her chats, and the reports (overview and a mood graph of your mood, from your diary). Dr. Love's coaching stays out of the reports she reads. Her interest metric is viewable the same way: through you, or in the dashboard.
 - She reads the reports through you. There is no device for her on the system.
 - A reminder every two weeks prompts the export.
 - Chats, diaries and reports are kept until she asks for deletion. Nothing is purged automatically.
 - She can ask at any time for her chats and their analysis to be deleted. Every deletion request, partial or full, uses the one list below.
-- The deletion list, used for every request: the vault copies, raw exports, Honcho memory (Postgres and Redis), Hermes memory files (`MEMORY.md`, `USER.md`), trash, encrypted backups, and Hermes session logs. Nothing is held by a third party, so no provider copies remain.
+- The deletion list, used for every request: the vault copies, raw exports, Honcho memory (Postgres and Redis), Hermes memory files (`MEMORY.md`, `USER.md`), trash, encrypted backups, and Hermes session logs. Provider-side copies are not on this list: chat lines sent through 9router are kept by that provider under its own retention terms, and this system cannot delete them. Disclose this before real chats.
 - If she says stop, the same deletion list applies in full, and collection about her pauses. No new chat exports are accepted, and the reports and personas stop writing about her. Your diary is not affected.
 - Export by hand, text only. No WhatsApp connector (ban risk, and it could reach other people's chats).
 
 ## Open points
-- **Memory quality.** The local 7B model has not been tested on Honcho's memory extraction. The first test showed a poor extraction ("api is a memory assistant"). Test with synthetic chats before any real export.
+- **Memory quality.** The first test with the old local model showed a poor extraction ("api is a memory assistant"). The synthetic re-test through the new chat model is recorded in `specs/001-implementation-decisions/architecture-check.md` (F-12). Re-test before any real export.
+- **Provider retention.** Chat lines sent through 9router are held by the provider under its own terms. Check those terms before real chats (see decision 9).
 - **Dedupe step in the dashboard.** Not written yet. It must run on upload, before the chat reaches the vault.
 - **Consent.** Decide whether she agrees again to local-only analysis.
 - **Hermes built-in memory files.** `MEMORY.md` and `USER.md` run alongside Honcho at `~/.hermes/memories/`, outside the vault. Keep them, and they are on the deletion list. Confirm they are still updated before relying on the deletion list.
