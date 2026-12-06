@@ -31,7 +31,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: 1, 3. Likely files: run scripts, dashboard auth config, security notes. Scope: M.
 
 ## Task 5: Set up vault layout and version recovery (Mac only)
-- [x] Define the vault folder layout on the Mac, the only copy of the data. Versions are kept with git on the vault (owner choice 2026-12-06). Syncthing and the VPS replica are dropped. *(Done 2026-12-06: the vault is `~/hermes-vault`, a local git repository with no remote; layout diary/, chats/raw/, chats/normalized/, photos/, reports/, personas/; photos are git-ignored. A synthetic create, edit, delete and recovery cycle passed. Hermes's API endpoint has no tools (`platform_toolsets: api_server: []`), and the vault is not mounted into Hermes.)*
+- [x] Define the vault folder layout on the Mac, the only copy of the data. Versions are kept with git on the vault (owner choice 2026-12-06). Syncthing and the VPS replica are dropped. *(Done 2026-12-06: the vault is `/Users/raihanromzi/Documents/Hermes/hermes-vault` (moved from `~/hermes-vault` and opened in Obsidian as the main vault, with its git history), a local git repository with no remote; layout diary/, chats/raw/, chats/normalized/, photos/, reports/, personas/; photos are git-ignored. A synthetic create, edit, delete and recovery cycle passed. Hermes's API endpoint has no tools (`platform_toolsets: api_server: []`), and the vault is not mounted into Hermes.)*
 - Verification: create a synthetic change, an edit and a delete; recover each one from the chosen version store; confirm Hermes can mount only the vault.
 - Depends on: 4. Likely files: vault layout, operations notes. Scope: S.
 
