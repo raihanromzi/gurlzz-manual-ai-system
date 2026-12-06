@@ -207,3 +207,15 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Applied**: `backend/local/native/env.sh` sets `tool_choice=required` for the four levels. The level `max` is not tested and keeps its default.
 - **Still open**: question echoes are still stored as conclusions. Only one question was tested, with synthetic data. Test more questions before any real export.
 
+### F-19: Question echoes come from text the Hermes plugin sends as user messages (2026-12-06)
+
+- **Size**: 1,242 of 9,938 conclusions in the `hermes` workspace (about 12%) match "asked", "asks" or "question". Of the conclusions created in the last day, 1,196 of 9,948 are echoes.
+- **Examples**: "api asked what Mira's job is.", "api asked what context about the user is most relevant…", "api is a memory-assistant role repeatedly probing for preferences…".
+- **Source**: the source messages include Hermes's own bootstrap probes and a dialectic query ("Query: What is Mira's job…"). The Hermes plugin (`session.py`, `_flush_session_locked`) syncs every new session message to Honcho, and it sends non-assistant messages as the user peer. The deriver then extracts "api asked…" conclusions from them.
+- **Why it matters**: the echoes compete with the real facts in search (F-17), and they are stored as the user's own statements. They would also need to be on the deletion list.
+- **Options, not applied**:
+  1. Stop the Hermes plugin from sending its own probes and queries to Honcho as user messages. This is a plugin change and needs a review of which messages to filter.
+  2. Make the deriver skip question-only and instruction-only messages. This is a Honcho change.
+  3. Delete the existing echo conclusions. This is permanent Honcho data deletion and needs the owner's explicit confirmation.
+- **Owner status**: investigation only. No data changed.
+
