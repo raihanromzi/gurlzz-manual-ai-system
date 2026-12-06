@@ -186,3 +186,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Likely cause**: retrieval. The job conclusion is not ranked highly enough for the dialectic question, or the representation query pulls the generic observations. Not yet proven.
 - **Owner status**: memory works in part. Not ready for real chats. The retrieval path needs a fix and a re-test before real data is used.
 
+### F-16: Honcho's model route was not verified while the model changed (2026-12-06)
+
+- **Finding**: the 9router log shows two models served in the same three hours: `gpt-5.6-terra` (1,732 requests) before the switch, and `deepseek-v4-flash` (2,850) after it. Honcho's earlier calls reached GPT even though `env.sh` named the cheap route. The likely cause is that Hermes served Honcho's calls with its own default model, not the model name Honcho sent. This is not proven.
+- **Accepted by the owner (2026-12-06)**: all AI calls go through 9router, whichever model is active. The owner accepts that the model can change.
+- **Probe**: one Honcho dialectic call after the switch was counted under `deepseek-v4-flash` (2,850 to 2,854), and `gpt-5.6-terra` did not change (1,732). Honcho's chat route now reaches the model named in its config.
+- **Consequence**: memory results from F-12 and F-14 came from mixed models. Judge future memory tests against the model shown in 9router's usage log for that run.
+
