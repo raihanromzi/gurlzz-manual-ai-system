@@ -1,0 +1,23 @@
+# Native Mac-only stack
+
+Runs the whole system on the Mac, on localhost only: Postgres 15 with pgvector, Redis, Ollama (`qwen2.5-hermes-64k`), the embedder, Honcho, and Hermes 0.23.6. See `specs/001-implementation-decisions/decisions.md` (decisions 7 and 8) and `architecture-check.md` (F-11).
+
+## One-time setup
+
+1. `brew install postgresql@15 pgvector redis ollama uv`. Build pgvector 0.8.7 from source against Postgres 15 (`make PG_CONFIG=/opt/homebrew/opt/postgresql@15/bin/pg_config install`), because Homebrew's build targets newer Postgres.
+2. Create the state folder: `NATIVE_HOME=$HOME/hermes-native` (default), then `uv venv --python 3.14 $NATIVE_HOME/venv`.
+3. Clone sources into `$NATIVE_HOME/src`: Hermes at tag `v0.23.6`, Honcho at commit `5a6e523534e884b0b1535f423f06d91d31561750`.
+4. Install Hermes with the project's uv overrides. Extract `override-dependencies` from its `pyproject.toml` into a file and run `SETUPTOOLS_SCM_PRETEND_VERSION=0.23.6 uv pip install --override overrides.txt -e $NATIVE_HOME/src/hermes-agent`. Install `honcho-ai==2.11.0` (wheel SHA-256 `4f28c1cf…199f0e`).
+5. In `$NATIVE_HOME/src/honcho`: `uv sync --frozen`. Initialize Postgres: `initdb -D $NATIVE_HOME/pgdata -U postgres --auth=trust --encoding=UTF8 --locale=C`, start it with `LC_ALL=C`, run `CREATE EXTENSION vector;`, then `.venv/bin/python scripts/provision_db.py` and `scripts/configure_embeddings.py --yes` (migrates to 384 dimensions).
+6. Copy the patched plugin into `$NATIVE_HOME/data/plugins/honcho` from `docker/local/hermes-honcho/deps/patched/hermes-plugin-honcho` (run `docker/local/hermes-honcho/fetch-plugin.sh` first), and copy `docker/local/hermes/config.yaml` to `$NATIVE_HOME/data/config.yaml`, then change `base_url` to `http://127.0.0.1:11434/v1`.
+7. Pull the model and make the 64K variant: `ollama pull qwen2.5:7b-instruct` and `ollama create qwen2.5-hermes-64k -f docker/local/ollama/Modelfile.hermes-64k`.
+8. The embedder needs numpy, fastapi, uvicorn and pydantic in the Hermes venv.
+
+## Run
+
+```bash
+./docker/local/native/start.sh
+./docker/local/native/stop.sh
+```
+
+Logs are in `$NATIVE_HOME/logs`. Nothing here sends data off the Mac.
