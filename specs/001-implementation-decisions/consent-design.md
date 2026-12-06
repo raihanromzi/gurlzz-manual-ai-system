@@ -31,4 +31,4 @@ The vault is a git repository (Task 5). If a chat file is ever committed, deleti
 
 ## Not yet decided
 - Consent wording and whether she agrees again (`consent-draft.md`, open points).
-- Honcho deletion: wired as a whole-workspace delete (F-29), off until the owner sets `HONCHO_DELETE_ENABLED=1`. Her data is not separable by peer in Honcho today, so a per-item delete is not possible. Hermes memory files and logs are wired.
+- Honcho deletion: wired as a whole-workspace delete (F-29, F-30), off until the owner sets `HONCHO_DELETE_ENABLED=1`. Her data is not separable by peer in Honcho today, so a per-item delete is not possible. A write to a deleted workspace recreates it empty (F-30). Hermes memory files and logs are wired. Vault trash is removed by tombstone match (F-30).

@@ -303,3 +303,15 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Consequences to decide before enabling**: the whole `hermes` workspace goes, including every conclusion (echo conclusions included, F-19 and F-20), and it is not reversible. Honcho is derived from the vault, but the rebuild (Task 14) does not exist yet, and the current `api` chats are not in the vault. Hermes may recreate the workspace on the next chat; that was not tested.
 - **Not checked**: a real delete on live data (not run, by design); the deriver's deletion processing time; whether Hermes recreates the workspace automatically.
 
+### F-30: Task 8 closed: vault trash, git check, and live rehearsal (2026-12-07)
+
+- **Vault trash**: `frontend/src/lib/server/deletion/vault.ts` removes trash files whose bytes match a tombstone. Diary files are never tombstoned, so they stay. Limit: a chat file that was trashed before any deletion request has no tombstone, so it stays until the owner reviews `.trash`.
+- **Git history**: `checkVaultHistory` runs `git log --all -- chats`. Any chat path in history fails the target with `CHATS_IN_HISTORY`. A repo with no commits or no repo returns 0.
+- **Tombstones are written per target**, so trash cleanup in the same run matches the chats just removed.
+- **Inventory paths are injectable** (`buildInventory(paths)`), so tests and the rehearsal use temp folders, never the real vault or Hermes folders.
+- **Rehearsal** (`rehearsal.live.test.ts`, opt-in with `HONCHO_REHEARSAL=1`): on the live Honcho it created the workspace `rehearsal-<time>` with 2 sessions, 1 message and 1 conclusion (all synthetic), and temp vault, memory and log folders with markers. A full run removed the 3 Honcho items (2 sessions and the workspace), the chat, raw and report files, the memory files, the log, and the matching trash copy. The diary and the non-matching trash file stayed. The `hermes` workspace and its session count were unchanged. Result: pass.
+- **Recreation (answers the F-29 open question)**: a write to the deleted workspace recreated it, empty. The rehearsal removed the probe workspace again. Hermes will therefore keep working after a deletion.
+- **Not covered by the rehearsal**: the real echo conclusions (F-19, F-20) in `hermes`. They are removed only by a real whole-workspace delete, which the owner starts. The rehearsal used synthetic conclusions only.
+- **Open for Task 9**: collection is not yet gated by `assertCollectionAllowed`, and the import and restore check against tombstones is not yet wired. Neither can be tested until those paths exist.
+- **Checks**: 58 unit tests pass (plus the opt-in rehearsal). `npm run verify` passes.
+

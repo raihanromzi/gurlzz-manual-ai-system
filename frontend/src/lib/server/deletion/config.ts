@@ -2,79 +2,97 @@
 // Kept outside the repo. The vault path matches Task 5 (`~/Documents/Hermes/hermes-vault`).
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { NotReachedError, type Inventory } from './deletion';
+import { NotReachedError, readTombstones, type Inventory } from './deletion';
 import { deleteHonchoWorkspace } from './honcho';
+import { checkVaultHistory, removeTrashByTombstones } from './vault';
 
 const home = homedir();
 
-export const VAULT_DIR =
-	process.env.HERMES_VAULT_DIR ?? join(home, 'Documents', 'Hermes', 'hermes-vault');
-export const HERMES_HOME = process.env.HERMES_HOME ?? join(home, 'hermes-native');
-export const HERMES_MEMORY_DIR = process.env.HERMES_MEMORY_DIR ?? join(home, '.hermes', 'memories');
-export const HONCHO_URL = process.env.HONCHO_URL ?? 'http://127.0.0.1:8000/v3';
-export const HONCHO_WORKSPACE = process.env.HONCHO_WORKSPACE ?? 'hermes';
+export type DeletionPaths = {
+	vaultDir: string;
+	hermesHome: string;
+	memoryDir: string;
+	tombstoneFile: string;
+	honchoUrl: string;
+	honchoWorkspace: string;
+	/** Honcho deletion is permanent, so it runs only when this is true (F-27, F-29). */
+	honchoEnabled: boolean;
+};
+
+export function defaultPaths(env: NodeJS.ProcessEnv = process.env): DeletionPaths {
+	const hermesHome = env.HERMES_HOME ?? join(home, 'hermes-native');
+	return {
+		vaultDir: env.HERMES_VAULT_DIR ?? join(home, 'Documents', 'Hermes', 'hermes-vault'),
+		hermesHome,
+		memoryDir: env.HERMES_MEMORY_DIR ?? join(home, '.hermes', 'memories'),
+		tombstoneFile:
+			env.DASHBOARD_TOMBSTONE_FILE ?? join(hermesHome, 'data', 'deletion-tombstones.json'),
+		honchoUrl: env.HONCHO_URL ?? 'http://127.0.0.1:8000/v3',
+		honchoWorkspace: env.HONCHO_WORKSPACE ?? 'hermes',
+		honchoEnabled: env.HONCHO_DELETE_ENABLED === '1'
+	};
+}
+
 /** Consent state and its log (no content). */
 export const CONSENT_FILE =
-	process.env.DASHBOARD_CONSENT_FILE ?? join(HERMES_HOME, 'data', 'consent-state.json');
-/** Hashes of deleted files, so the same bytes are refused on restore or import. */
-export const TOMBSTONE_FILE =
-	process.env.DASHBOARD_TOMBSTONE_FILE ?? join(HERMES_HOME, 'data', 'deletion-tombstones.json');
+	process.env.DASHBOARD_CONSENT_FILE ??
+	join(defaultPaths().hermesHome, 'data', 'consent-state.json');
+export const TOMBSTONE_FILE = defaultPaths().tombstoneFile;
 
 /**
  * What a deletion touches on this Mac. Honcho deletes the whole workspace (her chats are not
- * separable by peer, F-29), and is off unless HONCHO_DELETE_ENABLED=1 is set.
- * The vault `.trash` also holds diary files, so it is not deleted yet either.
+ * separable by peer, F-29). The vault trash removes only files whose bytes match a tombstone,
+ * so diary files are never removed. The vault git history must hold no chat paths (decision 11).
  */
-export function buildInventory(): Inventory {
+export function buildInventory(p: DeletionPaths = defaultPaths()): Inventory {
+	const { vaultDir } = p;
 	return {
 		vault_chats: [
 			{
 				kind: 'dir',
 				label: 'vault chats (normalized)',
-				path: join(VAULT_DIR, 'chats', 'normalized')
+				path: join(vaultDir, 'chats', 'normalized')
 			}
 		],
-		raw_exports: [{ kind: 'dir', label: 'raw exports', path: join(VAULT_DIR, 'chats', 'raw') }],
-		analysis_reports: [
-			{ kind: 'dir', label: 'analysis reports', path: join(VAULT_DIR, 'reports') }
-		],
+		raw_exports: [{ kind: 'dir', label: 'raw exports', path: join(vaultDir, 'chats', 'raw') }],
+		analysis_reports: [{ kind: 'dir', label: 'analysis reports', path: join(vaultDir, 'reports') }],
 		hermes_memory: [
 			{
 				kind: 'files',
 				label: 'Hermes memory files',
-				paths: [join(HERMES_MEMORY_DIR, 'MEMORY.md'), join(HERMES_MEMORY_DIR, 'USER.md')]
+				paths: [join(p.memoryDir, 'MEMORY.md'), join(p.memoryDir, 'USER.md')]
 			}
 		],
 		hermes_logs: [
-			{ kind: 'files', label: 'Hermes log', paths: [join(HERMES_HOME, 'logs', 'hermes.log')] }
+			{
+				kind: 'files',
+				label: 'Hermes log',
+				paths: [join(p.hermesHome, 'logs', 'hermes.log')]
+			}
 		],
 		honcho_memory: [
 			{
 				kind: 'external',
-				label: `Honcho workspace ${HONCHO_WORKSPACE} (sessions, messages, conclusions)`,
+				label: `Honcho workspace ${p.honchoWorkspace} (sessions, messages, conclusions)`,
 				remove: async () => {
-					// Off until the owner turns it on: the deletion is permanent (F-27, F-29).
-					if (process.env.HONCHO_DELETE_ENABLED !== '1') throw new NotReachedError();
-					return deleteHonchoWorkspace({ baseUrl: HONCHO_URL, workspace: HONCHO_WORKSPACE });
+					if (!p.honchoEnabled) throw new NotReachedError();
+					return deleteHonchoWorkspace({ baseUrl: p.honchoUrl, workspace: p.honchoWorkspace });
 				}
 			}
 		],
 		vault_history: [
 			{
 				kind: 'external',
-				label: 'vault git history',
-				remove: async () => {
-					throw new NotReachedError();
-				}
+				label: 'vault git history (chat paths)',
+				remove: () => checkVaultHistory(vaultDir)
 			}
 		],
 		trash: [
 			{
 				kind: 'external',
-				label: 'vault trash (not wired)',
-				remove: async () => {
-					throw new NotReachedError();
-				}
+				label: 'vault trash (files matching tombstones)',
+				remove: async () =>
+					removeTrashByTombstones(join(vaultDir, '.trash'), await readTombstones(p.tombstoneFile))
 			}
 		]
 	};

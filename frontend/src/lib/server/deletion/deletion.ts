@@ -156,16 +156,14 @@ export async function runDeletion(opts: {
 }): Promise<DeletionReport> {
 	if (opts.scope.length === 0) throw new ConsentError('Deletion needs at least one category.');
 	const results: TargetResult[] = [];
-	const allHashes: string[] = [];
+	let tombstones = (await readTombstones(opts.tombstonePath)).size;
 	for (const category of opts.scope) {
 		for (const target of opts.inventory[category] ?? []) {
 			const { result, hashes } = await runTarget(category, target);
 			results.push(result);
-			allHashes.push(...hashes);
+			// Write tombstones at once, so a later target (the trash) can match what was just removed.
+			if (hashes.length) tombstones = await addTombstones(opts.tombstonePath, hashes);
 		}
 	}
-	const tombstones = allHashes.length
-		? await addTombstones(opts.tombstonePath, allHashes)
-		: (await readTombstones(opts.tombstonePath)).size;
 	return { at: opts.now.toISOString(), scope: [...opts.scope], results, tombstones };
 }
