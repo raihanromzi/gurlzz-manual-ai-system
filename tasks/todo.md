@@ -4,7 +4,7 @@
 
 Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), and the application skeleton passes `npm run verify` (Task 3). Memory: extraction works (F-14), and the job and food answers pass 12 of 12 with a forced search at the minimal, low, medium and high levels (F-18). An echo loop caused by stale Honcho process environment was found and stopped (F-20). Existing echo conclusions are still stored.
 
-Open: 9router listens on all interfaces and needs a localhost restart (F-20). The max dialectic level is untested. Consent wording, provider retention, and backup and versioning choices need owner decisions (see "Owner decisions" at the end). Tasks 4 onward are not started. The earlier status is in `specs/001-implementation-decisions/decisions.md` and `architecture-check.md`.
+9router is now bound to 127.0.0.1:20128 (restarted 2026-12-06; the chat route was checked through Hermes). Open: the max dialectic level is untested. Consent wording, provider retention, and backup and versioning choices need owner decisions (see "Owner decisions" at the end). Tasks 4 onward are not started. The earlier status is in `specs/001-implementation-decisions/decisions.md` and `architecture-check.md`.
 
 ## Task 1: Record implementation decisions
 - [x] Select language, dashboard framework, authentication approach, and fixture format; record reasons. *(Done 2026-12-06: TypeScript; SvelteKit + Svelte 5 + shadcn-svelte; login with a passkey; JSON fixtures. The VPS and OS choice is superseded: the system runs on the Mac only, decision 7.)*
@@ -25,8 +25,8 @@ Open: 9router listens on all interfaces and needs a localhost restart (F-20). Th
 - [ ] Review tasks 1–3 and decide how to resolve the open route checks (max level, more questions) before proceeding.
 
 ## Task 4: Secure local access
-- [ ] Bind every service to localhost only (Hermes 8642, Honcho 8000, embedder 8080, 9router 20128, Postgres, Redis); require login on the dashboard; keep secrets out of the vault and Git.
-- Verification: check the listeners (`lsof -nP -iTCP -sTCP:LISTEN`), confirm no port is reachable from another host, and test authorized and unauthorized dashboard access. The 9router bind is currently `*:20128` and must be fixed first (F-20).
+- [ ] Bind every service to localhost only (Hermes 8642, Honcho 8000, embedder 8080, 9router 20128, Postgres, Redis); require a passkey login on the dashboard (owner choice 2026-12-06: passkey on localhost, Tailscale dropped), with a tested recovery method (F-2); keep secrets out of the vault and Git.
+- Verification: check the listeners (`lsof -nP -iTCP -sTCP:LISTEN`), confirm no port is reachable from another host, and test authorized and unauthorized dashboard access. 9router is bound to 127.0.0.1 (done 2026-12-06).
 - Depends on: 1, 3. Likely files: run scripts, dashboard auth config, security notes. Scope: M.
 
 ## Task 5: Set up vault layout and version recovery (Mac only)
