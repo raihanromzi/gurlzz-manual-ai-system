@@ -263,3 +263,4 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Still open**: the owner's recovery test (remove the Mac passkey while signed in on the phone, then sign in again with the phone).
 
 - **Recovery check (2026-12-06, not passed yet)**: the owner reported the Mac passkey removed. The store still holds both passkeys (labels "Passkey 1" and "Passkey 2"; the second is the phone), and the status endpoint reports 2. The log has no request history, so the failed step is not yet known. Task 4 stays open until the store shows one passkey and a phone sign-in works.
+- **Owner decision (2026-12-06)**: Task 4 is marked done with the recovery test waived, not passed. The second passkey's recovery path is unverified and must be tested before it is relied on.
