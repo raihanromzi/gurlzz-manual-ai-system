@@ -1,4 +1,6 @@
-# Hermes Agent Architecture (VPS + Tailscale)
+# Hermes Agent Architecture (Mac only, local model)
+
+Updated 2026-12-06 for the owner's decision 7 and 8 in `specs/001-implementation-decisions/decisions.md`. The VPS, Tailscale, Syncthing, Telegram and Anthropic parts of the earlier design are replaced by the Mac-only design below.
 
 ## Purpose and users
 - Hermes is your personal agent. It has two personas and three goals:
@@ -25,105 +27,99 @@
 
 **About you:**
 - Growth tracker: health, mental, financial and religious areas, and how you grow in the relationship.
-- Diary: a dashboard template tracks your feeling and mood. Entries are auto-saved to the vault. A nightly reminder is sent on Telegram.
+- Diary: a dashboard template tracks your feeling and mood. Entries are auto-saved to the vault.
 - Daily critique of your own messages.
 
-**Photos:** you upload them by hand in the dashboard, and the dashboard stores them in the vault. Hermes knows only that picture files exist. It never reads them or sends image content to Anthropic. Photos are never sent through Telegram, and nothing uploads photos automatically.
+**Photos:** you upload them by hand in the dashboard, and the dashboard stores them in the vault. Hermes knows only that picture files exist. It never reads them, and image content never goes to the model.
 
 ## Hermes scope
-- Hermes is the central agent. Everything connects through it: Telegram, the vault, Honcho's model calls, cron jobs and the Anthropic API.
+- Hermes is the central agent. Everything connects through it: the dashboard, the vault, Honcho's model calls, and cron jobs.
 - Hermes is limited to the vault. It has no tools for calendar, email, files outside the vault, web browsing or other accounts.
 - The only data it handles is the vault: your diary, her exported chats, photos you add, and the reports made from them.
 
 ## Diagram
 ```mermaid
 flowchart TD
-    U[You] -->|Export only her chat, without media, then upload in dashboard| DASH
-    subgraph PC[Your Mac]
-        V2[(Vault copy)]
-        O[Obsidian app] <--> V2
-    end
-    V2 <-->|Syncthing over Tailscale| V1
-    subgraph VPS[Rented VPS]
-        V1[(Vault folder, source of truth)]
-        subgraph D[Docker]
-            H[Hermes: dr. Love and Mr. Analytics personas]
-            M[Honcho API and deriver, Lv2, derived from vault]
-            DB[(Postgres with pgvector, Redis)]
-            CR[Cron: export reminder, diary reminder, periodic reports]
-            DASH[Dashboard, Mr. Analytics]
-        end
-        H <--> V1
+    U[You] -->|Export only her chat, text only, then upload in dashboard| DASH
+    subgraph MAC[Your Mac, nothing leaves it]
+        DASH[Dashboard, localhost only, login required]
+        V[(Obsidian vault, source of truth)]
+        O[Obsidian app] <--> V
+        H[Hermes agent: dr. Love and Mr. Analytics personas]
+        M[Honcho API and deriver, Lv2, derived from vault]
+        DB[(Postgres with pgvector, Redis)]
+        L[Ollama: qwen2.5 7B, 64K context]
+        E[Embedder: all-MiniLM-L6-v2]
+        CR[Cron: export reminder, diary reminder, periodic reports]
+        H <--> V
         H <--> M
         M <--> DB
+        M -->|Memory model calls| H
+        H -->|Chat and analysis calls| L
+        M -->|Embeddings| E
         CR --> H
-        DASH <--> V1
+        DASH <--> V
+        DASH --> H
     end
-    U <-->|Commands, summaries, nightly diary reminder| T[Telegram bot]
-    T <--> H
-    H -->|Selected lines only| AI[Anthropic API]
-    M -->|Memory model calls via Hermes endpoint| H
-    DASH -->|Diary entries auto-saved to vault| V1
-    CR -->|Periodic reports auto-saved to vault| V1
-    DASH -->|Dedupe by hash, then save chat; raw upload kept| V1
+    DASH -->|Dedupe by hash, then save chat; raw upload kept| V
+    DASH -->|Diary entries auto-saved to vault| V
+    CR -->|Periodic reports auto-saved to vault| V
     U -->|Diary and photos, entered by hand| DASH
 ```
+
+The Mac is the only host. The system runs only while the Mac is awake and the services are started. There is no phone access, because Telegram and the tailnet are dropped.
 
 ## Components
 | Component | Role |
 |---|---|
-| Dashboard chat upload | Receives her hand-exported chat (text only). Removes duplicates by hashing each message, then saves to the VPS vault. The raw upload is kept. No topic exclusions. Not written yet |
-| Hermes | Agent running in Docker on the VPS. The only component that calls Anthropic. Also exposes an OpenAI-compatible endpoint that Honcho uses for its model calls |
+| Dashboard | Runs on the Mac, bound to localhost only. Shows the Mr. Analytics metrics, the periodic reports as an animated landing page, and the date album. Chat exports, diary template and photo upload happen here. Login required |
+| Dashboard chat upload | Receives her hand-exported chat (text only). Removes duplicates by hashing each message, then saves to the vault. The raw upload is kept. No topic exclusions. Not written yet |
+| Hermes | Agent running natively on the Mac (`backend/local/native`). Calls only the local model. Exposes an OpenAI-compatible endpoint on localhost that Honcho uses for its model calls |
+| Local model | Ollama on the Mac, serving `qwen2.5:7b-instruct` with a 64K context variant. Hermes requires at least 64K. Chat, summaries and memory extraction run here |
 | Hermes config files | `souls.md` (personality), `agents.md` (rules), `user.md` (your own profile facts). Written down and kept |
 | dr. Love persona | Relationship coach. File: `personas/dr_love.md` |
 | Mr. Analytics persona | Dashboard analytics. File: `personas/mr_analytics.md` |
-| Dashboard | Shows the Mr. Analytics metrics, the periodic reports (monthly, quarterly, yearly) as an animated landing page, and the date album. Chat exports, diary template and photo upload happen here, never through Telegram. Read-only views of the vault, except the diary template and photo upload. Login required in addition to Tailscale. Hosted on the VPS |
-| Honcho | Level 2 memory, derived from the vault and rebuildable from it. Self-hosted in Docker with Postgres (pgvector) and Redis |
+| Honcho | Level 2 memory, derived from the vault and rebuildable from it. Runs natively on the Mac with Postgres (pgvector) and Redis, all on localhost |
+| Embedder | Local all-MiniLM-L6-v2 (384 dimensions) for memory search. Runs on localhost |
 | Level 1 memory | Short-term context inside one conversation; forgotten afterward |
-| Obsidian vault | A folder of Markdown files, opened by Obsidian on your Mac and read by Hermes on the VPS. Level 3 memory and the source of truth, synced by Syncthing |
-| Tailscale | Private network between your Mac and VPS. Only your devices are on it. She does not get a device |
-| Telegram bot | Private chat, operated only by you. No group chats. Carries the nightly diary reminder. Keeps its chat history; no raw chats pasted |
-| Cron jobs | Export reminder (every two weeks), nightly diary reminder, monthly, quarterly and yearly reports |
-| AI provider | Anthropic API (Claude). Receives only the lines Hermes selects for each task |
+| Obsidian vault | A folder of Markdown files on the Mac, opened by Obsidian and read by Hermes. Level 3 memory and the source of truth |
+| Cron jobs | Export reminder (every two weeks), nightly diary reminder, monthly, quarterly and yearly reports. They run only while the Mac is awake |
+| Model provider | None outside the Mac. No API key, no external provider, no fallback |
 
 ## Data flow and storage rules
 - Your diary is written by you in the dashboard template. Entries are auto-saved to the vault.
-- Her chats are exported by hand from your own WhatsApp on your phone, never from her phone. The export is text only and uploaded in the dashboard. The dashboard deduplicates it by hash and saves it to the VPS vault. The raw upload is kept on the VPS. Syncthing then copies the chat to your Mac vault.
-- Photos are uploaded by hand in the dashboard only, never through Telegram, and stored in the vault.
+- Her chats are exported by hand from your own WhatsApp on your phone, never from her phone. The export is text only and uploaded in the dashboard. The dashboard deduplicates it by hash and saves it to the vault. The raw upload is kept.
+- Photos are uploaded by hand in the dashboard only, and stored in the vault.
 - The monthly, quarterly and yearly reports analyze her chats and your diary. Dr. Love and Mr. Analytics write them together. They are auto-saved to the vault and published as an animated landing page.
 - The vault is the source of truth. If Honcho and the vault disagree, the vault wins. Honcho can be rebuilt from the vault at any time.
-- The bot keeps its chat history. The vault is the main record.
-- Hermes sends Anthropic only the lines it needs for each task, never whole chats by default.
-- Vault sync: Syncthing keeps the Mac vault and the VPS vault in step, two-way and continuously. Syncthing versioning is on at both ends, so a deleted or overwritten file can be recovered.
-- Syncthing is not a backup. Encrypted backups are kept on the VPS and on your Mac.
+- Nothing is sent off the Mac. The model, memory and embeddings all run locally.
+- The vault is one copy on the Mac. There is no second copy to sync. Backups are a separate, encrypted copy (see Open points).
 
 ## Consent and data rules
-- She consented to her chats being saved and analyzed, and to the features listed under "About her." She knows her chats are stored on a rented VPS and sent to Anthropic for analysis, and she agrees. She has consented to no topic exclusions.
-- She agreed to photos of her being stored and analyzed. No persona analyzes photos, and no image content goes to Anthropic. Her agreement to analysis is unused for now.
+- She consented to her chats being saved and analyzed, and to the features listed under "About her." That consent was given for analysis that went to a cloud provider. **Open:** the owner decides whether she needs to agree again, since analysis now stays on the Mac.
+- She agreed to photos of her being stored and analyzed. No persona analyzes photos, and no image content goes to the model. Her agreement to analysis is unused for now.
 - She can read every note that analyzes her chats, and the reports (overview and a mood graph of your mood, from your diary). Dr. Love's coaching stays out of the reports she reads. Her interest metric is viewable the same way: through you, or in the dashboard.
-- She reads the reports through you. She has no device on your tailnet.
+- She reads the reports through you. There is no device for her on the system.
 - A reminder every two weeks prompts the export.
 - Chats, diaries and reports are kept until she asks for deletion. Nothing is purged automatically.
-- She can ask at any time for her chats and their analysis to be deleted. Every deletion request, partial or full, uses the one list below. Before the first export, tell her that copies held by Anthropic or Telegram can't be reached by deletion.
-- The deletion list, used for every request: both vault copies, raw exports, Honcho memory, Hermes memory files (`MEMORY.md`, `USER.md`), Syncthing versions, trash, backups, VPS snapshots and Hermes session logs. Telegram history and provider copies are not on this list. Telegram keeps its history, and Anthropic keeps data under its own terms.
+- She can ask at any time for her chats and their analysis to be deleted. Every deletion request, partial or full, uses the one list below.
+- The deletion list, used for every request: the vault copies, raw exports, Honcho memory (Postgres and Redis), Hermes memory files (`MEMORY.md`, `USER.md`), trash, encrypted backups, and Hermes session logs. Nothing is held by a third party, so no provider copies remain.
 - If she says stop, the same deletion list applies in full, and collection about her pauses. No new chat exports are accepted, and the reports and personas stop writing about her. Your diary is not affected.
 - Export by hand, text only. No WhatsApp connector (ban risk, and it could reach other people's chats).
 
 ## Open points
-- **Honcho setup.** The official Hermes Honcho plugin can point at a self-hosted server through `baseUrl` in `honcho.json`, or the `HONCHO_BASE_URL` environment variable. A local server without auth needs no API key ([honcho.dev integration](https://honcho.dev/docs/v3/guides/integrations/hermes), [Hermes Honcho docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/honcho)). Verify the config key and the auth setting on your own install before relying on it. Do not use the community `hermes-honcho-plugin`, which is a third-party Desktop pane.
-- **Honcho's model calls.** Decided: Honcho's model calls go through Hermes's OpenAI-compatible endpoint, so Hermes stays the only caller of Anthropic. Unverified: the pages don't say which LLM Honcho's deriver uses, or whether the endpoint works with it. Verify before relying on it.
-- **Full network list.** The pages don't list every host the official plugin contacts, including its OAuth host. Confirm nothing leaves the VPS except to the configured Honcho server and Anthropic.
-- **Hermes built-in memory files.** `MEMORY.md` and `USER.md` run alongside Honcho at `~/.hermes/memories/`, outside the vault. Decided: keep them, and they are on the deletion list. Honcho uploads them once, and the pages don't say whether they're still updated. Verify that before relying on the deletion list.
-- **Config path.** The pages disagree on where the global `honcho.json` lives. Check on your install.
-- **Provider terms.** Anthropic's API docs say data is not used for training without permission, with 30-day standard retention and zero-data-retention on request ([API and data retention](https://platform.claude.com/docs/en/build-with-claude/api-and-data-retention), [commercial terms](https://www.anthropic.com/legal/commercial-terms)). One Anthropic policy page says prompts that may violate their Acceptable Use Policy can be kept for 90 days ([source](https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/data-input-controls-and-audit)). Verify before the first export.
+- **Memory quality.** The local 7B model has not been tested on Honcho's memory extraction. The first test showed a poor extraction ("api is a memory assistant"). Test with synthetic chats before any real export.
 - **Dedupe step in the dashboard.** Not written yet. It must run on upload, before the chat reaches the vault.
+- **Consent.** Decide whether she agrees again to local-only analysis.
+- **Hermes built-in memory files.** `MEMORY.md` and `USER.md` run alongside Honcho at `~/.hermes/memories/`, outside the vault. Keep them, and they are on the deletion list. Confirm they are still updated before relying on the deletion list.
+- **Backups.** An encrypted backup separate from the vault is needed, and its location and key custody are still to be decided.
+- **Dashboard login.** Passkeys need a secure origin. Localhost counts as one, so confirm that a passkey works on the Mac with a recovery method (finding F-2).
+- **Speed.** Native inference runs about 27 tokens per second on this Mac, but the model still needs a real-data check for response time.
 
 ## Security
-- SSH keys only; no password or root login.
-- No public ports for Hermes, Honcho, vault, Syncthing GUI or the report pages.
-- Dashboard requires a login in addition to Tailscale.
-- Syncthing: global discovery, relaying and NAT traversal off.
-- Mount only this vault into the Hermes container.
-- Keep secrets out of Git and the vault.
+- Services bind to localhost only. No port is open to the network.
+- The dashboard requires a login.
 - FileVault on the Mac before the first export.
-- Keep a separate encrypted backup; sync is not a backup.
+- Keep secrets out of Git and the vault. The local keys are placeholders.
+- Mount only this vault into Hermes.
+- Keep a separate encrypted backup. A second copy on the same disk is not a backup.

@@ -12,35 +12,36 @@ The repository currently holds the approved design and the implementation plan. 
 
 | Area | State |
 | --- | --- |
-| Architecture | Approved. See [docs/architecture.md](docs/architecture.md) |
-| Diagram | See [docs/architecture-diagram.html](docs/architecture-diagram.html) |
+| Architecture | Updated 2026-12-06 to Mac only, with a local model. Earlier VPS design replaced. See [docs/architecture.md](docs/architecture.md) |
+| Diagram | Updated 2026-12-06 for the Mac-only design. See [docs/architecture-diagram.html](docs/architecture-diagram.html) |
 | Implementation plan | Approved by the owner on 2026-12-05. See [tasks/plan.md](tasks/plan.md) |
-| Task 1: decisions | In progress. Settled: TypeScript, SvelteKit + Svelte 5 + shadcn-svelte, Ubuntu 24.04 LTS, passkey login, JSON fixtures. Open: VPS provider. See [decisions](specs/001-implementation-decisions/decisions.md) |
-| Task 2: Honcho route | Partly proven locally: Honcho → Hermes → mock for chat, and Honcho → local embedder (all-MiniLM-L6-v2, 384 dimensions) for embeddings. The Honcho plugin is tested locally: messages are stored in Honcho and the outbound route is blocked. Telegram was tested locally against a fake Bot API: the allowed user gets replies and an unauthorized sender is blocked. Real Telegram is not tested. See [tasks/todo.md](tasks/todo.md) and [architecture-check.md](specs/001-implementation-decisions/architecture-check.md) |
+| Task 1: decisions | Settled: TypeScript, SvelteKit + Svelte 5 + shadcn-svelte, passkey login, JSON fixtures, Mac-only hosting, local model `qwen2.5:7b-instruct` (decisions 7 and 8). The VPS decision is superseded. See [decisions](specs/001-implementation-decisions/decisions.md) |
+| Task 2: Honcho route | Proven natively on the Mac (F-11): Honcho → Hermes → local Ollama model for chat and memory, and Honcho → local embedder (all-MiniLM-L6-v2, 384 dimensions). A synthetic chat took 14.6 s, and the tool-isolation check passed. Memory quality with the local model is still open. Telegram is dropped. See [tasks/todo.md](tasks/todo.md) and [architecture-check.md](specs/001-implementation-decisions/architecture-check.md) |
 | Tasks 4–20 | Not started. See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](frontend/DESIGN.md) |
 | CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |
-| Code, build, tests | Task 3 skeleton in place (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` and the Docker harness pass. See [AGENTS.md](AGENTS.md#commands-verified) |
+| Code, build, tests | Task 3 skeleton in `frontend/` (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` passes. Backend stack and native Mac scripts in `backend/`. See [AGENTS.md](AGENTS.md#commands-verified) |
 
 ## How it fits together
 
-- **VPS vault:** the source of truth. Hermes can read and write only this vault.
-- **Obsidian vault on your Mac:** a copy kept in sync by Syncthing over Tailscale.
-- **Dashboard:** on the VPS, behind Tailscale and a login. Used for chat uploads, the diary template, photo uploads, and read-only views and reports.
-- **Hermes:** the agent. It runs two personas and is the only component that calls the Anthropic API.
-- **Honcho:** derived memory, self-hosted and rebuildable from the vault. Its model calls go through Hermes.
-- **Telegram:** a private bot for commands, summaries and the nightly diary reminder.
+- **Obsidian vault on your Mac:** the source of truth. Hermes can read and write only this vault.
+- **Dashboard:** runs on the Mac, bound to localhost, with a login. Used for chat uploads, the diary template, photo uploads, and read-only views and reports.
+- **Hermes:** the agent. It runs two personas and calls only the local model.
+- **Local model:** Ollama on the Mac, serving `qwen2.5:7b-instruct` with a 64K context. Nothing is sent to any provider.
+- **Honcho:** derived memory, self-hosted on the Mac and rebuildable from the vault. Its model calls go through Hermes.
+- **No Telegram, no VPS, no Tailscale.** The system runs only on this Mac.
 
-For the full design, read [docs/architecture.md](docs/architecture.md).
+For the full design, read [docs/architecture.md](docs/architecture.md). To run the native Mac stack, see [backend/local/native/README.md](backend/local/native/README.md).
 
 ## Getting started
 
 The skeleton runs. Commands are listed in [AGENTS.md](AGENTS.md#commands-verified). The short version:
 
 ```bash
+cd frontend
 npm ci
 npm run verify
-docker build --target verify -t hermes-dashboard:verify .
+docker build --target verify -t hermes-dashboard:verify frontend
 ```
 
 The next implementation tasks are in [tasks/todo.md](tasks/todo.md):
