@@ -1,61 +1,65 @@
 # Hermes implementation tasks
 
-**Status (2026-12-06)**: Mac only. The system runs on this Mac. The chat model goes through 9router on localhost to a provider account (decision 9); Ollama is removed. No VPS, Tailscale or Telegram. Anthropic API is not used. The native stack runs on localhost (`backend/local/native`, F-11): Hermes 0.23.6, Honcho at the pinned commit, Postgres 15 with pgvector, Redis, and the embedder. Code is in `frontend/` (SvelteKit, `npm run verify` passes) and the backend in `backend/`. Docker stack removed. Architecture doc and diagram are updated to the Mac-only design. Memory: extraction works (F-14); the job and food answers pass 12 of 12 with a forced search at the minimal, low, medium and high levels (F-18); an echo loop from stale Honcho env was found and stopped (F-20), and existing echo conclusions remain. Open: 9router is bound to all interfaces and needs a localhost restart (F-20); the max level is untested; consent wording, encrypted backups, and the task list below, which still describes the VPS and Telegram and needs a rewrite after review. Earlier status is kept in `specs/001-implementation-decisions/decisions.md` and `architecture-check.md`.
+**Status (2026-12-06)**: Mac only. The system runs on this Mac, on localhost. The chat model goes through 9router on localhost to a provider account (decision 9). No VPS, Tailscale, Syncthing, Telegram, or Anthropic API (decisions 7, 8, 9). Ollama is removed.
+
+Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), and the application skeleton passes `npm run verify` (Task 3). Memory: extraction works (F-14), and the job and food answers pass 12 of 12 with a forced search at the minimal, low, medium and high levels (F-18). An echo loop caused by stale Honcho process environment was found and stopped (F-20). Existing echo conclusions are still stored.
+
+Open: 9router listens on all interfaces and needs a localhost restart (F-20). The max dialectic level is untested. Consent wording, provider retention, and backup and versioning choices need owner decisions (see "Owner decisions" at the end). Tasks 4 onward are not started. The earlier status is in `specs/001-implementation-decisions/decisions.md` and `architecture-check.md`.
 
 ## Task 1: Record implementation decisions
-- [ ] Select language, dashboard framework, VPS/OS, authentication approach, and fixture format; record reasons and unresolved dependencies. *(Status: four of five settled; VPS provider open.)*
+- [x] Select language, dashboard framework, authentication approach, and fixture format; record reasons. *(Done 2026-12-06: TypeScript; SvelteKit + Svelte 5 + shadcn-svelte; login with a passkey; JSON fixtures. The VPS and OS choice is superseded: the system runs on the Mac only, decision 7.)*
 - Verification: review decisions against `docs/architecture.md`, including the import-write exception.
-- Depends on: none. Likely files: `tasks/plan.md`, decision record. Scope: S.
+- Depends on: none. Likely files: `specs/001-implementation-decisions/decisions.md`. Scope: S.
 
 ## Task 2: Prove the Honcho model route
-- [ ] With synthetic data and pinned versions, prove or disprove self-hosted Honcho deriver → Hermes OpenAI-compatible endpoint → the chat model (now 9router, decision 9; formerly Anthropic), including config paths, auth, memory-file behavior and observable outbound hosts.
+- [~] With synthetic data and pinned versions, prove the route: Honcho deriver → Hermes → 9router (localhost) → provider. *(Route proven natively (F-11). Memory quality checked: F-12 failed, F-14 extraction works, F-15 to F-18 dialectic partial then passing at four levels, F-19 and F-20 echo loop. Max level and more questions still open.)*
 - Verification: record requests, redacted configuration, versions, results and unsupported assumptions; never substitute a third-party plugin silently.
-- Depends on: 1. Likely files: integration notes, disposable test config. Scope: M.
+- Depends on: 1. Likely files: `backend/local/native/README.md`, `architecture-check.md`. Scope: M.
 
 ## Task 3: Establish a runnable development skeleton
-- [x] Create the selected minimal application skeleton, synthetic fixtures, secret exclusions, and documented run, test, lint and build commands. *(Done 2026-12-06: SvelteKit + TypeScript; Vitest on synthetic fixtures; `.gitignore`/`.dockerignore` exclude secrets and private data; Docker `verify` and `runtime` stages pass. Tailwind and shadcn-svelte are deferred to the first UI task.)*
+- [x] Create the selected minimal application skeleton, synthetic fixtures, secret exclusions, and documented run, test, lint and build commands. *(Done 2026-12-06: SvelteKit + TypeScript; Vitest on synthetic fixtures; `.gitignore`/`.dockerignore` exclude secrets and private data; the Docker `verify` and `runtime` stages pass. Tailwind and shadcn-svelte are deferred to the first UI task.)*
 - Verification: run each configured check and a minimal smoke test; document the exact commands in `AGENTS.md`.
 - Depends on: 1. Likely files: application manifest, configuration, test fixture, `AGENTS.md`. Scope: M.
 
 ### Checkpoint 1
-- [ ] Review tasks 1–3 and decide how to resolve any failed integration proof before proceeding.
+- [ ] Review tasks 1–3 and decide how to resolve the open route checks (max level, more questions) before proceeding.
 
-## Task 4: Secure private access
-- [ ] Provision a reproducible private service baseline: key-only SSH, private bindings, Tailscale access and authenticated dashboard; keep secrets out of the vault and Git.
-- Verification: test authorized and unauthorized dashboard access and inspect external service exposure.
-- Depends on: 1, 3. Likely files: deployment config, access config, security notes. Scope: M.
+## Task 4: Secure local access
+- [ ] Bind every service to localhost only (Hermes 8642, Honcho 8000, embedder 8080, 9router 20128, Postgres, Redis); require login on the dashboard; keep secrets out of the vault and Git.
+- Verification: check the listeners (`lsof -nP -iTCP -sTCP:LISTEN`), confirm no port is reachable from another host, and test authorized and unauthorized dashboard access. The 9router bind is currently `*:20128` and must be fixed first (F-20).
+- Depends on: 1, 3. Likely files: run scripts, dashboard auth config, security notes. Scope: M.
 
-## Task 5: Establish vault synchronization
-- [ ] Create a synthetic VPS vault and Mac replica; configure Syncthing with versioning on both sides and discovery, relaying and NAT traversal disabled.
-- Verification: test two-way changes, conflict handling and version recovery; confirm no unintended access or mounts.
-- Depends on: 4. Likely files: vault layout, sync configuration, operations notes. Scope: M.
+## Task 5: Set up vault layout and version recovery (Mac only)
+- [ ] Define the vault folder layout on the Mac, the only copy of the data. Choose how versions are kept (owner decision: Time Machine, git on the vault, or another tool). Syncthing and the VPS replica are dropped.
+- Verification: create a synthetic change, an edit and a delete; recover each one from the chosen version store; confirm Hermes can mount only the vault.
+- Depends on: 4. Likely files: vault layout, operations notes. Scope: S.
 
 ## Task 6: Rehearse encrypted backup and restore
-- [ ] Document and configure separate encrypted backups on VPS and Mac with key custody and snapshot inventory; confirm FileVault before real data.
-- Verification: restore synthetic files independently of Syncthing and record deletion limitations for backups/snapshots.
+- [ ] Document and configure an encrypted backup of the vault on a separate disk, with key custody and a snapshot inventory. Confirm FileVault is on before real data.
+- Verification: restore synthetic files from the backup alone, and record deletion limits for backups and snapshots.
 - Depends on: 5. Likely files: backup configuration, restore runbook. Scope: M.
 
 ### Checkpoint 2
-- [ ] Review private access, sync/version recovery and separate backup restore evidence.
+- [ ] Review local access, version recovery and backup restore evidence.
 
 ## Task 7: Define consent and data provenance
-- [ ] Record consent/withdrawal state and attributable data categories without storing private content in logs; define partial deletion scope and report visibility.
-- Verification: review state transitions and synthetic records, including diary preservation and provider/Telegram limitations.
+- [ ] Record consent and withdrawal state and attributable data categories without storing private content in logs; define the partial deletion scope and what is visible in reports.
+- Verification: review state transitions and synthetic records, including diary preservation and the provider-side copies made through 9router, which the system cannot delete.
 - Depends on: 1, 6. Likely files: consent design, data schema. Scope: S.
 
 ## Task 8: Implement stop and deletion controls
-- [ ] Make withdrawal block further collection and analysis of her data while preserving the user's diary; implement inventory-driven partial/full deletion across controllable copies and derived state.
-- Verification: rehearse with synthetic markers in both vaults, raw exports, Honcho, Hermes memory and logs, Syncthing versions/trash, backups and snapshots; report inaccessible copies honestly and prevent deleted data from reappearing on restore.
+- [ ] Make withdrawal block further collection and analysis of her data while preserving the user's diary. Implement inventory-driven partial and full deletion across the local copies and derived state: vault, raw exports, Honcho conclusions and messages, Hermes memory and logs, version store and backups.
+- Verification: rehearse with synthetic markers in the vault, raw exports, Honcho (including the echo conclusions, F-19 and F-20), Hermes memory, logs, the version store and backups. Report copies that cannot be reached honestly, and prevent deleted data from returning on restore.
 - Depends on: 2, 6, 7. Likely files: deletion service, operations runbook, tests. Scope: M; split per storage subsystem if needed.
 
 ## Task 9: Import text chat exports
-- [ ] Add authenticated manual text-only upload with bounded validation, raw retention and deterministic deduplication before vault writes; handle repeated/partial imports safely.
-- Verification: fixture tests for supported format, duplicates, malformed or media input, interrupted writes and path traversal; inspect raw and normalized vault output.
+- [ ] Add authenticated manual text-only upload with bounded validation, raw retention and deterministic deduplication before vault writes; handle repeated and partial imports safely.
+- Verification: fixture tests for the supported format, duplicates, malformed or media input, interrupted writes and path traversal; inspect the raw and normalized vault output.
 - Depends on: 3, 7, 8. Likely files: import service, dashboard form, tests. Scope: M.
 
 ## Task 10: Verify the real-data gate
-- [ ] Document provider/Telegram retention and disclosure, consent, FileVault, deletion inventory, backup limitations, and the resolution of unsupported deletion cases.
-- Verification: repeat synthetic stop/deletion and import tests; confirm no real export is accepted until prerequisites are satisfied.
+- [ ] Document provider retention and disclosure (the chat model reaches a provider through 9router), consent, FileVault, the deletion inventory, backup limits, and how unsupported deletion cases are resolved.
+- Verification: repeat the synthetic stop and deletion tests and the import tests; confirm no real export is accepted until the prerequisites are met.
 - Depends on: 2, 6, 8, 9. Likely files: readiness checklist, operations notes. Scope: S.
 
 ### Checkpoint 3
@@ -67,18 +71,18 @@
 - Depends on: 4, 5, 7. Likely files: diary UI, vault adapter, tests. Scope: M.
 
 ## Task 12: Build the private date album
-- [ ] Add manual photo upload and date/location album views backed by the vault; prohibit automatic or Telegram uploads.
-- Verification: test upload validation, access control and that no image bytes enter model or Telegram payloads.
+- [ ] Add manual photo upload and date and location album views backed by the vault. Photos never leave the Mac: no automatic upload and no image bytes in model requests.
+- Verification: test upload validation and access control, and check that no image bytes enter a model request.
 - Depends on: 4, 5, 7. Likely files: album UI, photo handler, tests. Scope: M.
 
 ## Task 13: Configure bounded Hermes personas
 - [ ] Configure dr. Love and Mr. Analytics with explicit scopes, vault-only tools, selected-line model context and untrusted-chat isolation.
-- Verification: use synthetic prompt-injection fixtures and network/tool traces to verify allowed access, minimization and photo exclusion.
+- Verification: use synthetic prompt-injection fixtures and request traces to verify allowed access, minimization and photo exclusion.
 - Depends on: 2, 4, 7. Likely files: Hermes config, persona files, tests. Scope: M.
 
 ## Task 14: Rebuild derived memory
-- [ ] Connect self-hosted Honcho to Hermes using the proved configuration, with the vault as source and an explicit rebuild operation.
-- Verification: rebuild synthetic memory from the vault, verify selected-line provider traffic, and test that deleted markers do not return.
+- [ ] Connect the local Honcho to Hermes using the proved configuration, with the vault as the source and an explicit rebuild operation.
+- Verification: rebuild synthetic memory from the vault, verify that only selected lines leave the Mac, and test that deleted markers do not return.
 - Depends on: 2, 8, 13. Likely files: Honcho configuration, rebuild procedure, tests. Scope: M.
 
 ### Checkpoint 4
@@ -86,26 +90,26 @@
 
 ## Task 15: Add evidence-based analysis
 - [ ] Define and generate interest progress, personality map, mood and growth metrics with uncertainty, dated evidence and appropriate persona scope.
-- Verification: fixture tests for missing/contradictory evidence, score definitions, provenance and withdrawal behavior.
+- Verification: fixture tests for missing and contradictory evidence, score definitions, provenance and withdrawal behavior.
 - Depends on: 9, 11, 13, 14. Likely files: analysis rules, vault output, tests. Scope: M; split individual metric implementations if needed.
 
 ## Task 16: Add daily critique
 - [ ] Generate distinct critiques of her chats and the user's messages within consent and persona boundaries.
-- Verification: inspect synthetic inputs/outputs, minimization, stop behavior and separation of coaching from shared reports.
+- Verification: inspect synthetic inputs and outputs, minimization, stop behavior and separation of coaching from shared reports.
 - Depends on: 9, 13, 15. Likely files: critique workflow, prompts, tests. Scope: M.
 
-## Task 17: Deliver private reminders
-- [ ] Configure private Telegram bot and scheduler for nightly diary and biweekly manual-export reminders; restrict commands to the authorized user.
-- Verification: test schedule/timezone, unauthorized sender rejection, retries and absence of photos/raw chats in messages.
-- Depends on: 4, 7, 13. Likely files: bot configuration, schedules, tests. Scope: M.
+## Task 17: Deliver local reminders
+- [ ] Add reminders for the nightly diary and biweekly manual-export reminders, without Telegram. The mechanism is an owner decision (for example a macOS notification from a local scheduler, or the dashboard itself).
+- Verification: test the schedule and timezone, retries, and that no photos or raw chats appear in any notification.
+- Depends on: 4, 7, 13. Likely files: scheduler config, schedules, tests. Scope: M.
 
 ### Checkpoint 5
 - [ ] Review synthetic analysis evidence, audience separation and reminder behavior.
 
 ## Task 17a: Prove OpenUI report compatibility
-- [ ] Prototype an accessible report component library and rendering path with synthetic content; record required framework, package versions and how Hermes-generated content reaches the renderer.
-- [ ] Trace network calls, provider routing, data sent to model tools, artifact storage, retention and deletion; identify whether the path meets the approved vault and Hermes-only boundaries.
-- Verification: render a synthetic report with charts and evidence, exercise invalid output and reduced motion, and document an architecture decision for any hosted gateway or artifact service before real data use.
+- [ ] Prototype an accessible report component library and rendering path with synthetic content. Record the framework, package versions, and how Hermes-generated content reaches the renderer.
+- [ ] Trace network calls, provider routing, data sent to model tools, artifact storage, retention and deletion. Identify whether the path keeps to the approved vault and Hermes-only boundaries. Any hosted gateway or artifact service is not allowed for private data.
+- Verification: render a synthetic report with charts and evidence, exercise invalid output and reduced motion, and document an architecture decision before real data use.
 - Depends on: 1, 2, 3, 13. Likely files: synthetic prototype, integration notes. Scope: M.
 
 ## Task 18: Generate periodic reports
@@ -114,14 +118,21 @@
 - Depends on: 11, 13, 15, 17, 17a. Likely files: report generator, schedules, tests. Scope: M.
 
 ## Task 19: View reports and metrics
-- [ ] Add authenticated dashboard views for metrics, OpenUI-rendered reports as animated landing pages, and the album; respect reduced motion and audience rules.
-- Verification: browser-check access, responsiveness, reduced motion, empty/error states and report content with synthetic fixtures.
+- [ ] Add authenticated dashboard views for metrics, OpenUI-rendered reports as animated landing pages, and the album. Respect reduced motion and audience rules.
+- Verification: browser-check access, responsiveness, reduced motion, empty and error states, and report content with synthetic fixtures.
 - Depends on: 12, 15, 17a, 18. Likely files: dashboard views, styles, browser tests. Scope: M; split by view if needed.
 
 ## Task 20: Rehearse launch and recovery
-- [ ] Document and exercise deployment, update, failure recovery, deletion and restore procedures; verify private access and selected-line data flow end to end.
-- Verification: run configured tests/build, inspect egress and public exposure, repeat synthetic deletion/restore and conduct a full workflow review; log unresolved risks.
+- [ ] Document and exercise the Mac launch and stop scripts, update, failure recovery, deletion and restore procedures. Verify local access and the selected-line data flow end to end.
+- Verification: run the configured tests and build, check listeners and egress, repeat synthetic deletion and restore, and log unresolved risks.
 - Depends on: 10, 14, 16, 17, 19. Likely files: operations runbook, verification record. Scope: M.
 
 ### Final checkpoint
-- [ ] Review all acceptance criteria, unresolved decisions and operational evidence before real use or launch.
+- [ ] Review all acceptance criteria, unresolved decisions and operational evidence before real use.
+
+## Owner decisions needed
+- Version store for the vault (Task 5): Time Machine, git on the vault, or another tool.
+- Reminder mechanism (Task 17): local scheduler notification, dashboard only, or other.
+- Consent wording and provider retention disclosure (Tasks 7 and 10).
+- Whether to delete the existing echo conclusions in Honcho (F-20). This is permanent.
+- Whether to remove the old Docker backend (`backend/local/docker-compose.yml`, `fake-telegram`, `mock-llm`, `embedder` Dockerfile). The docs say it is not used, but the files remain.

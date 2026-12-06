@@ -42,6 +42,6 @@ A conflict between a decision and the approved architecture.
 | --- | --- | --- |
 | Dashboard framework | `selected` | SvelteKit + Svelte 5 + shadcn-svelte, chosen by the owner |
 | Programming language | `selected` | TypeScript, chosen by the owner |
-| VPS and OS | `selected` | Ubuntu 24.04 LTS, chosen by the owner; VPS provider still open (needed before task 2) |
+| VPS and OS | `superseded` | Superseded 2026-12-06 (decision 7): Mac only, no VPS. The earlier Ubuntu 24.04 choice is no longer used |
 | Authentication approach | `selected` | Passkeys, chosen by the owner; verify HTTPS and recovery in task 4 (F-2) |
 | Fixture format | `selected` | JSON, chosen by the owner; must be synthetic |

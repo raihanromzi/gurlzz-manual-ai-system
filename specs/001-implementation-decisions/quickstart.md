@@ -1,5 +1,7 @@
 # Quickstart: Review the Implementation Decisions Record
 
+> **Superseded in part (2026-12-06, decisions 7, 8 and 9):** the VPS, Tailscale and Telegram parts of this record no longer apply. The system runs on the Mac only. Current status: `tasks/todo.md`.
+
 **Feature**: [spec.md](spec.md) | **Plan**: [plan.md](plan.md)
 
 Use this guide to check that the record meets the spec. It runs no code.

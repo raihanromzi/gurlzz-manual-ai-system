@@ -44,8 +44,8 @@ once the MCP is connected and the first Svelte code exists.
 
 ## Decision 3: VPS and operating system
 
-- **Decision**: Ubuntu 24.04 LTS (owner's choice). The VPS provider is still open and is needed before task 2.
-- **Rationale**: Long-term support, and widely documented for Docker and Tailscale.
+- **Decision (superseded 2026-12-06, decision 7)**: the system runs on the owner's Mac only. No VPS and no Ubuntu host are needed. The earlier choice of Ubuntu 24.04 LTS is no longer used.
+- **Rationale (historical)**: the VPS design needed a long-term-support Linux host with Docker and Tailscale. Both are dropped.
 
 ## Decision 4: Authentication approach
 

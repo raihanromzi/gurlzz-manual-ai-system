@@ -4,7 +4,7 @@ Runs the whole system on the Mac, on localhost only: Postgres 15 with pgvector, 
 
 ## One-time setup
 
-1. `brew install postgresql@15 pgvector redis ollama uv`. Build pgvector 0.8.7 from source against Postgres 15 (`make PG_CONFIG=/opt/homebrew/opt/postgresql@15/bin/pg_config install`), because Homebrew's build targets newer Postgres.
+1. `brew install postgresql@15 pgvector redis uv` (Ollama is not used; decision 7 and 9). Build pgvector 0.8.7 from source against Postgres 15 (`make PG_CONFIG=/opt/homebrew/opt/postgresql@15/bin/pg_config install`), because Homebrew's build targets newer Postgres.
 2. Create the state folder: `NATIVE_HOME=$HOME/hermes-native` (default), then `uv venv --python 3.14 $NATIVE_HOME/venv`.
 3. Clone sources into `$NATIVE_HOME/src`: Hermes at tag `v0.23.6`, Honcho at commit `5a6e523534e884b0b1535f423f06d91d31561750`.
 4. Install Hermes with the project's uv overrides. Extract `override-dependencies` from its `pyproject.toml` into a file and run `SETUPTOOLS_SCM_PRETEND_VERSION=0.23.6 uv pip install --override overrides.txt -e $NATIVE_HOME/src/hermes-agent`. Install `honcho-ai==2.11.0` (wheel SHA-256 `4f28c1cf…199f0e`).
