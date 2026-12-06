@@ -248,3 +248,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Caveat**: run 2 added "No allergy documented — only stated dislike". The synthetic fact is a peanut allergy, so the answer got the restriction right but its label wrong. Treat this as a classification gap to test further, not as a pass for allergy wording.
 - **Listeners (Task 4)**: `lsof -nP -iTCP -sTCP:LISTEN` shows Postgres 5432, Redis 6379, embedder 8080, Hermes 8642, Honcho 8000, 9router 20128 and the dashboard 3000, all on 127.0.0.1. Other non-localhost listeners (ControlCenter 5000 and 7000, rapportd, Dropbox 17500) belong to macOS or Dropbox, not this system.
 - **Still open**: the echo conclusions are still stored (F-20), and the allergy wording needs more questions before any real export.
+
+### F-23: Passkey sign-in returned 403 (fixed 2026-12-06)
+
+- **Symptom**: "Request failed (403)" on the login page, after the Mac passkey was chosen.
+- **Cause**: the login page started sign-in with a POST that had no body and no `Content-Type`. SvelteKit answered 403 to that request. The same request with `Content-Type: application/json` returns 200. The setup page already sent the header.
+- **Fix**: `frontend/src/routes/login/+page.svelte` sends `content-type: application/json` with `{}`. `npm run verify` passed; the dashboard was rebuilt and restarted on 127.0.0.1:3000 with the same origin and auth file.
+- **Still open**: the Mac passkey sign-in has not yet been retried in the browser after the fix.
