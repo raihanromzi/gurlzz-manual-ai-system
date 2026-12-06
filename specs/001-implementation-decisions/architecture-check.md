@@ -117,5 +117,15 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Fix (2026-12-06)**: the plugin sends messages in ordered chunks of 100. A failure keeps the accepted chunks marked as synced, and a retry resumes after them without resending. The change is a patch against the pinned plugin commit (`docker/local/hermes-honcho/patches/honcho-plugin-f8-batching.patch`), with three regression tests (`hermes-plugin-honcho/tests/test_flush_batching.py` inside the patch).
 - **Test (2026-12-06)**: the three tests fail on the pinned code and pass with the patch (run with the Hermes venv's `unittest`, since pytest is not installed). A real flush of 250 synthetic messages to the local Honcho API stored all 250 rows.
 - **Deployment (2026-12-06)**: the patched plugin is built into the Hermes image (`docker/local/hermes-honcho/`). `fetch-plugin.sh` rebuilds the source from the pinned commit plus the patch and checks its SHA-256. A `plugin-init` service copies it into the Hermes volume before Hermes starts. A 250-message flush through the image's code stored all 250 rows.
-- **Still to do**: check the dialectic timeouts seen during the Telegram test (30 s) under load.
+- **Still to do**: see F-9 for the dialectic timeouts seen during the Telegram test (30 s) under load.
 - **Owner status**: fixed and deployed locally; re-check on the VPS
+
+### F-9: Hermes run cap sends Honcho 429s and causes dialectic timeouts
+
+- **Decision affected**: Task 2 (route proof) and Task 14 (rebuild derived memory); VPS sizing
+- **Finding (2026-12-06)**: Hermes caps concurrent API runs at `gateway.api_server.max_concurrent_runs`, which defaults to 10, and answers the rest with HTTP 429 `rate_limit_exceeded`. Honcho's dialectic, deriver, and summary calls all go through the same Hermes endpoint. Under a burst, the Honcho API logged 880 such 429s and the Hermes plugin logged 188 `Honcho dialectic query failed: Request timed out after 30.0s` lines. The plugin does not retry a 429, and Honcho's own retry adds delay.
+- **Fix (2026-12-06)**: `docker/local/hermes/config.yaml` sets `gateway.api_server.max_concurrent_runs: 50`. The local volume copy was updated with `docker compose cp`.
+- **Test (2026-12-06)**: 20 concurrent direct calls to Hermes returned 200 for all 20 (before: 8 to 11 returned 429). 20 concurrent Honcho dialectic calls returned 200 for all 20, in 8.3 to 13.3 s (before: 5 to 24 s). No 429 lines appeared in the API log after the Hermes restart, and no dialectic failures appeared in the 5 minutes after it.
+- **Open**: Hermes still handles these calls about one at a time (about 0.45 s apart in the 20-call test), so a sustained burst of more than about 60 seconds of work can still push a dialectic call past 30 s. Check this on the VPS with real load. If it recurs, options are a larger Hermes or Honcho concurrency limit, a 429 retry with backoff in the plugin, or a longer plugin timeout. Each would be a separate change.
+- **Owner status**: fixed locally; re-check the 30 s timeout under real load on the VPS
+

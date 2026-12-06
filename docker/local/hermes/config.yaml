@@ -27,3 +27,9 @@ platforms:
     extra:
       base_url: http://fake-telegram:8081
       base_file_url: http://fake-telegram:8081/file
+
+# Concurrent Hermes runs. Hermes defaults to 10 and answers 429 above that; Honcho's dialectic
+# and deriver calls share this endpoint, so a burst got 429s and then 30 s client timeouts.
+gateway:
+  api_server:
+    max_concurrent_runs: 50
