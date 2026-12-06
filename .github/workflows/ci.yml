@@ -24,8 +24,11 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+          cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+        working-directory: frontend
       - run: npm run verify
+        working-directory: frontend
 
   docker:
     name: Docker verify stage
@@ -33,4 +36,4 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-      - run: docker build --target verify -t hermes-dashboard:verify .
+      - run: docker build --target verify -t hermes-dashboard:verify frontend

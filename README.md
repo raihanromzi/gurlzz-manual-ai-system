@@ -18,7 +18,7 @@ The repository currently holds the approved design and the implementation plan. 
 | Task 1: decisions | In progress. Settled: TypeScript, SvelteKit + Svelte 5 + shadcn-svelte, Ubuntu 24.04 LTS, passkey login, JSON fixtures. Open: VPS provider. See [decisions](specs/001-implementation-decisions/decisions.md) |
 | Task 2: Honcho route | Partly proven locally: Honcho → Hermes → mock for chat, and Honcho → local embedder (all-MiniLM-L6-v2, 384 dimensions) for embeddings. The Honcho plugin is tested locally: messages are stored in Honcho and the outbound route is blocked. Telegram was tested locally against a fake Bot API: the allowed user gets replies and an unauthorized sender is blocked. Real Telegram is not tested. See [tasks/todo.md](tasks/todo.md) and [architecture-check.md](specs/001-implementation-decisions/architecture-check.md) |
 | Tasks 4–20 | Not started. See [tasks/todo.md](tasks/todo.md) |
-| Design system | Binance reference and dashboard rules. See [DESIGN.md](DESIGN.md) |
+| Design system | Binance reference and dashboard rules. See [DESIGN.md](frontend/DESIGN.md) |
 | CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |
 | Code, build, tests | Task 3 skeleton in place (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` and the Docker harness pass. See [AGENTS.md](AGENTS.md#commands-verified) |
 

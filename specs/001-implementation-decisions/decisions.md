@@ -69,8 +69,8 @@ Entries are never deleted.
 - **Status**: selected for the local stack (2026-12-06); production size follows the same choice
 - **Choice**: 384 dimensions. Honcho's embedding column is migrated from `vector(1536)` to `vector(384)` with `scripts/configure_embeddings.py`.
 - **Reason**: The owner chose it. A 384-value local model runs in less memory and faster than a 1536-value model. The migration was tested on the local stack (see [architecture-check.md](architecture-check.md), finding F-4).
-- **Model (2026-12-06, owner approved download)**: `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0), revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, safetensors weights of 90,868,376 bytes, SHA-256 `53aa5117…d9db` (matches the Hugging Face file ID). Hidden size 384. Stored in `docker/local/embedding-model/` (git-ignored, not committed).
-- **Serving (2026-12-06)**: `docker/local/embedder/` runs the model in numpy (no torch) on an OpenAI-compatible `/v1/embeddings` endpoint. It is built on the API image, so it downloads no new packages. Outputs are plausibility-checked (unit norm, similar sentences ~0.85, unrelated ~0.05), not compared to the reference library.
+- **Model (2026-12-06, owner approved download)**: `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0), revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, safetensors weights of 90,868,376 bytes, SHA-256 `53aa5117…d9db` (matches the Hugging Face file ID). Hidden size 384. Stored in `backend/local/embedding-model/` (git-ignored, not committed).
+- **Serving (2026-12-06)**: `backend/local/embedder/` runs the model in numpy (no torch) on an OpenAI-compatible `/v1/embeddings` endpoint. It is built on the API image, so it downloads no new packages. Outputs are plausibility-checked (unit norm, similar sentences ~0.85, unrelated ~0.05), not compared to the reference library.
 
 ---
 

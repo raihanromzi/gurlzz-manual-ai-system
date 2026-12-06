@@ -79,7 +79,7 @@ No source code is written by this feature. The decision record itself lives in
 `specs/001-implementation-decisions/` and is linked from `tasks/plan.md`.
 
 **Structure Decision**: Documentation-only feature. The frontend layout (SvelteKit routes, components
-in `src/lib/components/ui`) is decided in task 3 when the skeleton is created, not here.
+in `frontend/src/lib/components/ui`) is decided in task 3 when the skeleton is created, not here.
 
 ## Complexity Tracking
 

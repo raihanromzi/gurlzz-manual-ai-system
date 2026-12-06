@@ -32,13 +32,13 @@ reports/
 .DS_Store
 .claude/settings.local.json
 feature.json
-docker/local/logs/
-docker/local/tiktoken-cache/
+backend/local/logs/
+backend/local/tiktoken-cache/
 __pycache__/
 
 # Local embedding model weights (downloaded, not committed)
-docker/local/embedding-model/
+backend/local/embedding-model/
 
 # Honcho client wheel for the local Hermes image (third-party download)
-docker/local/hermes-honcho/deps/
-docker/local/hermes-honcho/deps/
+backend/local/hermes-honcho/deps/
+backend/local/hermes-honcho/deps/
