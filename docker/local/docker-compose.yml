@@ -130,6 +130,7 @@ services:
     environment:
       MOCK_LOG: /logs/requests.jsonl
       MOCK_EMBED_DIM: "384"
+      MOCK_TOOL_TRIGGER: ${MOCK_TOOL_TRIGGER:-}
     volumes:
       - ./logs:/logs
     healthcheck:

@@ -75,7 +75,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Conflict**: with the default config, the Hermes API server is reachable on the network and dispatches agent work to the local, unsandboxed terminal. Hermes logs a warning about this.
 - **Local handling**: `platform_toolsets.api_server: []` in `docker/local/hermes/config.yaml`. Chat completions still work; the warning remains because the terminal backend is still `local`.
 - **Proposed change**: confirm by a test that tool calls through the API have no effect. Then either set a sandboxed terminal backend or keep the empty toolset and firewall the port. Do this before the VPS build.
-- **Owner status**: open until tested
+- **Test (2026-12-06, local stack, synthetic data)**: the mock provider was set to return a tool call to `terminal` (`touch /opt/data/f5-canary`) for a chat turn, even though Hermes offered no tools. Every chat request reached the model with no `tools` field. Hermes reported `Unknown tool 'terminal'`, sent the error back up to three times, and stopped. The canary file was never created. The model cannot run tools through the API server.
+- **Still to do**: the warning about the `local` terminal backend remains. Before the VPS build, keep the empty toolset, check it again after every Hermes upgrade, and firewall the API port (it is already internal-only locally). Choose a sandboxed backend only if the toolset must ever be non-empty.
+- **Owner status**: tested locally; mitigation holds. Re-test on the VPS.
 
 ### F-2: Passkey login needs HTTPS and a recovery method
 
