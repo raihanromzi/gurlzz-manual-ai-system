@@ -31,7 +31,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: 1, 3. Likely files: run scripts, dashboard auth config, security notes. Scope: M.
 
 ## Task 5: Set up vault layout and version recovery (Mac only)
-- [ ] Define the vault folder layout on the Mac, the only copy of the data. Choose how versions are kept (owner decision: Time Machine, git on the vault, or another tool). Syncthing and the VPS replica are dropped.
+- [x] Define the vault folder layout on the Mac, the only copy of the data. Versions are kept with git on the vault (owner choice 2026-12-06). Syncthing and the VPS replica are dropped. *(Done 2026-12-06: the vault is `~/hermes-vault`, a local git repository with no remote; layout diary/, chats/raw/, chats/normalized/, photos/, reports/, personas/; photos are git-ignored. A synthetic create, edit, delete and recovery cycle passed. Hermes's API endpoint has no tools (`platform_toolsets: api_server: []`), and the vault is not mounted into Hermes.)*
 - Verification: create a synthetic change, an edit and a delete; recover each one from the chosen version store; confirm Hermes can mount only the vault.
 - Depends on: 4. Likely files: vault layout, operations notes. Scope: S.
 
@@ -132,8 +132,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [ ] Review all acceptance criteria, unresolved decisions and operational evidence before real use.
 
 ## Owner decisions needed
-- Version store for the vault (Task 5): Time Machine, git on the vault, or another tool.
-- Reminder mechanism (Task 17): local scheduler notification, dashboard only, or other.
+- Reminder mechanism (Task 17): decided 2026-12-06 as dashboard only. Build it after Task 7 (consent).
 - Consent wording and provider retention disclosure (Tasks 7 and 10).
 - Whether to delete the existing echo conclusions in Honcho (F-20). This is permanent.
 - Whether to remove the old Docker backend (`backend/local/docker-compose.yml`, `fake-telegram`, `mock-llm`, `embedder` Dockerfile). The docs say it is not used, but the files remain.
