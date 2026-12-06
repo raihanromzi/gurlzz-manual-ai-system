@@ -27,3 +27,5 @@ for L in minimal low medium high max; do
   export DIALECTIC_LEVELS__${L}__MODEL_CONFIG__OVERRIDES__BASE_URL=http://127.0.0.1:20128/v1
   export DIALECTIC_LEVELS__${L}__MODEL_CONFIG__OVERRIDES__API_KEY_ENV=NINEROUTER_API_KEY
 done
+# Force a memory search at the high dialectic level. With the default 'auto', the cheap model often answered without searching (F-17).
+export DIALECTIC_LEVELS__HIGH__TOOL_CHOICE=required

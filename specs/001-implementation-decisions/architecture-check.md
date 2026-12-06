@@ -193,3 +193,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Probe**: one Honcho dialectic call after the switch was counted under `deepseek-v4-flash` (2,850 to 2,854), and `gpt-5.6-terra` did not change (1,732). Honcho's chat route now reaches the model named in its config.
 - **Consequence**: memory results from F-12 and F-14 came from mixed models. Judge future memory tests against the model shown in 9router's usage log for that run.
 
+### F-17: Forcing a memory search at the high dialectic level fixes the job answer (2026-12-06)
+
+- **Cause (found)**: the job conclusion exists but the dialectic did not find it. The conclusion search ranks echoes of test questions ("api asked what Mira's job is…") and repeated self-introductions above the fact. The fact ranks 7th for "What is Mira's job?" and 1st for "Mira works as a pharmacist in Bogor". The dialectic is an agent that chooses its own searches. With `tool_choice=auto`, the cheap model often answered "unknown" in 3 to 6 s, which means it made at most one search.
+- **Test**: at reasoning levels minimal, low, medium and high, with the default `auto`, all four answered "job unknown". With `DIALECTIC_LEVELS__HIGH__TOOL_CHOICE=required`, the high level answered correctly: job "pharmacist in Bogor, shift starts 7 a.m.", and the food restriction, in 3 of 3 runs.
+- **Applied**: `backend/local/native/env.sh` sets `DIALECTIC_LEVELS__HIGH__TOOL_CHOICE=required`. The Honcho API was restarted with it.
+- **Still open**: only the high level is tested. Other levels, and which level Hermes's plugin uses by default, are not checked. Question echoes are still stored as conclusions (noise that competes with facts). Those need a separate fix.
+
