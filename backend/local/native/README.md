@@ -21,3 +21,9 @@ Runs the whole system on the Mac, on localhost only: Postgres 15 with pgvector, 
 ```
 
 Logs are in `$NATIVE_HOME/logs`. Nothing here sends data off the Mac.
+
+## Deriver concurrency
+
+`env.sh` sets `DERIVER_WORKERS=4`. The default of 1 processed about 4 units a minute and the queue kept growing. Each in-flight unit calls the chat model through 9router, so provider rate limits apply. Lower the value if 9router reports limits.
+
+**Warning (F-13):** with 4 workers, the deriver used the ChatGPT (Codex) subscription quota faster than it resets. 9router then returned HTTP 429, and Hermes stopped answering. The deriver is stopped now. Do not restart it at 4 workers until the quota plan is decided. Start it with `start.sh` only after that.

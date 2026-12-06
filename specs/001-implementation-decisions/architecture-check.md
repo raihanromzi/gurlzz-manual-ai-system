@@ -158,3 +158,12 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Not tested**: whether the deriver extracts facts when the queue is empty. The backlog must clear first.
 - **Owner status**: memory quality through 9router fails. Do not use real chats until a re-test passes.
 
+### F-13: Deriver backlog caused by one worker (2026-12-06)
+
+- **Cause**: the deriver ran with `WORKERS=1` (the default). About 9 s per model call gave roughly 4 units a minute, while new Hermes API requests added units faster. The backlog reached about 2,700 units across 322 sessions, most of them from synthetic tests.
+- **Fix applied**: `DERIVER_WORKERS=4` in `backend/local/native/env.sh`. The deriver log confirms "Deriver worker concurrency: 4".
+- **Effect on other things**: up to four model calls run at once through 9router, so provider rate limits apply.
+- **Result of the fix (2026-12-06, 12:40–12:48)**: the queue did not move. The deriver logged no completed units, and the four claims stayed active. Honcho's 4-worker calls and Hermes's dialectic calls used the Codex subscription quicker than it reset. 9router then returned HTTP 429 "usage limit has been reached" (reset in about 11 minutes), and Hermes probes timed out. 9router logged 1,454 successful requests in 15 minutes. The deriver was stopped to protect the quota. It is not running now.
+- **Lesson**: the backlog is not just slow work. Honcho's background calls spend the subscription quota that the chat also uses. More workers make that worse. Restart the deriver only with a quota plan.
+- **Still open**: the backlog is not cleared. Clearing synthetic test data needs the owner's confirmation. Each Hermes API request still opens a new session; reusing sessions is a separate review. F-12 (extraction quality) is unchanged.
+

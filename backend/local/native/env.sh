@@ -6,6 +6,8 @@ export LLM_OPENAI_API_KEY=local-model-key-not-real
 export HERMES_API_KEY=local-hermes-key-not-real
 export DERIVER_REPRESENTATION_BATCH_MAX_AGE_SECONDS=0
 export DERIVER_REPRESENTATION_BATCH_WORK_UNIT_TARGET_TOKENS=0
+# Deriver workers: 1 was the default and left the queue growing. 4 runs four units at once (9router rate limits apply).
+export DERIVER_WORKERS=4
 for M in DERIVER SUMMARY DREAM_DEDUCTION DREAM_INDUCTION; do
   export ${M}_MODEL_CONFIG__TRANSPORT=openai
   export ${M}_MODEL_CONFIG__MODEL=cx/gpt-5.6-terra
