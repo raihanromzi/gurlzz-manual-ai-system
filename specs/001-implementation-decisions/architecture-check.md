@@ -254,4 +254,4 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Symptom**: "Request failed (403)" on the login page, after the Mac passkey was chosen.
 - **Cause**: the login page started sign-in with a POST that had no body and no `Content-Type`. SvelteKit answered 403 to that request. The same request with `Content-Type: application/json` returns 200. The setup page already sent the header.
 - **Fix**: `frontend/src/routes/login/+page.svelte` sends `content-type: application/json` with `{}`. `npm run verify` passed; the dashboard was rebuilt and restarted on 127.0.0.1:3000 with the same origin and auth file.
-- **Verified (owner, 2026-12-06)**: sign-in with the Mac passkey works after the fix.
+- **Verified (owner, 2026-12-06)**: sign-in with the Mac passkey and with the phone passkey both work after the fix. The recovery test (remove the Mac passkey, then sign in with the phone) is still to do.
