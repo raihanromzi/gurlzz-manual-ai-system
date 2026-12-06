@@ -240,3 +240,11 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Not checked**: sign-in with each passkey, and recovery (remove the first passkey, then sign in with the second). The browser's virtual authenticator was not available in this session, so the WebAuthn ceremony has not run end to end.
 - **Open**: the sessions are in memory, so a restart signs the owner out (acceptable for localhost). Styling: Tailwind v4 and shadcn-svelte are installed (`frontend/components.json`, `src/lib/components/ui`), with the Binance tokens and 0px corners from `frontend/DESIGN.md`. BinanceNova and BinancePlex are not bundled, so the system sans-serif is used. The Svelte MCP was not connected, so the autofixer step was not run.
 - **Build note**: SvelteKit 3 removed `$lib`; the project uses `#lib` (declared in `frontend/package.json` `imports`).
+
+### F-22: Max dialectic level passes; localhost check for Task 4 (2026-12-06)
+
+- **Max-level test**: the same job and food question, three runs at `reasoning_level=max` (Honcho `POST /v3/workspaces/hermes/peers/api/chat`), with the default `tool_choice` (not forced; `env.sh` sets `required` only for minimal, low, medium and high).
+- **Result**: 3 of 3 gave the job (pharmacist in Bogor, 7 a.m. shift) and the food restriction (no satay or peanut sauce).
+- **Caveat**: run 2 added "No allergy documented — only stated dislike". The synthetic fact is a peanut allergy, so the answer got the restriction right but its label wrong. Treat this as a classification gap to test further, not as a pass for allergy wording.
+- **Listeners (Task 4)**: `lsof -nP -iTCP -sTCP:LISTEN` shows Postgres 5432, Redis 6379, embedder 8080, Hermes 8642, Honcho 8000, 9router 20128 and the dashboard 3000, all on 127.0.0.1. Other non-localhost listeners (ControlCenter 5000 and 7000, rapportd, Dropbox 17500) belong to macOS or Dropbox, not this system.
+- **Still open**: the echo conclusions are still stored (F-20), and the allergy wording needs more questions before any real export.
