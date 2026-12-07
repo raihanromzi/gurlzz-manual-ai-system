@@ -50,7 +50,7 @@ These are the owner's installed skills. Apply them to every code change, feature
 
 ## Frontend (dashboard)
 - Stack, chosen by the owner for speed: SvelteKit + Svelte 5 + shadcn-svelte, with Tailwind CSS. Recorded in `specs/001-implementation-decisions/`.
-- Read `frontend/DESIGN.md` before writing or changing any UI. Its "Project Rules" section sets the shadcn components, 0px corners, Binance tokens, and the required skills (`/frontend:frontend`, `shadcn`, `/unslop-ui`).
+- Read `frontend/DESIGN.md` before writing or changing any UI. Its "Project Rules" section sets the shadcn-svelte components, the Supabase-style tokens (mint primary, Inter and Outfit, 8px and 12px radii), and the required skills (`/frontend:frontend`, `shadcn`, `/unslop-ui`).
 - Write Svelte 5 with runes (`$state`, `$derived`, `$props`). Do not use `$effect` to sync state; use `$derived`.
 - Add UI components with `npx shadcn-svelte@latest add <component>`. Components are copied into the repo under `frontend/src/lib/components/ui`; edit them there.
 - Svelte MCP (install with `npx sv add ai-tools` inside a SvelteKit project; source: https://github.com/sveltejs/ai-tools). Use it in this order:

@@ -209,9 +209,9 @@
 								{level}
 							</text>
 						{/each}
-						<polyline points={chartLine} fill="none" stroke="var(--primary)" stroke-width="2" />
+						<polyline points={chartLine} fill="none" stroke="var(--chart-2)" stroke-width="2" />
 						{#each chartPoints as p (p.x)}
-							<circle cx={p.x} cy={p.y} r="4" fill="var(--primary)" />
+							<circle cx={p.x} cy={p.y} r="4" fill="var(--chart-2)" />
 						{/each}
 						{#each chartWeeks as w, i (w.week)}
 							<text
@@ -242,7 +242,12 @@
 						{#each data.reports.slice(0, 4) as report (report.kind + report.period)}
 							<li class="flex items-center justify-between gap-2 py-3 text-sm first:pt-0">
 								<span>{report.kind} · <span class="font-mono">{report.period}</span></span>
-								<a href="#reports" class="text-primary text-xs">Open</a>
+								<a
+									href="#reports"
+									class="text-foreground $1 font-medium underline underline-offset-4"
+								>
+									Open
+								</a>
 							</li>
 						{/each}
 					</ul>

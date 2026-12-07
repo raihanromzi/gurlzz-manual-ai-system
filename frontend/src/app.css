@@ -1,34 +1,84 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/outfit';
 
 /*
- * Theme from DESIGN.md (Binance tokens, dark canvas, 0px corners).
- * BinanceNova and BinancePlex are not bundled; the system sans-serif stands in until they are added.
+ * Theme from frontend/DESIGN.md (Supabase shadcn style: mint primary, white canvas, Inter and Outfit).
+ * Light is the default. Add the `dark` class to <html> to switch to the dark tokens.
  */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-	--radius: 0px;
-	--background: #0b0e11; /* canvas-dark */
-	--foreground: #eaecef; /* body */
-	--card: #1e2329; /* surface-card-dark */
-	--card-foreground: #eaecef;
-	--popover: #1e2329;
-	--popover-foreground: #eaecef;
-	--primary: #fcd535; /* primary */
-	--primary-foreground: #181a20; /* on-primary */
-	--secondary: #2b3139; /* surface-elevated-dark */
-	--secondary-foreground: #eaecef;
-	--muted: #2b3139;
-	--muted-foreground: #929aa5; /* muted-strong */
-	--accent: #2b3139;
-	--accent-foreground: #eaecef;
-	--destructive: #f6465d; /* trading-down, used for errors only */
+	--radius: 0.5rem; /* base 8px; cards use xl (12px) */
+	--background: #fcfcfc;
+	--foreground: #161616;
+	--card: #fcfcfc;
+	--card-foreground: #161616;
+	--popover: #fcfcfc;
+	--popover-foreground: #161616;
+	--primary: #71e1ac;
+	--primary-foreground: #202623;
+	--secondary: #fcfcfc;
+	--secondary-foreground: #161616;
+	--muted: #eeeeee;
+	--muted-foreground: #5c5c5c;
+	--accent: #eeeeee;
+	--accent-foreground: #1f1f1f;
+	--destructive: #c83316;
 	--destructive-foreground: #ffffff;
-	--border: #2b3139; /* hairline-on-dark */
-	--input: #2b3139;
-	--ring: #3b82f6; /* info-ring */
+	--border: #dedede;
+	--input: #f5f5f5;
+	--ring: #71e1ac;
+	--sidebar: #fcfcfc;
+	--sidebar-foreground: #717171;
+	--sidebar-primary: #71e1ac;
+	--sidebar-primary-foreground: #202623;
+	--sidebar-accent: #eeeeee;
+	--sidebar-accent-foreground: #1f1f1f;
+	--sidebar-border: #dedede;
+	--sidebar-ring: #71e1ac;
+	--chart-1: #71e1ac;
+	--chart-2: #3981f6;
+	--chart-3: #8c5df8;
+	--chart-4: #f49f1e;
+	--chart-5: #10ba82;
+	color-scheme: light;
+}
+
+.dark {
+	--background: #121212;
+	--foreground: #e4e8ef;
+	--card: #181818;
+	--card-foreground: #e4e8ef;
+	--popover: #181818;
+	--popover-foreground: #e4e8ef;
+	--primary: #0d623b;
+	--primary-foreground: #e4e8ef;
+	--secondary: #242424;
+	--secondary-foreground: #e4e8ef;
+	--muted: #1f1f1f;
+	--muted-foreground: #a1a1a1;
+	--accent: #2e2e2e;
+	--accent-foreground: #e4e8ef;
+	--destructive: #e5533d;
+	--destructive-foreground: #ffffff;
+	--border: #292929;
+	--input: #242424;
+	--ring: #0d623b;
+	--sidebar: #121212;
+	--sidebar-foreground: #a1a1a1;
+	--sidebar-primary: #0d623b;
+	--sidebar-primary-foreground: #e4e8ef;
+	--sidebar-accent: #2e2e2e;
+	--sidebar-accent-foreground: #e4e8ef;
+	--sidebar-border: #292929;
+	--sidebar-ring: #0d623b;
 	color-scheme: dark;
 }
 
 @theme inline {
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-ui: 'Outfit Variable', 'Inter Variable', ui-sans-serif, sans-serif;
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--color-card: var(--card);
@@ -48,10 +98,23 @@
 	--color-border: var(--border);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
-	--radius-sm: 0px;
-	--radius-md: 0px;
-	--radius-lg: 0px;
-	--radius-xl: 0px;
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
 }
 
 @layer base {
@@ -60,6 +123,5 @@
 	}
 	body {
 		@apply bg-background text-foreground antialiased;
-		font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 	}
 }

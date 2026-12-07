@@ -45,8 +45,8 @@ section. The page is a view of a report that already exists in the vault. It add
 
 ## 6. Visual rules (from `frontend/DESIGN.md`)
 - shadcn-svelte components only (`Card`, `Badge`, `Separator`, `Alert`). Add any new one with the CLI.
-- Every corner radius is 0px. Keep the 1px hairline borders.
-- Colours and type from the tokens in `DESIGN.md`. Numbers in the number face.
+- Radii follow the scale in `DESIGN.md` (8px controls, 12px cards). Keep the 1px hairline borders.
+- Colours and type from the tokens in `DESIGN.md`. Numbers in the monospace face (`font-mono`).
 - Run `/unslop-ui` as the last pass. No decorative chrome, no filler copy, no hero banner with a slogan.
 - Required skills before coding: `/frontend:frontend`, `shadcn`. Svelte code goes through `svelte-autofixer`
   until it returns no issues, when the Svelte MCP is connected (it is not connected right now; say so in the PR).

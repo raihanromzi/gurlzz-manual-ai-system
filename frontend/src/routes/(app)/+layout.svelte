@@ -6,7 +6,9 @@
 	let current = $state('overview');
 	const isCurrent = (href: string) => current === href.slice(1);
 	const tone = (href: string) =>
-		isCurrent(href) ? 'bg-accent text-foreground' : 'text-muted-foreground';
+		isCurrent(href)
+			? 'bg-sidebar-accent text-sidebar-accent-foreground'
+			: 'text-sidebar-foreground';
 
 	onMount(() => {
 		const hash = location.hash.slice(1);
@@ -86,7 +88,9 @@
 			Mood: {diary?.mood ?? 'not set'}
 		</p>
 		<p class="text-sm">Feelings: {diary?.feelings?.length ?? 0} selected</p>
-		<a href="#diary" class="text-primary text-sm">Open diary</a>
+		<a href="#diary" class="text-foreground $1 font-medium underline underline-offset-4">
+			Open diary
+		</a>
 	</section>
 
 	<section class="border-border flex flex-col gap-2 border-t pt-6">
@@ -106,7 +110,9 @@
 		<p class="text-muted-foreground text-xs uppercase">Latest report</p>
 		{#if latestReport}
 			<p class="text-sm">{latestReport.kind} · {latestReport.period}</p>
-			<a href="#reports" class="text-primary text-sm">Read report</a>
+			<a href="#reports" class="text-foreground $1 font-medium underline underline-offset-4">
+				Read report
+			</a>
 		{:else}
 			<p class="text-muted-foreground text-sm">No reports yet.</p>
 		{/if}
@@ -115,18 +121,28 @@
 	<section class="border-border flex flex-col gap-2 border-t pt-6">
 		<p class="text-muted-foreground text-xs uppercase">Passkeys</p>
 		<p class="text-sm">{passkeyCount} registered</p>
-		<a href="#security" class="text-primary text-sm">Manage</a>
+		<a href="#security" class="text-foreground $1 font-medium underline underline-offset-4">
+			Manage
+		</a>
 	</section>
 {/snippet}
 
 <div class="bg-background text-foreground flex min-h-screen">
 	<!-- Sidebar -->
 	<aside
-		class="border-border bg-card sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r md:flex"
+		class="border-border bg-sidebar sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r md:flex"
 	>
-		<div class="border-border border-b px-5 py-4">
-			<p class="text-primary text-lg font-semibold">Hermes</p>
-			<p class="text-muted-foreground text-xs">Private dashboard</p>
+		<div class="border-sidebar-border flex items-center gap-3 border-b px-5 py-4">
+			<span
+				class="bg-primary text-primary-foreground font-ui flex size-8 items-center justify-center rounded-lg font-semibold"
+				aria-hidden="true"
+			>
+				H
+			</span>
+			<div>
+				<p class="font-ui text-base font-semibold">Hermes</p>
+				<p class="text-muted-foreground text-xs">Private dashboard</p>
+			</div>
 		</div>
 		<nav class="flex flex-col gap-1 p-3" aria-label="Workspace">
 			<p class="text-muted-foreground px-3 pt-2 pb-1 text-xs uppercase">Workspace</p>
@@ -134,7 +150,7 @@
 				<a
 					href={item.href}
 					aria-current={isCurrent(item.href) ? 'location' : undefined}
-					class={`flex items-center gap-3 px-3 py-2 text-sm hover:bg-accent hover:text-foreground ${tone(item.href)}`}
+					class={`flex items-center gap-3 px-3 py-2 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${tone(item.href)}`}
 				>
 					{@render icon(item.icon)}
 					{item.label}
@@ -145,7 +161,7 @@
 				<a
 					href={item.href}
 					aria-current={isCurrent(item.href) ? 'location' : undefined}
-					class={`flex items-center gap-3 px-3 py-2 text-sm hover:bg-accent hover:text-foreground ${tone(item.href)}`}
+					class={`flex items-center gap-3 px-3 py-2 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${tone(item.href)}`}
 				>
 					{@render icon(item.icon)}
 					{item.label}
@@ -168,7 +184,11 @@
 				</p>
 				<p class="font-mono text-xs">
 					<span class="text-muted-foreground">Consent </span>
-					<span class={consent === 'active' ? 'text-[#0ecb81]' : 'text-muted-foreground'}>
+					<span class="inline-flex items-center gap-1.5">
+						<span
+							class={`size-2 rounded-full ${consent === 'active' ? 'bg-primary' : 'bg-muted-foreground'}`}
+							aria-hidden="true"
+						></span>
 						{consent}
 					</span>
 				</p>
