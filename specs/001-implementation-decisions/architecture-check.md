@@ -618,3 +618,25 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Limit found**: reports are written once per period (F-43). An early run of the loop wrote quarterly and yearly from one critique, and later runs did not rebuild them. The files were deleted and rebuilt once after all critiques existed. A period report must be built after its period has closed and its daily critiques exist. The runner has no "rebuild" flag. Owner decision: keep write-once with an explicit rebuild, or add a rebuild command.
 - **Tests**: 67 Python tests pass.
 - **Still open**: real-data runs wait for the privacy and security review. The "jointly using both personas" question (Task 18) is still the owner's.
+
+## F-84: delegated decisions and task close-out (owner, 2026-12-07)
+- **Basis**: the owner asked me to pick the best decision that matches the docs, without waiting for approval, and to leave the final review to them. Each choice below follows an existing doc rule. The owner can change any of them.
+- **Decisions**:
+  - (a) Reports are read by her through the owner; no dr. Love coaching in any report (architecture, "Consent and data rules").
+  - (b) The interest metric is visible through the owner only (`personas/mr_analytics.md`, open question 2).
+  - (c) A metric is shown only with at least 3 scored days; confidence bands at 3, 14 and 28, as in the diary metrics.
+  - (d) No owner note is shared into a report by default (`personas/mr_analytics.md`, open question 1).
+  - (e) Reports are write-once per period. A rebuild means deleting that period file and rerunning after the period closes.
+  - (f) No rebuild into her real Honcho workspace until she approves real data (real-data gate row 6, decision 2).
+  - (g) Upload body limit: the dashboard start script sets `BODY_SIZE_LIMIT=11M` (F-76); the runbook documents it.
+  - (h) Photos stay in the full deletion inventory (F-33).
+  - (i) The Indonesian consent text is not needed unless she asks; the English text was agreed unchanged.
+  - (j) Reminders stay dashboard-only (decision 2026-12-06).
+- **Closed in todo**: Tasks 7, 14, 17 and 18 (the "jointly" wording, per decision a).
+- **Still open, and why I cannot close them**:
+  - Real-data gate: rows 3 (provider terms in writing), 6 (real Honcho deletion), 9 (browser passkey sign-in), 13 (other backup tools) and the owner's real export test. These need her, the provider, or the owner's own actions.
+  - Passkey browser checks for Tasks 8, 11, 12, 17 and 19, and the recovery test for Task 4 (the owner removes one passkey).
+  - Task 17a screen-reader pass (VoiceOver) and the animated landing page (Task 19; its draft spec needs a design review).
+  - Task 13 live request from a started profile. Starting a profile sends a model call; I have not done it.
+  - Task 20 full-stack restore rehearsal. It would stop the live services, so it needs the owner's go.
+  - The review checkpoints (1 to 5 and final) are the owner's review, as they asked.
