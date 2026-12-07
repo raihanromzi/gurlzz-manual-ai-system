@@ -13,3 +13,13 @@ export const AUTH_FILE =
 	join(homedir(), 'hermes-native', 'secrets', 'dashboard-auth.json');
 export const SETUP_TOKEN_FILE = join(dirname(AUTH_FILE), 'dashboard-setup-token');
 export const SESSION_COOKIE = 'hermes_session';
+/** Username and password accounts (Better Auth). Kept outside the repo and the vault. */
+export const DASHBOARD_USERS_DB =
+	process.env.DASHBOARD_USERS_DB ??
+	join(homedir(), 'hermes-native', 'secrets', 'dashboard-users.db');
+export const BETTER_AUTH_SECRET_FILE = join(
+	homedir(),
+	'hermes-native',
+	'secrets',
+	'better-auth-secret'
+);

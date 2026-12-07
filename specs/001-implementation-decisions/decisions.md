@@ -51,6 +51,7 @@ Entries are never deleted.
 - **Architecture requirement satisfied**: the dashboard requires a login in addition to Tailscale (`docs/architecture.md`, "Dashboard").
 - **Updated 2026-12-06 (owner)**: Tailscale is dropped, so the login is a passkey on localhost. Browsers treat `http://localhost` as a secure origin, so no HTTPS name is needed. The recovery method is a second passkey on a second device (owner choice). The store allows at most two passkeys and refuses to remove the last one.
 - **Still to verify**: a real passkey ceremony on the Mac (not yet run); see [architecture-check.md](architecture-check.md), finding F-2.
+- **Updated 2026-12-07 (owner)**: a username and password login is added through Better Auth, next to the passkey. Reason: the dashboard runs only on this Mac, and the owner wants to test it. See F-86 in [architecture-check.md](architecture-check.md).
 
 ---
 

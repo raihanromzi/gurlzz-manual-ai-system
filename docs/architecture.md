@@ -115,7 +115,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - **Consent.** Recorded 2026-12-07 in the dashboard for text `2026-12-07-en` (F-62, F-63): consent state active. Re-consent is needed only if the text changes or she withdraws.
 - **Hermes built-in memory files.** `MEMORY.md` and `USER.md` run alongside Honcho at `~/.hermes/memories/`, outside the vault. Keep them, and they are on the deletion list. Confirm they are still updated before relying on the deletion list.
 - **Backups.** Removed by the owner (decision 10). No separate backup is kept. The owner is responsible for keeping the data on this Mac, and the risk of losing it is accepted.
-- **Dashboard login.** Built: a passkey login on localhost with two passkeys, the second one as recovery (finding F-2). Still to confirm: a real passkey ceremony on the Mac, and recovery with the second passkey.
+- **Dashboard login.** Built: a username and password login through Better Auth (F-86), and the passkey login on localhost with two passkeys, the second one as recovery (finding F-2). Accounts are created on the Mac with `frontend/scripts/create-dashboard-user.ts`; there is no sign-up in the dashboard. Still to confirm: a real passkey ceremony on the Mac, and recovery with the second passkey.
 - **Speed.** Measure response time through 9router with synthetic chats before real data.
 - **Provider consent.** She said yes to the whole system on 2026-12-07, including cloud analysis through 9router. The Codex login is the owner's account (see decision 9).
 

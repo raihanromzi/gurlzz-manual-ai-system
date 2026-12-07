@@ -116,6 +116,8 @@ row 13).
 
 - Egress: Hermes stack traffic should go only to 127.0.0.1 and, for chat lines, to 9router's provider.
   The egress check from section 2 lists listeners only; a live connection check is *not verified*.
+- Dashboard login: create the owner account once on this Mac (the password is typed, not stored):
+  `cd frontend && read -s DASHBOARD_PASSWORD && export DASHBOARD_PASSWORD && node --experimental-strip-types scripts/create-dashboard-user.ts <username>`. The password is at least 12 characters. Accounts are stored in `~/hermes-native/secrets/dashboard-users.db`, outside the repo and the vault. Passkeys still work next to the password.
 - Synthetic tests: `cd frontend && npm run verify`. Personas: `python3 -m unittest` in
   `backend/local/personas/`.
 - Persona jobs, one run (synthetic vault only; the runner refuses a path named `hermes-vault`):
