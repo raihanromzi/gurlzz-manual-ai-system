@@ -62,3 +62,8 @@ in the real-data gate (row 3).
   owner approved them as drafted. Installing them needs the owner's go on the two-homes question above
   and the per-turn route, so nothing was written to any SOUL.md.
 - **Status**: no patch, no SOUL.md change. The verification plan above still applies.
+
+### Resolved 2026-12-07: which SOUL.md is live
+- The running gateway (`hermes gateway run`, launched by `backend/local/native/run-hermes.sh`) has `HERMES_HOME=/Users/raihanromzi/hermes-native/data` (checked in the process environment).
+- So the live file is **`~/hermes-native/data/SOUL.md`** (667 bytes, Dec 6). `~/.hermes/SOUL.md` (668 bytes, Oct 9) is not read by the running gateway. The two files differ. The earlier note that named `~/.hermes/SOUL.md` as live was wrong.
+- Any persona change goes to `~/hermes-native/data/SOUL.md`, after the owner's review. No change has been made.

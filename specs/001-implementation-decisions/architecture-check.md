@@ -498,3 +498,7 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Rerun** (same ten synthetic questions, `reasoning_level=max`): 10 of 10 retrieved memory and named the peanut allergy, with no connection errors. Caveats: two answers called the peer "Mira" (the synthetic peer is `api`), so the synthetic persona name needs a check; one answer still said it had no reaction plan on file, which is correct, not a gap in the system.
 - **Process note**: after any `stop.sh`, check that port 8080 listens again (`runbook.md`, section 2) before testing.
 - **New**: `backend/local/native/dashboard.sh start|stop` starts and stops the dashboard on localhost (runbook gap, Task 20). Tested: stop, then start, answers 200.
+
+### F-65: The live SOUL.md is `~/hermes-native/data/SOUL.md` (2026-12-07)
+- The running Hermes gateway has `HERMES_HOME=~/hermes-native/data` (process environment, `run-hermes.sh`). `load_soul_md` reads SOUL.md from that home. `~/.hermes/SOUL.md` is not read. Earlier notes that named `~/.hermes/SOUL.md` were wrong and are corrected in `backend/local/personas/HERMES_INTEGRATION.md`.
+- No SOUL.md or persona change was made.
