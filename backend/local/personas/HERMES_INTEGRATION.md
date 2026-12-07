@@ -1,6 +1,6 @@
 # Hermes integration for the persona context (Task 13, proposal)
 
-Status (2026-12-07): **no Hermes source patch.** Hermes is third-party code (v0.23.6) under
+Status (2026-12-07): **no Hermes source patch.** The selected-line context is wired in through the `pre_llm_call` plugin hook (F-70, `hermes_plugin/persona_context/`). Hermes is third-party code (v0.23.6) under
 `~/hermes-native/src/hermes-agent`, and nothing in that tree has been changed. The main identity
 `~/hermes-native/data/SOUL.md` was replaced with the owner-approved text (F-67); the old file is in
 `~/hermes-native/backups/`. `~/.hermes/SOUL.md` is not read by the gateway and was not changed. The

@@ -1,0 +1,5 @@
+name: persona_context
+version: 0.1.0
+description: "Selected-line chat context for the dr-love and mr-analytics profiles only (Task 13, F-70). Adds matching chat lines as untrusted data to the user turn. Does nothing for other profiles."
+hooks:
+  - pre_llm_call

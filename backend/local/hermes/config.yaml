@@ -25,6 +25,9 @@ platform_toolsets:
 plugins:
   enabled:
   - honcho
+  # Persona selected-line context (F-70). Its code is in backend/local/personas/hermes_plugin/;
+  # it acts only for the dr-love and mr-analytics profiles.
+  - persona_context
 memory:
   provider: honcho
 
