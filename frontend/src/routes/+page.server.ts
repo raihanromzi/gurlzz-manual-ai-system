@@ -5,7 +5,9 @@ import { readConsent } from '../lib/server/consent/store';
 import { CONSENT_FILE, defaultPaths } from '../lib/server/deletion/config';
 import { diaryMetrics } from '../lib/server/analysis/diary-metrics';
 import { listReports } from '../lib/server/reports/list';
-import { DIARY_TEXT, diaryReminderDue } from '../lib/server/reminders/schedule';
+import { DIARY_TEXT, EXPORT_TEXT, diaryReminderDue } from '../lib/server/reminders/schedule';
+import { exportReminderDue, readSettings } from '../lib/server/reminders/settings';
+import { REMINDER_FILE } from '../lib/server/deletion/config';
 import { listEntries, loadEntry } from '../lib/server/diary/diary';
 import { listPhotos } from '../lib/server/photos/store';
 
@@ -26,7 +28,11 @@ export const load: PageServerLoad = () => {
 	);
 	const reports = listReports(vaultDir);
 	const now = new Date();
-	const reminders = diaryReminderDue(now, diary.body) ? [DIARY_TEXT] : [];
+	const settings = readSettings(REMINDER_FILE);
+	const reminders = [
+		...(diaryReminderDue(now, diary.body) ? [DIARY_TEXT] : []),
+		...(exportReminderDue(now, settings, consent.state === 'active') ? [EXPORT_TEXT] : [])
+	];
 	return {
 		passkeys,
 		consent,
@@ -35,6 +41,7 @@ export const load: PageServerLoad = () => {
 		photos,
 		metrics,
 		reports,
-		reminders
+		reminders,
+		reminderSettings: { enabled: settings.enabled, anchor: settings.anchor }
 	};
 };

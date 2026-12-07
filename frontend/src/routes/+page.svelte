@@ -10,6 +10,7 @@
 	import MetricsCard from '#lib/components/MetricsCard.svelte';
 	import ReportsCard from '#lib/components/ReportsCard.svelte';
 	import ReminderCard from '#lib/components/ReminderCard.svelte';
+	import ReminderSettingsCard from '#lib/components/ReminderSettingsCard.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -229,6 +230,11 @@
 </Card.Root>
 
 <ReminderCard messages={data.reminders} />
+
+<ReminderSettingsCard
+	enabled={data.reminderSettings.enabled}
+	anchor={data.reminderSettings.anchor}
+/>
 
 <DiaryCard entry={data.diary} />
 

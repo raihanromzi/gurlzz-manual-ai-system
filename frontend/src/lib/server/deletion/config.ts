@@ -42,6 +42,11 @@ export const CONSENT_FILE =
 	join(defaultPaths().hermesHome, 'data', 'consent-state.json');
 export const TOMBSTONE_FILE = defaultPaths().tombstoneFile;
 
+/** Export reminder settings: a switch, an anchor day and the last upload time (no content). */
+export const REMINDER_FILE =
+	process.env.DASHBOARD_REMINDER_FILE ??
+	join(defaultPaths().hermesHome, 'data', 'reminder-settings.json');
+
 /**
  * What a deletion touches on this Mac. Honcho deletes the whole workspace (her chats are not
  * separable by peer, F-29). The vault trash removes only files whose bytes match a tombstone,

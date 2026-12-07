@@ -440,3 +440,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Dashboard**: `reminders/schedule.ts` (lastDiarySlot, lastExportSlot, diaryReminderDue). The diary reminder shows after 21:00 when today's entry is empty. It stores nothing, so it cannot be sent twice. 8 synthetic tests; `ReminderCard` on the page.
 - **Not done**: the export reminder on the dashboard (needs an owner setting for the anchor date and the on/off switch); a browser check (needs passkey sign-in).
 
+### F-55: Export reminder with owner settings (Task 17, 2026-12-07)
+- **Rule**: due when consent is active, the switch is on, a 14-day slot (from the anchor day, 10:00 local) has come, and no chat import ran at or after that slot. `lastUploadAt` is set by `POST /api/chats/import` on success.
+- **Settings**: `POST /api/reminders/settings` (session required) saves the switch and the anchor day. The switch is off by default and cannot be turned on without an anchor. The file `reminder-settings.json` sits next to the consent file (path set by `DASHBOARD_REMINDER_FILE`) and holds only the switch, the anchor and the last upload time. No chat text. It is not in the deletion inventory, because it holds no content; say so if you want it deleted with a full delete.
+- **Tests**: 11 synthetic settings and rule tests (consent, switch, slot, upload, cycle), 1 route test (no session, nothing written), `npm run verify` 137 passed. The settings card shows no Svelte warnings.
+- **Not done**: a browser check (needs a passkey sign-in); the reminder shows only on the dashboard, as decided.
+

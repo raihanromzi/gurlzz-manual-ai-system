@@ -6,6 +6,8 @@ import { ConsentError } from '../../../../lib/server/consent/consent';
 import { CONSENT_FILE, TOMBSTONE_FILE, defaultPaths } from '../../../../lib/server/deletion/config';
 import { importChatExport } from '../../../../lib/server/chats/import';
 import { ImportError, MAX_UPLOAD_BYTES } from '../../../../lib/server/chats/parse';
+import { markUpload } from '../../../../lib/server/reminders/settings';
+import { REMINDER_FILE } from '../../../../lib/server/deletion/config';
 
 /**
  * Imports one manually exported, text-only chat file. The body is the raw file.
@@ -28,6 +30,7 @@ export const POST: RequestHandler = async ({ cookies, request }) => {
 			raw,
 			now: new Date()
 		});
+		markUpload(REMINDER_FILE, new Date());
 		return json({ ok: true, ...summary });
 	} catch (e) {
 		if (e instanceof ConsentError) error(409, e.message);
