@@ -7,6 +7,8 @@
 	import ChatImport from '#lib/components/ChatImport.svelte';
 	import PhotoAlbum from '#lib/components/PhotoAlbum.svelte';
 	import DiaryCard from '#lib/components/DiaryCard.svelte';
+	import MetricsCard from '#lib/components/MetricsCard.svelte';
+	import ReportsCard from '#lib/components/ReportsCard.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -228,6 +230,10 @@
 <ChatImport />
 
 <PhotoAlbum photos={data.photos} />
+
+<MetricsCard metrics={data.metrics} />
+
+<ReportsCard reports={data.reports} />
 
 <Card.Root class="w-full">
 	<Card.Header>

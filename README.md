@@ -27,6 +27,7 @@ The repository currently holds the approved design and the implementation plan. 
 | Task 12: photo album | Done on synthetic data (F-33): manual JPEG/PNG upload with metadata stripped, stored in `vault/photos/`, album by date and place, served only with a session. Owner decisions: photo deletion scope; the dashboard needs `BODY_SIZE_LIMIT=11M`. See [tasks/todo.md](tasks/todo.md) |
 | Task 10: real-data gate | Document written (F-34). Real data is not accepted until the owner closes the gate items. See [specs/001-implementation-decisions/real-data-gate.md](specs/001-implementation-decisions/real-data-gate.md) |
 | Task 13: personas | Drafts in [personas/](personas/) (F-35), owner-reviewed decisions recorded. Selected-line context builder with 10 synthetic tests (F-36). Not installed in Hermes; no live request trace yet |
+| Tasks 16 to 19: critique, reminders, reports, dashboard views | Done on synthetic data with a mock model (F-42 to F-45). Reminders are not enabled. Real model calls wait for the provider decision (F-41). |
 | Task 20: runbook | Draft at [docs/runbook.md](docs/runbook.md) (F-37), partly verified |
 | Task 14: derived memory | Rebuild module tested against a fake Honcho (F-39). Not run against live Honcho |
 | Task 15: analysis | Diary metrics with sample size, confidence and sources (F-39). Chat-based metrics not started |

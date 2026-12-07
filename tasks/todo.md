@@ -105,12 +105,14 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: 9, 11, 13, 14. Likely files: analysis rules, vault output, tests. Scope: M; split individual metric implementations if needed.
 
 ## Task 16: Add daily critique
+- Status (2026-12-07, F-42): done on synthetic data with a mock model. `backend/local/personas/critique.py`: `critique_day` returns written, paused, no_data or failed; consent pause honoured. 19 tests with test_context. Not done: a live model call (provider decision, F-41).
 - Status (2026-12-07, F-37): not started. It needs chat-model calls through 9router, which send her lines to the provider. Depends on 13 and 15. Owner: confirm provider retention (real-data gate, row 3) before any model run on her lines.
 - [ ] Generate distinct critiques of her chats and the user's messages within consent and persona boundaries.
 - Verification: inspect synthetic inputs and outputs, minimization, stop behavior and separation of coaching from shared reports.
 - Depends on: 9, 13, 15. Likely files: critique workflow, prompts, tests. Scope: M.
 
 ## Task 17: Deliver local reminders
+- Status (2026-12-07, F-44): schedule module only, in `backend/local/personas/reminders.py` (diary 21:00, export 10:00 every 14 days, one retry an hour later, max 2). 8 tests pass. Not enabled: no scheduler is running, and the reminder mechanism is dashboard-only (decided 2026-12-06).
 - Status (2026-12-07, F-37): not started. The owner decided dashboard-only reminders, to be built after Task 7 (consent wording and her agreement), which is an owner step.
 - [ ] Add reminders for the nightly diary and biweekly manual-export reminders, without Telegram. The mechanism is an owner decision (for example a macOS notification from a local scheduler, or the dashboard itself).
 - Verification: test the schedule and timezone, retries, and that no photos or raw chats appear in any notification.
@@ -127,12 +129,13 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: 1, 2, 3, 13. Likely files: synthetic prototype, integration notes. Scope: M.
 
 ## Task 18: Generate periodic reports
-- Status (2026-12-07, F-37): not started. Needs model calls (see Task 16) and depends on 15 and 17a.
+- Status (2026-12-07, F-43): done on synthetic data with a mock model. `backend/local/personas/reports.py` (period bounds, mood summary from diary metrics, `write_report` writes once). Tests: 9 pass. Still open: the real model call (owner decision on provider, see F-41) and the dependency on 17a for the OpenUI view.
 - [ ] Generate monthly, quarterly and yearly reports jointly using both personas, saved to the vault with evidence and appropriate audience boundaries.
 - Verification: test period boundaries, missing data, scheduling idempotency, withdrawal and exclusion of private coaching.
 - Depends on: 11, 13, 15, 17, 17a. Likely files: report generator, schedules, tests. Scope: M.
 
 ## Task 19: View reports and metrics
+- Status (2026-12-07, F-45): done on synthetic data. `frontend/src/lib/server/reports/list.ts` (lists saved reports, newest first, plain text) and `frontend/src/lib/components/MetricsCard.svelte` / `ReportsCard.svelte`, wired into `+page.server.ts` and `+page.svelte`. Tests: 2 for the list. Not checked in a browser (needs a passkey sign-in). Animated landing page: owner decision, not built.
 - Status (2026-12-07, F-37): not started. Depends on 15, 17a and 18. Browser checks need a passkey sign-in.
 - [ ] Add authenticated dashboard views for metrics, OpenUI-rendered reports as animated landing pages, and the album. Respect reduced motion and audience rules.
 - Verification: browser-check access, responsiveness, reduced motion, empty and error states, and report content with synthetic fixtures.

@@ -3,7 +3,9 @@ import { loadState } from '../lib/server/auth/passkey-state';
 import { DELETION_CATEGORIES } from '../lib/server/consent/consent';
 import { readConsent } from '../lib/server/consent/store';
 import { CONSENT_FILE, defaultPaths } from '../lib/server/deletion/config';
-import { loadEntry } from '../lib/server/diary/diary';
+import { diaryMetrics } from '../lib/server/analysis/diary-metrics';
+import { listReports } from '../lib/server/reports/list';
+import { listEntries, loadEntry } from '../lib/server/diary/diary';
 import { listPhotos } from '../lib/server/photos/store';
 
 export const load: PageServerLoad = () => {
@@ -17,5 +19,18 @@ export const load: PageServerLoad = () => {
 	const today = new Date().toLocaleDateString('en-CA');
 	const diary = loadEntry(defaultPaths().vaultDir, today);
 	const photos = listPhotos(defaultPaths().vaultDir);
-	return { passkeys, consent, categories: [...DELETION_CATEGORIES], diary, photos };
+	const vaultDir = defaultPaths().vaultDir;
+	const metrics = diaryMetrics(
+		listEntries(vaultDir).map((e) => ({ date: e.date, mood: e.mood, feelings: e.feelings }))
+	);
+	const reports = listReports(vaultDir);
+	return {
+		passkeys,
+		consent,
+		categories: [...DELETION_CATEGORIES],
+		diary,
+		photos,
+		metrics,
+		reports
+	};
 };

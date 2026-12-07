@@ -24,6 +24,10 @@ photos/
 !frontend/src/routes/api/photos/
 diary/
 reports/
+# Source code for the diary and saved-report views (not diary or report files): re-included
+!frontend/src/lib/server/diary/
+!frontend/src/routes/api/diary/
+!frontend/src/lib/server/reports/
 *.zip
 *.heic
 *.jpg

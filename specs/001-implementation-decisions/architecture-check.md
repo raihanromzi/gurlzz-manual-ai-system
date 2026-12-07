@@ -383,3 +383,13 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **DeepSeek's published terms** (primary text): no fixed retention period; training on personal data is a stated purpose, with an opt-out for personal data only; the Open Platform terms allow training other models on Inputs and state no opt-out or retention period; storage in the People's Republic of China.
 - **Other**: 9router stores provider keys in clear text in its database (owner-only folder). The connection's default model name does not match the routed model; one test request with synthetic text should settle which model answers.
 - **Decision**: owner, with three options in `provider-retention-review.md`. No routing was changed.
+
+### F-42 to F-45: Daily critique, reminders, reports and dashboard views (Tasks 16, 17, 18, 19, 2026-12-07)
+- **Scope**: all synthetic, with a mock model. No real chat was sent to any model and no scheduler is running.
+- **F-42 (Task 16)**: `critique.py` writes one critique per day and kind, pauses when consent is not active, and records `no_data` or `failed`. The owner's own messages are excluded by sender.
+- **F-43 (Task 18)**: `reports.py` builds monthly, quarterly and yearly reports from critiques and diary metrics; each period is written once.
+- **F-44 (Task 17)**: `reminders.py` holds the schedule only; it is not enabled.
+- **F-45 (Task 19)**: the dashboard reads saved reports (`reports/list.ts`) and diary metrics. Reports are shown as plain text. Diary and report source folders were un-ignored in `.gitignore`: the existing `diary/` and `reports/` rules hid the source, and `diary.ts` had never been tracked.
+- **Gap**: `diaryMetrics` accepts a set of withdrawn dates, but nothing in the code produces one yet, so the dashboard passes an empty set. Wire this to consent withdrawal before real data.
+- **Not done**: Task 17a (OpenUI), Task 20 restore rehearsal, and the real model call (blocked on the provider decision, F-41).
+
