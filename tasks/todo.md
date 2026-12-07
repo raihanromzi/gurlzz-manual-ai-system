@@ -83,6 +83,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [ ] Configure dr. Love and Mr. Analytics with explicit scopes, vault-only tools, selected-line model context and untrusted-chat isolation.
 - Verification: use synthetic prompt-injection fixtures and request traces to verify allowed access, minimization and photo exclusion.
 - Depends on: 2, 4, 7. Likely files: Hermes config, persona files, tests. Scope: M.
+- Status (2026-12-07): persona drafts written for owner review (F-35): `personas/dr_love.md` and `personas/mr_analytics.md`. Not installed. The live personality is still `~/.hermes/SOUL.md`, and no runtime config was changed. Not done: owner approval of the scopes, installing the files into Hermes, the selected-line context builder, and the synthetic prompt-injection and request-trace checks. Those need the running Hermes and 9router route.
 
 ## Task 14: Rebuild derived memory
 - [ ] Connect the local Honcho to Hermes using the proved configuration, with the vault as the source and an explicit rebuild operation.

@@ -26,7 +26,8 @@ The repository currently holds the approved design and the implementation plan. 
 | Task 11: diary | Done on synthetic data (F-32): daily entry with mood, feelings and notes, autosaved to `vault/diary/`, with version checks. Browser check pending a sign-in. See [tasks/todo.md](tasks/todo.md) |
 | Task 12: photo album | Done on synthetic data (F-33): manual JPEG/PNG upload with metadata stripped, stored in `vault/photos/`, album by date and place, served only with a session. Owner decisions: photo deletion scope; the dashboard needs `BODY_SIZE_LIMIT=11M`. See [tasks/todo.md](tasks/todo.md) |
 | Task 10: real-data gate | Document written (F-34). Real data is not accepted until the owner closes the gate items. See [specs/001-implementation-decisions/real-data-gate.md](specs/001-implementation-decisions/real-data-gate.md) |
-| Tasks 13–20 | Not started; several need owner decisions (consent wording, provider retention). See [tasks/todo.md](tasks/todo.md) |
+| Task 13: personas | Drafts for owner review in [personas/](personas/) (F-35). Not installed; not yet verified against Hermes |
+| Tasks 14–20 | Not started; several need owner decisions (consent wording, provider retention). See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](frontend/DESIGN.md) |
 | CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |
 | Code, build, tests | Task 3 skeleton in `frontend/` (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` passes. Backend stack and native Mac scripts in `backend/`. See [AGENTS.md](AGENTS.md#commands-verified) |
