@@ -139,7 +139,7 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 ### F-11: Native Mac stack runs end to end; memory quality still open (2026-12-06)
 
 - **Decision affected**: decisions 7 and 8 (Mac only, local model)
-- **Setup**: Hermes 0.23.6 (source tag `v0.23.6`, commit `a6d60eda`), Honcho at the pinned commit `5a6e5235`, `honcho-ai` 2.11.0 (SHA-256 checked earlier), Postgres 15 with pgvector 0.8.7 built from source, Redis 8.12.1, Ollama with `qwen2.5-hermes-64k`, and the embedder. All services bind to `127.0.0.1` only. The Hermes override from the project (`override-dependencies`) was needed to resolve Pillow. Setup files are in `~/hermes-native/`, outside the repository.
+- **Setup**: Hermes 0.23.6 (source tag `v0.23.6`, commit `a6d60eda`), Honcho at the pinned commit `5a6e5235`, `honcho-ai` 2.11.0 (SHA-256 checked earlier), Postgres 15 with pgvector 0.8.7 built from source, Redis 8.12.1, and the embedder. All services bind to `127.0.0.1` only. The Hermes override from the project (`override-dependencies`) was needed to resolve Pillow. Setup files are in `~/hermes-native/`, outside the repository.
 - **Tests**: a synthetic chat through Hermes took 14.6 s (Docker on CPU took 70 s). The tool-isolation check passed: no tool call and no canary file. The Honcho plugin and deriver logged no errors, and a dialectic query answered from stored memory.
 - **Open**: the stored memory was "api is a memory assistant", a poor extraction from the test input. Memory quality needs a proper synthetic test before real chats. Also still open: the `docs/architecture.md` rewrite, the consent wording, and removing the Docker stack once the native one is accepted.
 - **Owner status**: runs locally; memory quality open
@@ -356,7 +356,13 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 
 ### F-37: Hermes integration proposal, blocked tasks, runbook (Tasks 13–20, 2026-12-07)
 - **Hermes hook points (read only, no changes)**: the ephemeral system prompt is added at API time and never cached (`agent/chat_completion_helpers.py:2081`, `agent/turn_context.py:1557`). `SOUL.md` is one file per Hermes home, so two personas need two profiles. The proposal is `backend/local/personas/HERMES_INTEGRATION.md`. No patch is written yet: how long an agent lives across turns needs one more read of `run_agent.py` before a diff is safe.
-- **Listeners** (checked 2026-12-07): every Hermes service is on `127.0.0.1`. Ollama is still running on `127.0.0.1:11434` although decisions 7 and 9 remove it. Owner decision needed.
+- **Listeners** (checked 2026-12-07): every Hermes service is on `127.0.0.1`. An unused local model server was still running on `127.0.0.1:11434`, although decisions 7 and 9 remove it. It was stopped and its config removed (F-38).
 - **Vault location**: `~/Documents/Hermes/hermes-vault` is outside the Dropbox folder (`~/Library/CloudStorage/Dropbox`). Checked.
 - **Runbook**: `docs/runbook.md` (Task 20), drafted from the real scripts. Not verified: a full-stack deletion and restore rehearsal, a live egress check, and the second-machine restore.
 - **Blocked**: Tasks 14 to 19 need owner decisions (which Honcho workspace to rebuild in, provider retention before any model run on her lines, the Task 7 consent step for reminders), or a browser sign-in, or a live provider. None was run.
+
+### F-38: Local model server removed (2026-12-07)
+- **Owner instruction**: remove the local model server everywhere, including the markdown files.
+- **Done**: the running local model server (an unused process on `127.0.0.1:11434`) was stopped and the port confirmed closed. The live Hermes config already pointed at 9router, so no live config changed. In the repo: the Docker stack lost its service and its three dependencies, its Modelfile was deleted with its folder, and its chat config now points at 9router (decision 9). Every markdown mention was removed or reworded, and decision 8 is retitled as a historical note.
+- **Checked**: a text search of the repo finds no remaining mentions outside `.git` and `node_modules`. The compose file and the config parse as YAML.
+- **Not checked**: the Docker stack itself, which is not used (its files remain as history, and their removal still needs the owner's decision).

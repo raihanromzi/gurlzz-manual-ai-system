@@ -1,11 +1,10 @@
 # Hermes config for the Mac-only local stack. No secret values here.
-# The chat model is served by Ollama on the Docker backend network (docker-compose.yml).
-# The 64K variant is required: Hermes refuses models with less than 64,000 tokens of context.
-# Create it once on the Mac: ollama create qwen2.5-hermes-64k -f ollama/Modelfile.hermes-64k
+# The chat model is 9router on the Mac (decision 9). Inside Docker, the host is reached as host.docker.internal.
+# The model must offer at least 64,000 tokens of context: Hermes refuses smaller models.
 model:
-  default: qwen2.5-hermes-64k
+  default: Production Key/deepseek-v4-flash
   provider: custom
-  base_url: http://ollama:11434/v1
+  base_url: http://host.docker.internal:20128/v1
   key_env: MOCK_PROVIDER_KEY
 
 # No tools on the API endpoint: the default gives agent work the local,

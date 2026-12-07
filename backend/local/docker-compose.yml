@@ -70,7 +70,6 @@ services:
     depends_on:
       database: { condition: service_healthy }
       redis: { condition: service_healthy }
-      ollama: { condition: service_healthy }
       embedder: { condition: service_healthy }
     volumes:
       - ./tiktoken-cache:/tiktoken-cache:ro
@@ -87,7 +86,6 @@ services:
       api: { condition: service_started }
       database: { condition: service_healthy }
       redis: { condition: service_healthy }
-      ollama: { condition: service_healthy }
       embedder: { condition: service_healthy }
     volumes:
       - ./tiktoken-cache:/tiktoken-cache:ro
@@ -118,7 +116,6 @@ services:
     volumes:
       - hermes-data:/opt/data
     depends_on:
-      ollama: { condition: service_healthy }
       embedder: { condition: service_healthy }
       plugin-init: { condition: service_completed_successfully }
     networks: [backend]
@@ -135,20 +132,6 @@ services:
       timeout: 5s
       retries: 10
     networks: [backend]
-
-  # Local chat model (Mac only). Serves qwen2.5:7b-instruct and the 64K variant from the
-  # Mac's ~/.ollama store, read-only. No internet route: the backend network is internal.
-  ollama:
-    image: ollama/ollama:0.40.21
-    volumes:
-      - ${HOME}/.ollama/models:/root/.ollama/models:ro
-    healthcheck:
-      test: ["CMD", "ollama", "list"]
-      interval: 5s
-      timeout: 10s
-      retries: 20
-    networks: [backend]
-    restart: unless-stopped
 
   # Mock provider for the F-5 and route tests only. Not started by default:
   #   docker compose --profile test up -d mock-llm

@@ -1,6 +1,6 @@
 # Hermes implementation tasks
 
-**Status (2026-12-06)**: Mac only. The system runs on this Mac, on localhost. The chat model goes through 9router on localhost to a provider account (decision 9). No VPS, Tailscale, Syncthing, Telegram, or Anthropic API (decisions 7, 8, 9). Ollama is removed.
+**Status (2026-12-06)**: Mac only. The system runs on this Mac, on localhost. The chat model goes through 9router on localhost to a provider account (decision 9). No VPS, Tailscale, Syncthing, Telegram, or Anthropic API (decisions 7, 8, 9).
 
 Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), and the application skeleton passes `npm run verify` (Task 3). Memory: extraction works (F-14), and the job and food answers pass 12 of 12 with a forced search at the minimal, low, medium and high levels (F-18). An echo loop caused by stale Honcho process environment was found and stopped (F-20). Existing echo conclusions are still stored.
 

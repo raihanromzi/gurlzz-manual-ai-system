@@ -83,10 +83,10 @@ Entries are never deleted.
 
 ---
 
-## 8. Chat model: local Ollama (2026-12-06)
+## 8. Chat model: local model server (2026-12-06)
 
-- **Status**: superseded by decision 9 (2026-12-06). Ollama is removed.
-- **Choice**: `qwen2.5:7b-instruct`, served by Ollama on the Mac, with a 64K-context variant (`qwen2.5-hermes-64k`) because Hermes requires at least 64K. Anthropic is removed as a provider and as a fallback.
+- **Status**: superseded by decision 9 (2026-12-06). The local model server is removed.
+- **Choice**: `qwen2.5:7b-instruct`, served locally on the Mac, with a 64K-context variant (`qwen2.5-hermes-64k`) because Hermes requires at least 64K. Anthropic is removed as a provider and as a fallback.
 - **Reason**: The owner wants no model calls outside the Mac. The 7B model fits on 18 GB of memory. Its memory-extraction quality is not yet tested, so this is an open risk.
 - **Architecture requirement satisfied**: the "only Anthropic caller" rule in `CLAUDE.md` no longer applies, because there is no provider outside the Mac. The "send only task-relevant lines" rule still stands.
 - **Open**:
@@ -97,7 +97,7 @@ Entries are never deleted.
 ## 9. Chat model: 9router on localhost (2026-12-06)
 
 - **Status**: selected by the owner
-- **Choice**: Hermes calls the chat model through 9router, an OpenAI-compatible router on `http://127.0.0.1:20128/v1`. The active route is `Production Key/deepseek-v4-flash`. The earlier Codex (ChatGPT) route, `cx/gpt-5.6-terra`, is inactive in 9router and is no longer used by Hermes. Ollama and the local 7B model are removed. Anthropic API is not used.
+- **Choice**: Hermes calls the chat model through 9router, an OpenAI-compatible router on `http://127.0.0.1:20128/v1`. The active route is `Production Key/deepseek-v4-flash`. The earlier Codex (ChatGPT) route, `cx/gpt-5.6-terra`, is inactive in 9router and is no longer used by Hermes. The local 7B model is removed. Anthropic API is not used.
 - **Reason**: The owner already pays for ChatGPT Pro and Gemini AI Pro. Pay-per-token APIs were not wanted, and local inference slowed the Mac (about 2.2 GB for the model runner).
 - **Privacy change**: Chat lines and memory extraction now leave the Mac for the provider behind 9router. This supersedes decision 8's "nothing leaves the Mac" rule. Embeddings and the Postgres and Redis stores stay local.
 - **Safeguards applied**: 9router was restarted bound to `127.0.0.1` only. Its listener had been on all interfaces. The key is in `~/hermes-native/secrets/ninerouter.env` (chmod 600, outside the repo) and is never committed.

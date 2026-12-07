@@ -42,9 +42,8 @@ lsof -nP -iTCP -sTCP:LISTEN | awk 'NR>1{print $1, $9}' | sort -u
 Checked 2026-12-07. The Hermes stack is on `127.0.0.1` for every port, as intended. Findings that the
 owner needs to decide:
 
-- **Ollama** is listening on `127.0.0.1:11434`. Decisions 7 and 9 say Ollama is removed, and
-  `stop.sh` does not stop it. The native README (step 6) still points a config at `:11434`. Confirm
-  which one is intended, then stop or remove it.
+- **Unused local model server** was found on `127.0.0.1:11434`, which decisions 7 and 9 remove. It
+  was stopped on 2026-12-07 and its usage removed (F-38). Check the list again after any restart.
 - **Dropbox** runs, but the vault is at `~/Documents/Hermes/hermes-vault`, outside the Dropbox folder
   (`~/Library/CloudStorage/Dropbox`). Re-check if the vault moves.
 - **Listeners on all interfaces (`*`)** are macOS and other apps (ControlCenter, rapportd,
