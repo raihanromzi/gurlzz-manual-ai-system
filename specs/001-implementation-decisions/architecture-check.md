@@ -446,3 +446,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Tests**: 11 synthetic settings and rule tests (consent, switch, slot, upload, cycle), 1 route test (no session, nothing written), `npm run verify` 137 passed. The settings card shows no Svelte warnings.
 - **Not done**: a browser check (needs a passkey sign-in); the reminder shows only on the dashboard, as decided.
 
+
+### F-56: Every folder delete rewrites its vault history (owner decision, 2026-12-07)
+- **Rule**: a delete that includes the diary, photos, chats (including raw exports) or reports rewrites the git history of that folder, on the same run, after the folder's files are removed. Before, only the full `vault_history` category did this, so a partial delete left the old text in history.
+- **Code**: `deletion/config.ts` `buildInventory` adds one history target to each folder category. `vault_history` stays as a history-only category.
+- **Tests**: `deletion/config.test.ts` (diary-only delete removes diary text and keeps chats and reports; chats plus reports delete keeps the diary). `service.test.ts` inventory assertion updated for the extra target.
+- **Cost**: one mirror clone and rewrite per selected folder. A full delete runs several rewrites; the vault is small, so this is acceptable. Recheck if the vault grows.
+- **Not done**: Time Machine copies are not covered (owner item, real-data gate row 13).

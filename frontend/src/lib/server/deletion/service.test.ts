@@ -123,8 +123,10 @@ describe('default inventory', () => {
 		const paths = Object.values(inv)
 			.flat()
 			.flatMap((t) => (t.kind === 'dir' ? [t.path] : t.kind === 'files' ? t.paths : []));
+		// The folder file target, then the history rewrite of the same folder (external, no path).
 		expect(inv.diary?.map((t) => (t.kind === 'dir' ? t.path : ''))).toEqual([
-			expect.stringMatching(/\/diary$/)
+			expect.stringMatching(/\/diary$/),
+			''
 		]);
 		expect(
 			Object.entries(inv)

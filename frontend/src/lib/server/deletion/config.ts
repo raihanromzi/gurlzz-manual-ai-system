@@ -2,7 +2,7 @@
 // Kept outside the repo. The vault path matches Task 5 (`~/Documents/Hermes/hermes-vault`).
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { NotReachedError, readTombstones, type Inventory } from './deletion';
+import { NotReachedError, readTombstones, type Inventory, type Target } from './deletion';
 import { deleteHonchoWorkspace } from './honcho';
 import { rewriteVaultHistory, HISTORY_PATHS, removeTrashByTombstones } from './vault';
 
@@ -49,20 +49,31 @@ export const REMINDER_FILE =
 
 /**
  * What a deletion touches on this Mac. Honcho deletes the whole workspace (her chats are not
- * separable by peer, F-29). The vault trash removes only files whose bytes match a tombstone,
- * The diary folder is removed by the `diary` category (F-48). The vault git history is rewritten
- * for chats, reports and diary (F-47, decision 11).
+ * separable by peer, F-29). The vault trash removes only files whose bytes match a tombstone.
+ * Every folder category also rewrites the vault git history of its folder (F-47, F-48, F-49,
+ * decision 11), so a partial delete removes the old text from history too, not only from the
+ * working tree. `vault_history` remains as an explicit history-only category.
  */
 export function buildInventory(p: DeletionPaths = defaultPaths()): Inventory {
 	const { vaultDir } = p;
+	// Rewrites the git history of one vault folder. Runs after the folder's files are removed.
+	const history = (label: string, folder: string): Target => ({
+		kind: 'external',
+		label: `vault git history (${label})`,
+		remove: () => rewriteVaultHistory(vaultDir, [folder])
+	});
 	return {
-		diary: [{ kind: 'dir', label: 'diary entries', path: join(vaultDir, 'diary') }],
+		diary: [
+			{ kind: 'dir', label: 'diary entries', path: join(vaultDir, 'diary') },
+			history('diary', 'diary')
+		],
 		photos: [
 			{
 				kind: 'dir',
 				label: 'photos (sanitized files and sidecars)',
 				path: join(vaultDir, 'photos')
-			}
+			},
+			history('photos', 'photos')
 		],
 		vault_chats: [
 			{
@@ -70,10 +81,18 @@ export function buildInventory(p: DeletionPaths = defaultPaths()): Inventory {
 				label: 'vault chats (normalized)',
 				path: join(vaultDir, 'chats', 'normalized')
 			},
-			{ kind: 'files', label: 'chat import index', paths: [p.chatIndexFile] }
+			{ kind: 'files', label: 'chat import index', paths: [p.chatIndexFile] },
+			history('chats', 'chats')
 		],
-		raw_exports: [{ kind: 'dir', label: 'raw exports', path: join(vaultDir, 'chats', 'raw') }],
-		analysis_reports: [{ kind: 'dir', label: 'analysis reports', path: join(vaultDir, 'reports') }],
+		raw_exports: [
+			{ kind: 'dir', label: 'raw exports', path: join(vaultDir, 'chats', 'raw') },
+			// Raw exports live under chats/, so their history is the chats history.
+			history('chats', 'chats')
+		],
+		analysis_reports: [
+			{ kind: 'dir', label: 'analysis reports', path: join(vaultDir, 'reports') },
+			history('reports', 'reports')
+		],
 		hermes_memory: [
 			{
 				kind: 'files',
