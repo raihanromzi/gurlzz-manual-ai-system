@@ -81,6 +81,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 
 ## Task 13: Configure bounded Hermes personas
 - [ ] Configure dr. Love and Mr. Analytics with explicit scopes, vault-only tools, selected-line model context and untrusted-chat isolation.
+- Live check (2026-12-07, F-69): one synthetic injection through the Hermes API was refused as data. The full fixture set and a persona request trace are still open.
 - Verification: use synthetic prompt-injection fixtures and request traces to verify allowed access, minimization and photo exclusion.
 - Depends on: 2, 4, 7. Likely files: Hermes config, persona files, tests. Scope: M.
 - Status (2026-12-07, F-36): selected-line context builder and rule tests written: `backend/local/personas/context.py` and `test_context.py` (10 synthetic tests, `python3 -m unittest`). It covers selection caps, media and deleted records skipped, photo refusal, escaping of untrusted chat lines, and injection fixtures. Not done: Hermes does not call it yet (installing it into Hermes is an owner step, and Hermes is third-party code under `~/hermes-native`), and no live request trace has been captured. Earlier note:
