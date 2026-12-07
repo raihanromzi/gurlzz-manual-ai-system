@@ -77,7 +77,9 @@ The owner asked for the full list from 9router's local API (`GET http://127.0.0.
 
 Total: 65 models. Groups: 2 routing combos, 50 under `Production Key`, 12 free-tier under `oc/`, 1 under `mmf/`.
 
-**Open: free tier (owner: decide later).** The `oc/*-free` and other free-tier routes may use prompts for training. Not decided whether her lines may reach them.
+**Decided (owner, 2026-12-07): free tier is excluded.** Her lines must not reach the `oc/*` free-tier routes. The routes stay listed here only as a record. The owner is to remove them in 9router (the owner picks models there); the system does not change 9router's settings.
+
+**Open:** `mmf/mimo-auto` and the combo `se-mvp-saver` (their underlying providers are not identified yet).
 
 Routing combos: se-mvp-saver, gurlzz-ai-system
 
