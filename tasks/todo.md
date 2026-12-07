@@ -87,6 +87,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Status (2026-12-07): persona drafts written for owner review (F-35): `personas/dr_love.md` and `personas/mr_analytics.md`. Not installed. The live personality is still `~/.hermes/SOUL.md`, and no runtime config was changed. Not done: owner approval of the scopes, installing the files into Hermes, the selected-line context builder, and the synthetic prompt-injection and request-trace checks. Those need the running Hermes and 9router route.
 
 ## Task 14: Rebuild derived memory
+- Status (2026-12-07, F-37): not done. Honcho is running on localhost. A rebuild would write her chats into the real `hermes` workspace, which is an owner decision. The rebuild and deleted-marker checks need a throwaway workspace and a trace of which lines leave the Mac. Owner: say whether to rebuild, and against which workspace.
 - [ ] Connect the local Honcho to Hermes using the proved configuration, with the vault as the source and an explicit rebuild operation.
 - Verification: rebuild synthetic memory from the vault, verify that only selected lines leave the Mac, and test that deleted markers do not return.
 - Depends on: 2, 8, 13. Likely files: Honcho configuration, rebuild procedure, tests. Scope: M.
@@ -95,16 +96,19 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [ ] Exercise diary, album, personas and memory rebuild using synthetic content.
 
 ## Task 15: Add evidence-based analysis
+- Status (2026-12-07, F-37): not started. Depends on 13 and 14, and 14 is blocked (above).
 - [ ] Define and generate interest progress, personality map, mood and growth metrics with uncertainty, dated evidence and appropriate persona scope.
 - Verification: fixture tests for missing and contradictory evidence, score definitions, provenance and withdrawal behavior.
 - Depends on: 9, 11, 13, 14. Likely files: analysis rules, vault output, tests. Scope: M; split individual metric implementations if needed.
 
 ## Task 16: Add daily critique
+- Status (2026-12-07, F-37): not started. It needs chat-model calls through 9router, which send her lines to the provider. Depends on 13 and 15. Owner: confirm provider retention (real-data gate, row 3) before any model run on her lines.
 - [ ] Generate distinct critiques of her chats and the user's messages within consent and persona boundaries.
 - Verification: inspect synthetic inputs and outputs, minimization, stop behavior and separation of coaching from shared reports.
 - Depends on: 9, 13, 15. Likely files: critique workflow, prompts, tests. Scope: M.
 
 ## Task 17: Deliver local reminders
+- Status (2026-12-07, F-37): not started. The owner decided dashboard-only reminders, to be built after Task 7 (consent wording and her agreement), which is an owner step.
 - [ ] Add reminders for the nightly diary and biweekly manual-export reminders, without Telegram. The mechanism is an owner decision (for example a macOS notification from a local scheduler, or the dashboard itself).
 - Verification: test the schedule and timezone, retries, and that no photos or raw chats appear in any notification.
 - Depends on: 4, 7, 13. Likely files: scheduler config, schedules, tests. Scope: M.
@@ -113,22 +117,26 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [ ] Review synthetic analysis evidence, audience separation and reminder behavior.
 
 ## Task 17a: Prove OpenUI report compatibility
+- Status (2026-12-07, F-37): not started. Needs a package install and a live network trace of the render path. Depends on 13.
 - [ ] Prototype an accessible report component library and rendering path with synthetic content. Record the framework, package versions, and how Hermes-generated content reaches the renderer.
 - [ ] Trace network calls, provider routing, data sent to model tools, artifact storage, retention and deletion. Identify whether the path keeps to the approved vault and Hermes-only boundaries. Any hosted gateway or artifact service is not allowed for private data.
 - Verification: render a synthetic report with charts and evidence, exercise invalid output and reduced motion, and document an architecture decision before real data use.
 - Depends on: 1, 2, 3, 13. Likely files: synthetic prototype, integration notes. Scope: M.
 
 ## Task 18: Generate periodic reports
+- Status (2026-12-07, F-37): not started. Needs model calls (see Task 16) and depends on 15 and 17a.
 - [ ] Generate monthly, quarterly and yearly reports jointly using both personas, saved to the vault with evidence and appropriate audience boundaries.
 - Verification: test period boundaries, missing data, scheduling idempotency, withdrawal and exclusion of private coaching.
 - Depends on: 11, 13, 15, 17, 17a. Likely files: report generator, schedules, tests. Scope: M.
 
 ## Task 19: View reports and metrics
+- Status (2026-12-07, F-37): not started. Depends on 15, 17a and 18. Browser checks need a passkey sign-in.
 - [ ] Add authenticated dashboard views for metrics, OpenUI-rendered reports as animated landing pages, and the album. Respect reduced motion and audience rules.
 - Verification: browser-check access, responsiveness, reduced motion, empty and error states, and report content with synthetic fixtures.
 - Depends on: 12, 15, 17a, 18. Likely files: dashboard views, styles, browser tests. Scope: M; split by view if needed.
 
 ## Task 20: Rehearse launch and recovery
+- Status (2026-12-07, F-37): partly done. The runbook is at `docs/runbook.md`: start and stop from the real scripts, the listener check (Hermes services on 127.0.0.1 only), update, recovery, deletion and restore. Not verified: the dashboard start is not in a script yet, the restore on a second machine, a live egress check, and a deletion-and-restore rehearsal on the full stack. Depends on 14, 16, 17 and 19, which are not done.
 - [ ] Document and exercise the Mac launch and stop scripts, update, failure recovery, deletion and restore procedures. Verify local access and the selected-line data flow end to end.
 - Verification: run the configured tests and build, check listeners and egress, repeat synthetic deletion and restore, and log unresolved risks.
 - Depends on: 10, 14, 16, 17, 19. Likely files: operations runbook, verification record. Scope: M.

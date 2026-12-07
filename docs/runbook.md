@@ -1,0 +1,112 @@
+# Runbook: launch, stop, update, recovery, deletion and restore (Task 20)
+
+Status: **draft, partly verified** (2026-12-07). Every command below comes from the scripts in this
+repo. Sections marked *Not verified* have not been run end to end. Everything runs on the Mac, on
+localhost. Nothing here sends data off the Mac except chat lines through 9router (decision 9).
+
+## 1. Start and stop the stack
+
+Prerequisites and one-time setup: `backend/local/native/README.md`.
+
+```bash
+./backend/local/native/start.sh   # Postgres 5432, Redis 6379, embedder 8080, Honcho 8000, Hermes 8642
+./backend/local/native/stop.sh    # stops Hermes, deriver, Honcho, embedder, then Postgres and Redis
+```
+
+`start.sh` starts Hermes first, because Honcho checks its model route at startup. Logs are in
+`~/hermes-native/logs/`. `stop.sh` keeps the Postgres data folder.
+
+**Dashboard** (not started by the scripts above, so start it by hand). Bind to localhost only:
+
+```bash
+cd frontend && npm ci && npm run build
+BODY_SIZE_LIMIT=11M HOST=127.0.0.1 PORT=3000 DASHBOARD_ORIGIN=http://localhost:3000 node build/index.js
+```
+
+`BODY_SIZE_LIMIT=11M` is needed for photo uploads. Without it the adapter refuses uploads above
+512 KB before the handler runs. Chat import needs 5 MB, which 11M also covers. Honcho deletion stays
+off unless `HONCHO_DELETE_ENABLED=1` is set on the same command. Do not set it without the owner's
+decision (see `specs/001-implementation-decisions/real-data-gate.md`, row 6).
+
+Task 20 still needs the dashboard start to be part of a script, so this command is documented but
+not yet automated.
+
+## 2. Check what is listening
+
+Run this after any start, and after any change to `env.sh`:
+
+```bash
+lsof -nP -iTCP -sTCP:LISTEN | awk 'NR>1{print $1, $9}' | sort -u
+```
+
+Checked 2026-12-07. The Hermes stack is on `127.0.0.1` for every port, as intended. Findings that the
+owner needs to decide:
+
+- **Ollama** is listening on `127.0.0.1:11434`. Decisions 7 and 9 say Ollama is removed, and
+  `stop.sh` does not stop it. The native README (step 6) still points a config at `:11434`. Confirm
+  which one is intended, then stop or remove it.
+- **Dropbox** runs, but the vault is at `~/Documents/Hermes/hermes-vault`, outside the Dropbox folder
+  (`~/Library/CloudStorage/Dropbox`). Re-check if the vault moves.
+- **Listeners on all interfaces (`*`)** are macOS and other apps (ControlCenter, rapportd,
+  DropboxFileProvider). None is a Hermes service. Hermes services must stay on `127.0.0.1`.
+
+## 3. Update
+
+```bash
+git pull --ff-only origin main
+cd frontend && npm ci && npm run verify          # lint, type check, tests, build
+cd .. && ./backend/local/native/stop.sh && ./backend/local/native/start.sh
+```
+
+Stop the dashboard, rebuild it, and start it again with the command in section 1. If `npm run verify`
+fails, do not restart. Report it and fix the failing check first.
+
+## 4. Failure recovery
+
+| Symptom | Cause (from the findings) | Action |
+|---|---|---|
+| Hermes stops answering; 9router returns HTTP 429 | Deriver workers exhaust the provider quota (F-13) | Stop the deriver. Set `DERIVER_WORKERS` lower in `env.sh`, then start again |
+| Question echoes, or a loop of Honcho calls through port 8642 | A stale process environment (F-20) | Stop, then check the live environment with `ps -Eww -p <pid>` for every Honcho process before starting |
+| 9router not on localhost | Bound to all interfaces (F-20) | `lsof -nP -iTCP:20128 -sTCP:LISTEN` must show `127.0.0.1:20128`. Restart 9router with `-H 127.0.0.1` |
+| Honcho fails at startup | Hermes is not answering yet | Start Hermes first (`start.sh` does this), then Honcho |
+| Dashboard refuses an upload above 512 KB | `BODY_SIZE_LIMIT` not set (F-31, F-33) | Restart the dashboard with `BODY_SIZE_LIMIT=11M` |
+| A deleted Honcho workspace comes back empty after a write | Writing recreates it (F-30) | Expected. Run the deletion again if the owner asked for it |
+
+*Not verified:* a full crash of Postgres while the deriver is running, and recovery from it.
+
+## 5. Deletion
+
+Dashboard: **Her data**. Full or partial deletion uses the one list in `docs/architecture.md`
+(vault copies, raw exports, Honcho memory, Hermes memory files, trash, Hermes session logs). Stop
+pauses collection. Honcho is deleted only when `HONCHO_DELETE_ENABLED=1` is set.
+
+Limits, stated in the consent wording and the gate:
+- Photos are not in the deletion list yet (owner decision, F-33).
+- Copies held by the model provider cannot be deleted by this system.
+- Echo conclusions in Honcho are a separate owner decision (F-20).
+
+Check after a deletion: `git -C ~/Documents/Hermes/hermes-vault log --all --name-only -- chats` must
+print nothing. The dashboard reports `CHATS_IN_HISTORY` if it does not.
+
+## 6. Restore
+
+There is **no backup** (decision 10). The owner accepts the loss risk.
+
+- **Diary and reports:** the vault's own git history restores them. Run
+  `git -C ~/Documents/Hermes/hermes-vault log -- diary` to find a version, then
+  `git -C ~/Documents/Hermes/hermes-vault show <commit>:diary/<date>.md`. Copy it back by hand.
+- **Chats:** not restorable, on purpose. Chat files are kept out of git history (decision 11). A
+  deleted export is refused on re-import by its hash (tombstone), so restoring a deleted chat is
+  blocked by design. Re-uploading a chat that was not deleted works, and duplicates are skipped.
+- **Photos:** photos are not in git. They are not restorable from this system.
+
+*Not verified:* a restore on a second machine, and Time Machine coverage (open in the real-data gate,
+row 13).
+
+## 7. Other checks
+
+- Egress: Hermes stack traffic should go only to 127.0.0.1 and, for chat lines, to 9router's provider.
+  The egress check from section 2 lists listeners only; a live connection check is *not verified*.
+- Synthetic tests: `cd frontend && npm run verify`. Personas: `python3 -m unittest` in
+  `backend/local/personas/`. Live Honcho rehearsal (throwaway workspace only):
+  `HONCHO_REHEARSAL=1 npx vitest run src/lib/server/deletion/rehearsal.live.test.ts`.
