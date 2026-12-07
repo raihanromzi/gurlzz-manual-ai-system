@@ -1,8 +1,11 @@
 # Hermes integration for the persona context (Task 13, proposal)
 
-Status: **proposal, not applied, no patch yet.** Hermes is third-party code (v0.23.6) under
-`~/hermes-native/src/hermes-agent`. Nothing in that tree has been changed. The live `~/.hermes/SOUL.md`
-has not been changed either.
+Status (2026-12-07): **no Hermes source patch.** Hermes is third-party code (v0.23.6) under
+`~/hermes-native/src/hermes-agent`, and nothing in that tree has been changed. The main identity
+`~/hermes-native/data/SOUL.md` was replaced with the owner-approved text (F-67); the old file is in
+`~/hermes-native/backups/`. `~/.hermes/SOUL.md` is not read by the gateway and was not changed. The
+profiles `dr-love` and `mr-analytics` exist (F-66) but are not started. The sections below are the
+earlier proposal, kept as the record.
 
 ## What was checked in the Hermes source (read only)
 

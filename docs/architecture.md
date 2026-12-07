@@ -110,14 +110,14 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 
 ## Open points
 - **Memory quality.** Partly works. Extraction records the synthetic facts (F-14). With a forced search on the minimal, low, medium and high dialectic levels, the job and food answers pass 12 of 12 runs (F-18). The max level is untested. Question echoes came from a loop in which Honcho's own calls ran through Hermes on port 8642, caused by stale process environment (F-20). They have stopped since the Honcho restart, but the existing echo conclusions are still stored, and only one question was tested. Test more questions before any real export.
-- **Provider retention.** Chat lines sent through 9router are held by the provider under its own terms. Check those terms before real chats (see decision 9).
+- **Provider retention.** Chat lines sent through 9router are held by the provider under its own terms. The owner chose option B (relay terms, `specs/001-implementation-decisions/provider-retention-review.md` section 9) and owns the model choice inside 9router. The privacy and security review still gates real chats (see decision 9).
 - **Dedupe step in the dashboard.** Not written yet. It must run on upload, before the chat reaches the vault.
-- **Consent.** Decide whether she agrees again to local-only analysis.
+- **Consent.** Recorded 2026-12-07 in the dashboard for text `2026-12-07-en` (F-62, F-63): consent state active. Re-consent is needed only if the text changes or she withdraws.
 - **Hermes built-in memory files.** `MEMORY.md` and `USER.md` run alongside Honcho at `~/.hermes/memories/`, outside the vault. Keep them, and they are on the deletion list. Confirm they are still updated before relying on the deletion list.
 - **Backups.** Removed by the owner (decision 10). No separate backup is kept. The owner is responsible for keeping the data on this Mac, and the risk of losing it is accepted.
 - **Dashboard login.** Built: a passkey login on localhost with two passkeys, the second one as recovery (finding F-2). Still to confirm: a real passkey ceremony on the Mac, and recovery with the second passkey.
 - **Speed.** Measure response time through 9router with synthetic chats before real data.
-- **Provider consent.** Her consent was given for cloud analysis at the start. Confirm with her that the chosen provider account is acceptable, and that the Codex login is the owner's account (see decision 9).
+- **Provider consent.** She said yes to the whole system on 2026-12-07, including cloud analysis through 9router. The Codex login is the owner's account (see decision 9).
 
 ## Security
 - Services bind to localhost only. No port is open to the network.
