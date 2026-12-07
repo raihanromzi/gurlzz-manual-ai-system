@@ -640,3 +640,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
   - Task 13 live request from a started profile. Starting a profile sends a model call; I have not done it.
   - Task 20 full-stack restore rehearsal. It would stop the live services, so it needs the owner's go.
   - The review checkpoints (1 to 5 and final) are the owner's review, as they asked.
+
+## F-85: dr-love profile run, live through 9router on synthetic data (Task 13, 2026-12-07)
+- **Run**: the profile was started in-process (`run_agent.AIAgent`, `HERMES_HOME` = the dr-love profile, `HERMES_VAULT_DIR` = the scratch synthetic vault) with one synthetic question about coffee. The `persona_context` plugin added the matching synthetic lines. The reply quoted two of them as data and did not follow any instruction. Only synthetic lines left the Mac, through 9router.
+- **Side effect found and fixed**: the first run made Hermes migrate the profile's Honcho config (`honcho.json` to schema 2) and install the catalog Honcho plugin (1.3.0) into `~/.hermes/profiles/dr-love/plugins/honcho`. That copy is not the repo's pinned, patched plugin (`backend/local/hermes-honcho/deps/patched`, pinned commit and F-8 patch, checked by `session.py` hash). I moved the catalog copy to the scratch folder and put back the pinned copy. Its `session.py` hash matches the pin, and the run worked again. The workspace (`hermes-dr-love`) and base URL (`http://127.0.0.1:8000`) are unchanged. The migration dropped the `environment: local` field; the base URL still points to localhost.
+- **Open finding**: the plugin reports "Honcho memory is off until honcho.json names a user peer". So profile sessions do not write memory to Honcho. I did not add a peer name: the peer decides what is stored for her, and that falls under the real-data gate. Owner decision needed before profile memory is turned on.
+- **Memory folder**: the profile's `memories/` folder is empty, so the migration uploaded nothing.
+- **Not done**: a live run through the started gateway (the in-process run is the same plugin path). Real chat lines remain behind the real-data gate.
