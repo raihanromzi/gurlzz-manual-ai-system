@@ -28,8 +28,7 @@ BODY_SIZE_LIMIT=11M HOST=127.0.0.1 PORT=3000 DASHBOARD_ORIGIN=http://localhost:3
 off unless `HONCHO_DELETE_ENABLED=1` is set on the same command. Do not set it without the owner's
 decision (see `specs/001-implementation-decisions/real-data-gate.md`, row 6).
 
-Task 20 still needs the dashboard start to be part of a script, so this command is documented but
-not yet automated.
+The same start, with the build, is in `backend/local/native/dashboard.sh start` (stop with `stop`). It was tested on 2026-12-07.
 
 ## 2. Check what is listening
 
