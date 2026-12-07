@@ -98,6 +98,8 @@ There is **no backup** (decision 10). The owner accepts the loss risk.
 - **Diary and reports:** the vault's own git history restores them. Run
   `git -C ~/Documents/Hermes/hermes-vault log -- diary` to find a version, then
   `git -C ~/Documents/Hermes/hermes-vault show <commit>:diary/<date>.md`. Copy it back by hand.
+  Before copying anything back, check it against the tombstones: `frontend/src/lib/server/deletion/restore.ts`
+  (`assertRestorable`) refuses any file whose bytes match something deleted before. It reports paths only, never content (F-78).
 - **Chats:** not restorable, on purpose. Chat files are kept out of git history (decision 11). A
   deleted export is refused on re-import by its hash (tombstone), so restoring a deleted chat is
   blocked by design. Re-uploading a chat that was not deleted works, and duplicates are skipped.

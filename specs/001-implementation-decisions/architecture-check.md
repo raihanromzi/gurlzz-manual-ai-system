@@ -573,3 +573,7 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - Checked first: `synthetic-memory-test` held one session and seven conclusions, all about `mira-synthetic` (a synthetic persona), from an earlier memory test. No real data.
 - Action: as the repo's Honcho routine does, deleted the session (202), then the workspace (202), and polled until it was gone. A direct workspace delete first returned 409 because the session was still there.
 - Workspaces now: `hermes`, `hermes-dr-love`, `hermes-mr-analytics`.
+
+## F-78: restore check against tombstones (Task 9 open item, 2026-12-07)
+- Added `frontend/src/lib/server/deletion/restore.ts`: `tombstonedPaths` lists files whose bytes match a tombstone; `assertRestorable` throws `RestoreRefused` (paths only, never content). Restore is a manual git step, so there is no restore route to wire it into; the runbook section 6 now names the check.
+- Tests: 3 synthetic tests in `restore.test.ts` (match flagged with path only, clean restore allowed, error text carries no content). Pass.
