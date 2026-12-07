@@ -417,10 +417,16 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 
 ### F-50: OpenUI prototype, parse level (Task 17a, partial, 2026-12-07)
 - **Done**: synthetic report library in `specs/001-implementation-decisions/openui-prototype/` (see its README). Valid output parses with no errors. Wrong types, unknown components and truncated input are reported with error codes. An injected instruction in a title is data only. No outbound `fetch`.
-- **Not done**: the Svelte renderer (needs a Svelte build of the package, not run), accessibility and reduced-motion checks, and a browser network trace of the render path. Until those pass, OpenUI is not added to the dashboard.
+- **Renderer (added 2026-12-07, F-52)**: the Svelte renderer is checked in `openui-prototype/svelte/` (see its README): valid, wrong-type, unknown-component, truncated and injected-instruction cases; loopback-only network; no console errors; accessibility tree checked.
+- **Still not done**: keyboard and screen-reader pass with real assistive technology, and the animated landing page.
 - **Decision (proposed)**: keep the plain-text reports (F-45) as the report view. Revisit after the renderer and trace are done, with the telemetry opt-out set for every install.
 
 ### F-51: Egress and restore checks (Task 20, 2026-12-07)
 - **Static**: no hard-coded outbound host and no `fetch` call in the dashboard server code. Honcho is reached only through an injected client restricted to localhost (`honcho.ts`), and the rebuild only accepts localhost (`rebuild.ts`).
 - **Live (partial)**: the built dashboard listened on `127.0.0.1` only. Requests to `/`, `/login`, `/api/photos` and `/api/diary/...` made no outbound connection. Signed-in pages were not exercised (passkey needed).
 - **Restore**: git-history restore rehearsed in a temp vault (F-46). The full-stack restore on the real stack was not run, because it would touch her data. Deletion and history rewrite are covered by synthetic tests (`history.test.ts`, `service.test.ts`).
+
+### F-52: OpenUI Svelte renderer prototype (Task 17a, 2026-12-07)
+- **Result**: the real `<Renderer>` renders valid synthetic output; invalid children are dropped, truncated output shows nothing, and injected text is shown as data. In the built-in browser every request went to loopback only, with no console messages.
+- **Decision (proposed)**: OpenUI is technically viable for the report view. It stays out of the dashboard until (a) a keyboard and screen-reader pass is done, (b) telemetry opt-out is set for every install, and (c) the owner approves adding the packages to the project.
+

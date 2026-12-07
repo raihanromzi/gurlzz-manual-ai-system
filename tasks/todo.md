@@ -122,7 +122,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [ ] Review synthetic analysis evidence, audience separation and reminder behavior.
 
 ## Task 17a: Prove OpenUI report compatibility
-- Status (2026-12-07, F-46): partly done. Package identified and statically reviewed (`@openuidev/svelte-lang` 0.4.2, MIT, depends on `@openuidev/lang-core` 0.4.1). Found a PostHog install telemetry ping that is on by default. Parse-level prototype done (F-50, `specs/001-implementation-decisions/openui-prototype/`). Not done: the Svelte renderer, accessibility and reduced-motion checks, and the browser network trace. Depends on 13.
+- Status (2026-12-07, F-46): partly done. Package identified and statically reviewed (`@openuidev/svelte-lang` 0.4.2, MIT, depends on `@openuidev/lang-core` 0.4.1). Found a PostHog install telemetry ping that is on by default. Parse-level prototype (F-50) and Svelte renderer prototype (F-52, `openui-prototype/svelte/`) done with synthetic data: browser network and console checked. Not done: keyboard and screen-reader pass, and the animated landing page. Depends on 13.
 - [ ] Prototype an accessible report component library and rendering path with synthetic content. Record the framework, package versions, and how Hermes-generated content reaches the renderer.
 - [ ] Trace network calls, provider routing, data sent to model tools, artifact storage, retention and deletion. Identify whether the path keeps to the approved vault and Hermes-only boundaries. Any hosted gateway or artifact service is not allowed for private data.
 - Verification: render a synthetic report with charts and evidence, exercise invalid output and reduced motion, and document an architecture decision before real data use.
