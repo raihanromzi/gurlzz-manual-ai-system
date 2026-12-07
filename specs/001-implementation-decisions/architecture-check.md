@@ -591,3 +591,13 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - Name checks: Q11 (who is Mira) answered with the synthetic facts (pharmacist in Bogor, shift at 7, Sheila on 7, rainy-day walks, marker SYN-T2-0001). Q12 (is Mira the assistant) answered no.
 - Not shown: the answers are one run each. Q5 and Q9 added food advice beyond the memory (label checks, street-food dishes), which is general knowledge, not recalled facts.
 - Cleanup: session `t2s1` deleted (202), then workspace `task2-rehearsal` (202). Polled: it is gone. Workspaces now: `hermes`, `hermes-dr-love`, `hermes-mr-analytics`.
+
+## F-81: OpenUI prototype network and data trace (Task 17a, static, 2026-12-07)
+- Method: built the prototype into a scratch folder (outside the repo) with telemetry off, then searched the bundle for URLs, `fetch`, `WebSocket`, beacons and storage. Read the telemetry source in `@openuidev/lang-core`.
+- Found one outbound destination: a PostHog analytics host, `dgoeivjus9jfp.cloudfront.net` (default `OPENUI_POSTHOG_HOST`), with a built-in project key. Sending is gated: it runs only when `OPENUI_RUNTIME_TELEMETRY_ENABLED` is truthy and neither `OPENUI_TELEMETRY_DISABLED` nor `DO_NOT_TRACK` is set. The bundle's send path returns early otherwise. The build command sets both disable flags, and the browser build passes no env, so nothing is sent by default. This is a design risk for real data: a future change that sets the enable flag would send runtime events to a third-party host. It must stay off, and the flag must not be set in any real run.
+- Other URLs in the bundle are library text (Svelte error docs, zod docs, JSON-schema ids, `example.com` in a docstring). None is a request target.
+- Storage: no `localStorage`, `indexedDB` or artifact store in the bundle. No artifact is saved, so there is no retention or deletion path to trace.
+- Hermes content path: not built. The prototype renders the hard-coded `cases` in `src/App.svelte` (`?case=` query). No Hermes output reaches it yet, so the "how Hermes content reaches the renderer" question stays open until a Hermes-to-renderer route exists.
+- Install path: separate from the bundle. `@openuidev/lang-core` sends an install ping from its postinstall unless the opt-out is set (F-46). The install in this session set both opt-outs, so none was sent this time.
+- Browser network check during render was recorded in F-52. This entry adds the static bundle trace; it does not replace a recorded session.
+- Not done: the VoiceOver pass from F-79, and a Hermes-to-renderer route (needed before the "how Hermes content reaches the renderer" question can close).
