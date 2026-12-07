@@ -458,3 +458,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Reminder settings**: `reminder-settings.json` is part of the `vault_chats` deletion target, next to the chat import index (`deletion/config.ts`, `DeletionPaths.reminderFile`). Test in `deletion/config.test.ts`.
 - **Withdrawn days**: `consent/withdrawal.ts` finds the latest stop that no later agree followed. The dashboard's diary statistics (`+page.server.ts` into `diaryMetrics`) skip diary days on or after that local day. The diary files are not changed. Tests in `consent/withdrawal.test.ts` (4).
 - **Not done**: the dashboard does not yet say that statistics are paused; no browser check (passkey needed).
+
+### F-58: Old Docker backend files removed (owner confirmed, 2026-12-07)
+- **Removed**: `backend/local/docker-compose.yml`, `fake-telegram/`, `mock-llm/`, `embedder/Dockerfile`, `hermes-honcho/Dockerfile`, `prove_route.py` (it ran inside the removed `api` container). Telegram is dropped (decision 7), so `fake-telegram` has no use.
+- **Kept**: `embedder/server.py` (started by `native/start.sh`), `hermes-honcho/fetch-plugin.sh` and its patch (used by the native setup, `native/README.md` step 6), `hermes/config.yaml`.
+- **Not changed**: `backend/local/logs/` (untracked local logs, not in git). Frontend Docker files (`frontend/Dockerfile`) stay: the dashboard image is still verified in CI.

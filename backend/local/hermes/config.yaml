@@ -12,8 +12,8 @@ model:
 platform_toolsets:
   api_server: []
 
-# Honcho memory plugin (pinned in hermes-honcho/Dockerfile). Its server is the local
-# Honcho API; HONCHO_BASE_URL in docker-compose.yml sets it, so no turn goes to api.honcho.dev.
+# Honcho memory plugin (pinned by hermes-honcho/fetch-plugin.sh). Its server is the local
+# Honcho API; the native start script sets HONCHO_BASE_URL, so no turn goes to api.honcho.dev.
 plugins:
   enabled:
   - honcho
