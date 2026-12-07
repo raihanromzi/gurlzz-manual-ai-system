@@ -81,6 +81,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 
 ## Task 13: Configure bounded Hermes personas
 - [ ] Configure dr. Love and Mr. Analytics with explicit scopes, vault-only tools, selected-line model context and untrusted-chat isolation.
+- Honcho workspaces (F-75): `hermes-dr-love` and `hermes-mr-analytics` created, each profile resolves to its own workspace on the local Honcho. The main `hermes` workspace is unchanged.
 - Live check (2026-12-07, F-69): one synthetic injection through the Hermes API was refused as data. The full fixture set and a persona request trace are still open.
 - Verification: use synthetic prompt-injection fixtures and request traces to verify allowed access, minimization and photo exclusion.
 - Depends on: 2, 4, 7. Likely files: Hermes config, persona files, tests. Scope: M.

@@ -557,3 +557,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - Problems found: the CLI one-shot path (`hermes -z`) refuses a scratch home with `profile_mismatch` when a gateway is running. Running the agent in-process avoids this. A first attempt failed with HTTP 401 because the test passed a placeholder key. Hermes reads the key from the profile `.env`.
 - Cleanup: the scratch profile copies (which held a copy of the key) were deleted.
 - Not done: the real vault has no chats, so the request used synthetic lines only. Real chat lines still wait for the privacy and security review.
+
+## F-75: Honcho workspaces for the two profiles (decision 5, suggested names, 2026-12-07)
+- Created workspaces `hermes-dr-love` and `hermes-mr-analytics` (HTTP 201). The main workspace `hermes` is unchanged. Before this, both profiles would have used `hermes` by default.
+- Wrote `honcho.json` in each profile home (outside the repo, mode 600). Each host block `hermes_<profile>` sets its workspace, the local base URL `http://127.0.0.1:8000`, and the local placeholder key the main stack uses. Without the base URL, the plugin would fall back to the cloud environment.
+- Checked by loading the plugin's config for each profile: `hermes_dr-love` resolves to `hermes-dr-love`, and `hermes_mr-analytics` to `hermes-mr-analytics`, both on `http://127.0.0.1:8000`.
+- Not done: no memory has been written to the new workspaces yet. Rebuild into them is Task 14 (owner decision).
