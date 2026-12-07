@@ -18,7 +18,7 @@ still the owner's to do. A row marked **Owner** is not something the build can c
 | 10 | Body size limit for real uploads | **Not set in any script** | Adapter default is 512 KB. Chat import needs `BODY_SIZE_LIMIT=5M`; photos need `BODY_SIZE_LIMIT=11M`. The native scripts do not start the dashboard | Set on the start command before any real upload; Task 20 adds it to the runbook |
 | 11 | Photos in the deletion scope | **Open decision** | F-33; photos are not in `DELETION_CATEGORIES` | **Owner**: add photos to full deletion, or keep them separate |
 | 12 | Backups | Not applicable | Decision 10: no backup; the owner accepts the loss risk | None |
-| 13 | Time Machine or other backups of the vault | **Not checked** | No evidence either way | **Owner**: say whether Time Machine (or similar) backs up `~/Documents/Hermes`; a deleted copy there is outside the app's reach |
+| 13 | Time Machine or other backups of the vault | **Owner answer 2026-12-07: no** (Time Machine does not back up the vault) | Owner decision (F-72). Deleted vault copies are not in Time Machine. Other backups not checked | None for Time Machine. Confirm no other backup tool covers `~/Documents/Hermes` |
 | 14 | Copies held by the model provider and by Telegram | Not deletable by the app | Telegram is not used now; provider copies cannot be deleted by us | **Owner**: state this in the consent wording (row 2) |
 
 ## Gate result

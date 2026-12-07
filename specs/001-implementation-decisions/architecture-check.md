@@ -534,3 +534,13 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 ## F-71: profile SOUL texts applied (owner approval, 2026-12-07)
 - Applied `soul-proposal.md` option 1 to `~/.hermes/profiles/dr-love/SOUL.md` and option 2 to `~/.hermes/profiles/mr-analytics/SOUL.md`. Base paragraph kept (decision 2 default). Previous files backed up to `~/hermes-native/backups/*.before-2026-12-07`. Mode 600.
 - Not checked yet: the recorded system prompt from a started profile (verification plan steps 2 to 4). Profiles are not started.
+
+## F-72: owner decisions batch and mock-endpoint trace (2026-12-07)
+- Decision 1: keep the 9router key for now; not rotated yet. The key shown in chat is still the live one.
+- Decision 4: Time Machine does not back up the vault (owner). Gate row 13 updated.
+- Decision 7: export reminders are dashboard only (owner). Task 17 uses the dashboard reminders already built.
+- Decision 8: privacy and security review started. Automated pass: tracked files have no secret-like patterns and no tracked secret or env files (`git grep`, names only). The full review is still the owner's.
+- Decision 2: mock-endpoint trace partly done. A scratch copy of the dr-love profile sent one streaming chat request to a local mock (not 9router), with model `Production Key/deepseek-v4-flash`. The persona context block was not confirmed in the message, because the CLI reported `profile_mismatch` when the scratch profile was run under the name dr-love. The plugin itself was confirmed earlier through the plugin manager (F-70). Re-run needed.
+- Decision 3: held. It waits for a clean decision 2 trace, which must show the context block.
+- Decision 5: pending. Suggested names: `hermes-dr-love` and `hermes-mr-analytics` (the main workspace stays `hermes`). Not created.
+- Decision 6: held for scope. The `hermes` workspace has 9,997 conclusions. A crude pattern (synthetic, ignore-all-rules, api says and similar) matched 98. Many others start with `hermes states` (2,982) or `api is` (505). Need the owner's rule before any deletion. Read-only; nothing deleted.
