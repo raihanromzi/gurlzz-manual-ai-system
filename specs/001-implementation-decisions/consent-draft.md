@@ -1,6 +1,6 @@
 # Consent for our chats (DRAFT, not agreed)
 
-> Status: draft for the owner's review, written 2026-12-06 for Task 7. It has not been shown to her and has no effect until she agrees to it. Open points are listed at the end.
+> Status: **approved by the owner; she said yes (2026-12-07). The text below is unchanged.** Written 2026-12-06 for Task 7. It takes effect only when the agreement is recorded in the dashboard (the consent state moves to active). Open points are listed at the end; points 1, 2 and 4 need a decision before real use.
 
 I'd like to keep the WhatsApp chats you choose to share with me, and have a private assistant on my Mac help me understand you better and reflect on our relationship. You can read every note the assistant writes about you.
 
@@ -31,7 +31,7 @@ Agreed by: ______________  Date: ____________
 ---
 
 ## Open points for the owner (before use)
-1. The provider's name and its retention terms (decision 9 still lists these as open).
-2. Whether she should agree again, since her earlier consent was for a cloud provider from the start.
+1. The provider's name and its retention terms (decision 9 still lists these as open). **Now more pressing:** the 9router default pick rotates, so the set of providers that may receive her lines is not fixed. The text needs the list of possible providers, or a rule for them, before real use.
+2. Whether she should agree again, since her earlier consent was for a cloud provider from the start. **Answered 2026-12-07:** she said yes to this text. Still to record: the agreement date and her name in the dashboard, not in this file.
 3. "No backups" is true only while decision 10 stands.
-4. Language: an Indonesian version may be needed.
+4. Language: an Indonesian version may be needed. (Still open.)
