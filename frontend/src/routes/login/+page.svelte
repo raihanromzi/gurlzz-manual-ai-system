@@ -64,7 +64,7 @@
 	}
 </script>
 
-<Card.Root class="w-full">
+<Card.Root class="mx-auto my-auto w-full max-w-md">
 	<Card.Header>
 		<Card.Title class="text-xl font-semibold">Sign in</Card.Title>
 		<Card.Description>Sign in with your username and password, or with a passkey.</Card.Description>

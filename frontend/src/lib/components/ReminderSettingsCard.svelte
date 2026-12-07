@@ -4,6 +4,8 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
 
 	let { enabled, anchor }: { enabled: boolean; anchor: string | null } = $props();
 	// The form starts from the saved values; later saves reload the page data.
@@ -35,11 +37,11 @@
 	<Card.Header>
 		<Card.Title>Chat export reminder</Card.Title>
 		<Card.Description>
-			Every 14 days, from the day you choose, the dashboard reminds you to export a chat by hand. It
-			is off until you turn it on, and it stops once you upload an export. It needs active consent.
+			Reminds you to export a chat by hand every 14 days, from the day you choose. Off until you
+			turn it on. It stops after you upload an export and needs active consent.
 		</Card.Description>
 	</Card.Header>
-	<Card.Content class="flex flex-col gap-3 text-sm">
+	<Card.Content class="flex flex-col gap-4 text-sm">
 		{#if error}
 			<Alert.Root variant="destructive"><Alert.Description>{error}</Alert.Description></Alert.Root>
 		{/if}
@@ -47,10 +49,10 @@
 			<input type="checkbox" bind:checked={draftEnabled} />
 			Remind me every 14 days
 		</label>
-		<label class="flex flex-col gap-1">
-			First export day
-			<input type="date" bind:value={draftAnchor} class="border px-2 py-1" />
-		</label>
+		<div class="flex flex-col gap-2">
+			<Label for="reminder-anchor">First export day</Label>
+			<Input id="reminder-anchor" type="date" bind:value={draftAnchor} />
+		</div>
 		<div>
 			<Button onclick={save} disabled={busy}>Save reminder settings</Button>
 		</div>

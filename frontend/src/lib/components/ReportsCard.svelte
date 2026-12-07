@@ -17,7 +17,8 @@
 		{#each reports as report (report.kind + report.period)}
 			<article class="flex flex-col gap-1">
 				<h3 class="text-sm font-semibold">{report.kind} · {report.period}</h3>
-				<pre class="text-sm whitespace-pre-wrap">{report.text}</pre>
+				<pre
+					class="max-h-96 overflow-auto border p-3 text-sm whitespace-pre-wrap">{report.text}</pre>
 			</article>
 		{:else}
 			<p class="text-sm text-muted-foreground">No reports yet.</p>

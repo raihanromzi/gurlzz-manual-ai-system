@@ -64,7 +64,7 @@
 	}
 </script>
 
-<Card.Root class="w-full">
+<Card.Root class="mx-auto my-auto w-full max-w-md">
 	<Card.Header>
 		<Card.Title class="text-xl font-semibold">Set up passkeys</Card.Title>
 		<Card.Description>

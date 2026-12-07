@@ -3,6 +3,8 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
 
 	let { photos }: { photos: PhotoMeta[] } = $props();
 
@@ -53,8 +55,8 @@
 	<Card.Header>
 		<Card.Title>Photo album</Card.Title>
 		<Card.Description>
-			JPEG or PNG, picked by hand, up to 10 MB. Location and camera details are removed before
-			saving. Photos stay in the vault and are never sent to a model or to Telegram.
+			JPEG or PNG, up to 10 MB. Location and camera details are removed before saving. Photos stay
+			in the vault and are never sent to a model.
 		</Card.Description>
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-4">
@@ -63,45 +65,53 @@
 				<Alert.Description>{error}</Alert.Description>
 			</Alert.Root>
 		{/if}
-		<div class="grid gap-2 sm:grid-cols-2">
-			<input
-				type="file"
-				accept="image/jpeg,image/png"
-				class="text-sm sm:col-span-2"
-				onchange={(e) => (file = e.currentTarget.files?.[0] ?? null)}
-			/>
-			<label class="flex flex-col gap-1 text-sm">
-				Date
-				<input type="date" bind:value={date} class="border px-2 py-1" />
-			</label>
-			<label class="flex flex-col gap-1 text-sm">
-				Place (optional)
-				<input type="text" maxlength="120" bind:value={location} class="border px-2 py-1" />
-			</label>
-			<label class="flex flex-col gap-1 text-sm sm:col-span-2">
-				Caption (optional)
-				<input type="text" maxlength="300" bind:value={caption} class="border px-2 py-1" />
-			</label>
-		</div>
-		<div>
-			<Button disabled={!file || busy} onclick={upload}>Add photo</Button>
+		<div class="grid gap-4 border-b pb-5 sm:grid-cols-2">
+			<div class="flex flex-col gap-2 sm:col-span-2">
+				<Label for="photo-file">Photo file</Label>
+				<input
+					id="photo-file"
+					type="file"
+					accept="image/jpeg,image/png"
+					class="text-sm"
+					onchange={(e) => (file = e.currentTarget.files?.[0] ?? null)}
+				/>
+			</div>
+			<div class="flex flex-col gap-2">
+				<Label for="photo-date">Date</Label>
+				<Input id="photo-date" type="date" bind:value={date} />
+			</div>
+			<div class="flex flex-col gap-2">
+				<Label for="photo-place">Place (optional)</Label>
+				<Input id="photo-place" type="text" maxlength={120} bind:value={location} />
+			</div>
+			<div class="flex flex-col gap-2 sm:col-span-2">
+				<Label for="photo-caption">Caption (optional)</Label>
+				<Input id="photo-caption" type="text" maxlength={300} bind:value={caption} />
+			</div>
+			<div class="sm:col-span-2">
+				<Button disabled={!file || busy} onclick={upload}>Add photo</Button>
+			</div>
 		</div>
 
-		{#each shown as photo (photo.id)}
-			<figure class="flex gap-3">
-				<img
-					src={`/api/photos/${photo.id}`}
-					alt={photo.caption || 'Photo'}
-					loading="lazy"
-					class="h-28 w-28 object-cover"
-				/>
-				<figcaption class="text-sm">
-					<p>{photo.date}{photo.location ? ` · ${photo.location}` : ''}</p>
-					{#if photo.caption}<p class="text-muted-foreground">{photo.caption}</p>{/if}
-				</figcaption>
-			</figure>
-		{:else}
-			<p class="text-sm text-muted-foreground">No photos yet.</p>
-		{/each}
+		<div class="grid gap-4 sm:grid-cols-3">
+			{#each shown as photo (photo.id)}
+				<figure class="flex flex-col gap-2">
+					<img
+						src={`/api/photos/${photo.id}`}
+						alt={photo.caption || 'Photo'}
+						loading="lazy"
+						class="aspect-square w-full object-cover"
+					/>
+					<figcaption class="text-sm">
+						<p class="font-mono text-xs">
+							{photo.date}{photo.location ? ` · ${photo.location}` : ''}
+						</p>
+						{#if photo.caption}<p class="text-muted-foreground">{photo.caption}</p>{/if}
+					</figcaption>
+				</figure>
+			{:else}
+				<p class="text-muted-foreground text-sm sm:col-span-3">No photos yet.</p>
+			{/each}
+		</div>
 	</Card.Content>
 </Card.Root>

@@ -657,3 +657,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Browser check (synthetic account, separate test instance on port 3100 with a scratch account database)**: wrong password gets 401; the right one signs in and lands on the dashboard; `/api/...` with no session gets 401; sign-up gets 403. The test instance also showed the default vault and passkey list, which is expected because it reads the same stores. It was stopped afterwards and left no data behind.
 - **Owner's dashboard**: restarted on the new code (`dashboard.sh stop`, then `start`). The owner's account does not exist yet, so the owner creates it once (runbook, dashboard login), then signs in with the password or a passkey.
 - **Still open**: the passkey ceremony is still the owner's to test. The Task 4 recovery test (removing one passkey) is still open.
+
+## F-87: dashboard redesign and copy pass (owner request 2026-12-07, unslop-ui with surface pass)
+- **What**: the dashboard page is now a wide layout (`max-w-7xl`, set in `routes/+layout.svelte`; login and setup keep a narrow card) with an overview row (consent, diary days, photos, reports), a main column (diary, metrics, photos, reports) and a side column (her data and delete, reminder settings, chat import, passkeys). Shared inputs use the shadcn `Input` and `Label`.
+- **Copy**: the fixture list on the page is removed (dev data, not owner-facing). Card descriptions are shortened. The photo card no longer says photos are never sent to Telegram; Telegram is dropped (decision 7).
+- **Unchanged**: all handlers, consent wording on the server, delete scope, the passkey and reminder logic.
+- **Checks**: `npm run lint`, `npm run check` (0 errors, 0 warnings), `npm test` (156 pass), `npm run build`. The dashboard was restarted on the new build and read in the browser (signed in as the synthetic test account). Write paths (stop, delete, diary save, import, photo upload) were not exercised on the owner's store; their route tests cover them.
+- **Svelte MCP**: not connected in this session, so the `svelte-autofixer` step could not run. Re-run it when the MCP is connected.
