@@ -8,7 +8,7 @@ still the owner's to do. A row marked **Owner** is not something the build can c
 |---|---|---|---|---|
 | 1 | FileVault on the Mac | Verified 2026-12-07 | `fdesetup status` returns "FileVault is On." | None unless it changes |
 | 2 | Consent wording agreed by her | **Not done** | `consent-draft.md` is still a draft | **Owner**: review the wording and agree or change it |
-| 3 | Provider retention and disclosure for the chat model (9router to a provider) | **Not decided** | No recorded decision in `decisions.md`; chat lines leave the Mac | **Owner**: confirm the provider's retention terms and what she is told |
+| 3 | Provider retention and disclosure for the chat model | **Not decided; reviewed 2026-12-07** | The route sends chat lines to a third-party relay (`api.kelontongai.id`), not to DeepSeek directly. Its terms were not found. DeepSeek's published terms give no retention period and state that API inputs may be used for training; no API opt-out is stated. See [provider-retention-review.md](provider-retention-review.md) | **Owner**: choose option A, B or C in the review |
 | 4 | Stop stops collection and blocks new import | Verified on synthetic data | F-27 to F-28; consent state tests | None |
 | 5 | Deletion removes every listed local copy | Verified on synthetic data | F-27, F-30; deletion tests; trash removal by tombstone; git check refuses chat files in vault history (decision 11) | None |
 | 6 | Honcho deletion works and is refused unless enabled | Verified on a throwaway workspace | F-29, F-30; live rehearsal `HONCHO_REHEARSAL=1` on `rehearsal-<time>`; the real `hermes` workspace was not touched | **Owner**: decide whether to enable `HONCHO_DELETE_ENABLED=1` for her real data (permanent) |

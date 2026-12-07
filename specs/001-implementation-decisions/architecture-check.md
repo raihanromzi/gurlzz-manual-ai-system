@@ -377,3 +377,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Live result** (`HONCHO_REBUILD=1 npx vitest run src/lib/server/memory/rebuild.live.test.ts`): two synthetic chats and one tombstoned chat in a temp vault. One session and two messages were written (`messages/list` total 2). The tombstoned chat was not sent. A second run wrote nothing. The real `hermes` workspace session count was unchanged. The throwaway workspace was deleted.
 - **Cleanup**: eight debugging workspaces named `rebuild-*` were deleted through the deletion adapter. `hermes` and `synthetic-memory-test` were left alone. `synthetic-memory-test` predates this work and is not part of this task; it is listed for the owner to decide.
 - **Not done**: a rebuild into her real workspace (owner decision), and whether the deriver builds conclusions from the rebuilt sessions (this calls the model, so it waits for the provider decision).
+
+### F-41: Provider retention review (real-data gate row 3, 2026-12-07)
+- **Finding**: the chat model route `Production Key/deepseek-v4-flash` sends her chat lines to the relay at `api.kelontongai.id`, not to DeepSeek directly (9router provider node, read from its database, secrets not copied). The relay's terms were not found.
+- **DeepSeek's published terms** (primary text): no fixed retention period; training on personal data is a stated purpose, with an opt-out for personal data only; the Open Platform terms allow training other models on Inputs and state no opt-out or retention period; storage in the People's Republic of China.
+- **Other**: 9router stores provider keys in clear text in its database (owner-only folder). The connection's default model name does not match the routed model; one test request with synthetic text should settle which model answers.
+- **Decision**: owner, with three options in `provider-retention-review.md`. No routing was changed.
