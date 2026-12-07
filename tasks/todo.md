@@ -59,9 +59,10 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: 3, 7, 8. Likely files: import service, dashboard form, tests. Scope: M.
 
 ## Task 10: Verify the real-data gate
-- [ ] Document provider retention and disclosure (the chat model reaches a provider through 9router), consent, FileVault, the deletion inventory, backup limits, and how unsupported deletion cases are resolved.
+- [x] Document provider retention and disclosure (the chat model reaches a provider through 9router), consent, FileVault, the deletion inventory, backup limits, and how unsupported deletion cases are resolved.
 - Verification: repeat the synthetic stop and deletion tests and the import tests; confirm no real export is accepted until the prerequisites are met.
 - Depends on: 2, 8, 9. Likely files: readiness checklist, operations notes. Scope: S. Backup limits are not applicable (decision 10).
+- Status (2026-12-07): gate document written at `specs/001-implementation-decisions/real-data-gate.md` (F-34). FileVault verified on (`fdesetup status`). Synthetic checks for stop, deletion, Honcho gate and import pass. Still owner-only: consent wording (row 2), provider retention decision (row 3), Honcho real deletion and echo conclusions (rows 6 and 7), dashboard browser sign-in (row 9), upload body limits (row 10), photo deletion scope (row 11), backup check (row 13). Real data is not accepted until those are closed.
 
 ### Checkpoint 3
 - [ ] Review the evidence and authorize real-data use only when the data gate is satisfied.

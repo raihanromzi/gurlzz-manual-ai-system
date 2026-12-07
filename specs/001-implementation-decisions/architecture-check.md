@@ -337,3 +337,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Serving**: the image response is `private, no-store` with `nosniff`. A bad id returns 404 before any path is built, since the id must match 64 hex characters.
 - **Gaps to decide**: (a) photos are not in the deletion categories (`DELETION_CATEGORIES`), so a full deletion leaves `vault/photos/` in place; this is an owner decision. (b) Photo uploads need the dashboard to run with `BODY_SIZE_LIMIT=11M`; without it the adapter refuses the request before the handler. The native scripts do not start the dashboard, so Task 20 must add the command.
 - **Checked**: 12 store and sanitizer tests and 5 route tests (session refusal, upload, served bytes without the secret, bad type, bad date, bad id, consent stop). `npm run verify` passes (100 passed, 1 skipped, 0 check errors or warnings). Not checked: the signed-in album in a browser (needs a passkey sign-in), and a real photo from her phone.
+
+### F-34: Real-data gate (Task 10, 2026-12-07)
+- **Built**: `specs/001-implementation-decisions/real-data-gate.md`, a table of each prerequisite with its status, evidence and the owner action. FileVault was checked with `fdesetup status` on this Mac: it is on.
+- **Result**: real data is not accepted. Open owner items: consent wording (her agreement), provider retention and disclosure, real Honcho deletion (permanent, off by default), echo conclusions in Honcho (F-20), photo deletion scope (F-33), upload body limits, a browser sign-in check, and whether Time Machine or another backup holds the vault.
+- **Checked**: the synthetic checks in the gate table are the same tests as `npm run verify` and the opt-in live rehearsal. Nothing real was loaded.
