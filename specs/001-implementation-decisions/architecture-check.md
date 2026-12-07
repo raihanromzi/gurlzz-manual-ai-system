@@ -463,3 +463,11 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Removed**: `backend/local/docker-compose.yml`, `fake-telegram/`, `mock-llm/`, `embedder/Dockerfile`, `hermes-honcho/Dockerfile`, `prove_route.py` (it ran inside the removed `api` container). Telegram is dropped (decision 7), so `fake-telegram` has no use.
 - **Kept**: `embedder/server.py` (started by `native/start.sh`), `hermes-honcho/fetch-plugin.sh` and its patch (used by the native setup, `native/README.md` step 6), `hermes/config.yaml`.
 - **Not changed**: `backend/local/logs/` (untracked local logs, not in git). Frontend Docker files (`frontend/Dockerfile`) stay: the dashboard image is still verified in CI.
+
+### F-59: Ten synthetic max-level allergy questions (Task 13 follow-up, 2026-12-07)
+- **Test**: ten questions about the synthetic peanut allergy, each sent to Honcho `POST /v3/workspaces/hermes/peers/api/chat` with `reasoning_level=max`. Synthetic facts only; the routes are 9router (localhost) and the provider relay.
+- **Result**: 10 of 10 called it an allergy (not a dislike), named peanuts and avoided satay and peanut sauce. F-22's dislike-label gap did not recur in these runs.
+- **Problems**: 5 of 10 answers said the memory search failed (`APIConnectionError`), so those answers came from the stored peer card only. Cause not found: the Honcho log and the model route need checking before any real use. Some answers also added unrequested medical advice, and one answer left internal notes ("skipped: ...") in the text.
+- **Not known from memory**: the allergy's severity, whether she carries epinephrine, and her emergency contacts. Ask her; do not infer them.
+- **Verdict**: passes the allergy wording for these ten; does not pass reliability (5 of 10 lost retrieval). The real-data gate stays closed until a rerun has no retrieval errors.
+- **Persona install (Task 13)**: not applied. Two `SOUL.md` files exist (`~/.hermes/SOUL.md` and `~/hermes-native/data/SOUL.md`); which one Hermes reads must be confirmed first. Details in `backend/local/personas/HERMES_INTEGRATION.md` (update 2026-12-07).

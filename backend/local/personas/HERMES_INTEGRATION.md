@@ -46,3 +46,19 @@ has not been changed either.
 
 This plan verifies what the request contains. It does not verify what the provider keeps; that stays
 in the real-data gate (row 3).
+
+## Update 2026-12-07 (read only; still not applied)
+
+- **Per-turn context is possible without a restart.** `agent/turn_context.py:1557` reads
+  `agent.ephemeral_system_prompt` on every API call and adds it after the cached prompt. So a block set
+  before each turn reaches the model, and it is not saved into history. Not yet tested: whether
+  setting that attribute from outside is supported in this Hermes version. A plugin hook is the other
+  route (`turn_context.py:1456`: plugin recall goes into the user message); not verified.
+- **Two SOUL.md files exist.** `~/.hermes/SOUL.md` (Oct 2026, the one this proposal named) and
+  `~/hermes-native/data/SOUL.md` (Dec 6). The native stack's data folder is the default `HERMES_HOME`
+  used by the dashboard (`defaultPaths()`), so the live file must be confirmed before any change. Not
+  resolved here.
+- **Persona drafts** (`personas/dr_love.md`, `personas/mr_analytics.md`) are marked "Not installed". The
+  owner approved them as drafted. Installing them needs the owner's go on the two-homes question above
+  and the per-turn route, so nothing was written to any SOUL.md.
+- **Status**: no patch, no SOUL.md change. The verification plan above still applies.
