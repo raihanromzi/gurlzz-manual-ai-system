@@ -50,7 +50,7 @@ Same structure, for `personas/mr_analytics.md`:
 
 1. **One home or two.** SOUL.md is one file per home. Either (a) two Hermes profiles, each with its own SOUL.md (the integration proposal's option), or (b) one persona in this home and the other as a separate profile later. Nothing is written until you choose.
 2. **Base text.** Keep the generic Hermes paragraph above the role (proposed), or replace it.
-3. **Per-turn chat context.** `personas/context.py` selects the chat lines, and it is not wired into Hermes yet (`HERMES_INTEGRATION.md`). A SOUL.md role does not select lines. Rules 1 to 4 rely on that builder and on the model following the text, so the Task 13 prompt-injection and request-trace checks must pass before real chats.
+3. **Per-turn chat context.** `personas/context.py` selects the chat lines, and it is wired into Hermes through the `pre_llm_call` plugin (F-70; `HERMES_INTEGRATION.md`). A SOUL.md role does not select lines. Rules 1 to 4 rely on that builder and on the model following the text, so the Task 13 prompt-injection and request-trace checks must pass before real chats.
 
 ## Verification plan before any write
 

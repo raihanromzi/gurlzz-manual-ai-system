@@ -117,5 +117,7 @@ row 13).
 - Egress: Hermes stack traffic should go only to 127.0.0.1 and, for chat lines, to 9router's provider.
   The egress check from section 2 lists listeners only; a live connection check is *not verified*.
 - Synthetic tests: `cd frontend && npm run verify`. Personas: `python3 -m unittest` in
-  `backend/local/personas/`. Live Honcho rehearsal (throwaway workspace only):
+  `backend/local/personas/`.
+- Persona jobs, one run (synthetic vault only; the runner refuses a path named `hermes-vault`):
+  `python3 run_live.py --vault DIR --env-file ~/hermes-native/secrets/ninerouter.env --day YYYY-MM-DD --month YYYY-MM --her NAME --owner NAME --consent active --report monthly:YYYY-MM`. Reports are written once per period, so build a period after it closes. Live Honcho rehearsal (throwaway workspace only):
   `HONCHO_REHEARSAL=1 npx vitest run src/lib/server/deletion/rehearsal.live.test.ts`.
