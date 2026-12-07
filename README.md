@@ -22,7 +22,8 @@ The repository currently holds the approved design and the implementation plan. 
 | Task 6: backup | Removed by the owner (decision 10): no separate backup; the data stays on this Mac. |
 | Task 7: consent | Design and state module done on synthetic data; consent wording is a draft not yet agreed by her. See [consent design](specs/001-implementation-decisions/consent-design.md) |
 | Task 8: stop and deletion | Done on synthetic data (F-28, F-29, F-30): dashboard stop and delete, Honcho workspace delete behind `HONCHO_DELETE_ENABLED=1`, vault trash by tombstone, git-history check, and a live rehearsal on a throwaway Honcho workspace. Open for Task 9: collection and import gates. The real-data Honcho run is the owner's. See [tasks/todo.md](tasks/todo.md) |
-| Tasks 9–20 | Not started; several need owner decisions (consent wording, provider retention). See [tasks/todo.md](tasks/todo.md) |
+| Task 9: chat import | Done on synthetic data (F-31): text-only WhatsApp import with raw retention and dedupe, behind the session and active consent. A real export is still an owner step. See [tasks/todo.md](tasks/todo.md) |
+| Tasks 10–20 | Not started; several need owner decisions (consent wording, provider retention). See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](frontend/DESIGN.md) |
 | CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |
 | Code, build, tests | Task 3 skeleton in `frontend/` (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` passes. Backend stack and native Mac scripts in `backend/`. See [AGENTS.md](AGENTS.md#commands-verified) |

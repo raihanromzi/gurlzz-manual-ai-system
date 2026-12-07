@@ -315,3 +315,12 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Open for Task 9**: collection is not yet gated by `assertCollectionAllowed`, and the import and restore check against tombstones is not yet wired. Neither can be tested until those paths exist.
 - **Checks**: 58 unit tests pass (plus the opt-in rehearsal). `npm run verify` passes.
 
+### F-31: Text chat import (Task 9, 2026-12-07)
+
+- **Built**: `frontend/src/lib/server/chats/parse.ts` (WhatsApp Android and iOS text exports; continuation lines; media marked, never stored; binary, non-UTF-8, empty, oversized (5 MB) and unparseable input refused), `import.ts` (consent gate, tombstone refusal, raw keep, normalized write, dedupe index), `POST /api/chats/import` (session, raw body, `content-length` pre-check), and a dashboard form (`ChatImport.svelte`).
+- **Order of writes** (safe to re-run): raw, then normalized (atomic rename), then the dedupe index. A run that stops after the normalized file is finished on the next run without writing messages twice.
+- **Paths**: file names are the upload's SHA-256, never the uploaded name. Test: a hostile message body with `../` and `<script>` is stored as text only.
+- **Deletion**: the dedupe index is in the `vault_chats` inventory, so a deletion clears it. Deleted raw uploads leave tombstones, so the same export is refused later.
+- **Body limit**: adapter-node defaults to 512 KB (`handler.js`: `BODY_SIZE_LIMIT`, default `512K`). A full export needs `BODY_SIZE_LIMIT=5M` on the dashboard start command.
+- **Checked**: 22 import and parser tests; `npm run verify` passes. Not checked: a real export from her phone (owner step), and the 5 MB limit on the live server (needs a sign-in).
+

@@ -4,6 +4,7 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
+	import ChatImport from '#lib/components/ChatImport.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -219,6 +220,8 @@
 		{/if}
 	</Card.Content>
 </Card.Root>
+
+<ChatImport />
 
 <Card.Root class="w-full">
 	<Card.Header>

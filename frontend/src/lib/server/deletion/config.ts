@@ -17,6 +17,8 @@ export type DeletionPaths = {
 	honchoWorkspace: string;
 	/** Honcho deletion is permanent, so it runs only when this is true (F-27, F-29). */
 	honchoEnabled: boolean;
+	/** Dedupe index of imported messages (ids only), kept outside the vault. */
+	chatIndexFile: string;
 };
 
 export function defaultPaths(env: NodeJS.ProcessEnv = process.env): DeletionPaths {
@@ -29,7 +31,8 @@ export function defaultPaths(env: NodeJS.ProcessEnv = process.env): DeletionPath
 			env.DASHBOARD_TOMBSTONE_FILE ?? join(hermesHome, 'data', 'deletion-tombstones.json'),
 		honchoUrl: env.HONCHO_URL ?? 'http://127.0.0.1:8000/v3',
 		honchoWorkspace: env.HONCHO_WORKSPACE ?? 'hermes',
-		honchoEnabled: env.HONCHO_DELETE_ENABLED === '1'
+		honchoEnabled: env.HONCHO_DELETE_ENABLED === '1',
+		chatIndexFile: join(hermesHome, 'data', 'chat-import-index.json')
 	};
 }
 
@@ -52,7 +55,8 @@ export function buildInventory(p: DeletionPaths = defaultPaths()): Inventory {
 				kind: 'dir',
 				label: 'vault chats (normalized)',
 				path: join(vaultDir, 'chats', 'normalized')
-			}
+			},
+			{ kind: 'files', label: 'chat import index', paths: [p.chatIndexFile] }
 		],
 		raw_exports: [{ kind: 'dir', label: 'raw exports', path: join(vaultDir, 'chats', 'raw') }],
 		analysis_reports: [{ kind: 'dir', label: 'analysis reports', path: join(vaultDir, 'reports') }],

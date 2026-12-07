@@ -8,7 +8,9 @@
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import { ConsentError, canCollect, transition } from '../consent/consent';
+import { ConsentError, assertCollectionAllowed, canCollect, transition } from '../consent/consent';
+
+export { assertCollectionAllowed };
 import type { ConsentState, DeletionCategory } from '../consent/consent';
 
 /** Thrown by an external adapter when a copy cannot be reached from this system. */
@@ -41,12 +43,6 @@ export type DeletionReport = {
 /** Stop blocks collection and analysis. It does not delete anything. */
 export function withdraw(state: ConsentState): ConsentState {
 	return transition(state, { type: 'stop' });
-}
-
-/** Guard for every collection or analysis path. */
-export function assertCollectionAllowed(state: ConsentState): void {
-	if (!canCollect(state))
-		throw new ConsentError('Collection is not allowed: consent is not active.');
 }
 
 export function contentHash(content: Buffer | string): string {

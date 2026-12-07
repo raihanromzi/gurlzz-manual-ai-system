@@ -53,8 +53,9 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: 2, 7. Likely files: deletion service, operations runbook, tests. Scope: M; split per storage subsystem if needed. Backups are not in the inventory (none exist, decision 10).
 
 ## Task 9: Import text chat exports
-- [ ] Add authenticated manual text-only upload with bounded validation, raw retention and deterministic deduplication before vault writes; handle repeated and partial imports safely.
+- [x] Add authenticated manual text-only upload with bounded validation, raw retention and deterministic deduplication before vault writes; handle repeated and partial imports safely.
 - Verification: fixture tests for the supported format, duplicates, malformed or media input, interrupted writes and path traversal; inspect the raw and normalized vault output.
+- Status (2026-12-07): done on synthetic data (F-31). Supports WhatsApp Android and iOS text exports; parser, import service, route `POST /api/chats/import` (session and active consent required, 5 MB cap), and a dashboard form. Raw kept at `chats/raw/<sha256>.txt`, messages at `chats/normalized/<sha256>.jsonl`, dedupe index outside the vault. Tests: 22 import and parser tests. Not yet checked: a real export from her phone (owner step). Uploads above 512 KB need `BODY_SIZE_LIMIT=5M` on the dashboard start command.
 - Depends on: 3, 7, 8. Likely files: import service, dashboard form, tests. Scope: M.
 
 ## Task 10: Verify the real-data gate

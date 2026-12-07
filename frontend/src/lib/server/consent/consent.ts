@@ -79,3 +79,9 @@ export function consentLogEntry(event: ConsentEvent, at: Date): ConsentLogEntry 
 	if (event.type === 'stop') return { ...base, event: 'stop' };
 	return { ...base, event: 'delete', scope: [...event.scope] };
 }
+
+/** Guard for every collection or analysis path. */
+export function assertCollectionAllowed(state: ConsentState): void {
+	if (!canCollect(state))
+		throw new ConsentError('Collection is not allowed: consent is not active.');
+}

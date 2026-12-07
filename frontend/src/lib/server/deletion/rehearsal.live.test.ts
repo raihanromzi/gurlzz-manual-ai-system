@@ -104,7 +104,8 @@ describe.skipIf(process.env.HONCHO_REHEARSAL !== '1')('Task 8 rehearsal on live 
 					tombstoneFile,
 					honchoUrl: HONCHO,
 					honchoWorkspace: ws,
-					honchoEnabled: true
+					honchoEnabled: true,
+					chatIndexFile: path.join(hermesHome, 'data', 'chat-index.json')
 				}),
 				tombstonePath: tombstoneFile,
 				now: new Date()
