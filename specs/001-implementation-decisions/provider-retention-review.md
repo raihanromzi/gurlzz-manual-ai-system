@@ -81,7 +81,7 @@ Total: 65 models. Groups: 2 routing combos, 50 under `Production Key`, 12 free-t
 
 **Decided (owner, 2026-12-07): the combo `se-mvp-saver` is allowed.** Its underlying providers still need identifying for the review.
 
-**Open:** `mmf/mimo-auto` (owner has not decided; its underlying provider is not identified yet).
+**Decided (owner, 2026-12-07): `mmf/mimo-auto` is excluded.** Her lines do not go to it.
 
 Routing combos: se-mvp-saver, gurlzz-ai-system
 
