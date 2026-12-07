@@ -4,7 +4,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { NotReachedError, readTombstones, type Inventory } from './deletion';
 import { deleteHonchoWorkspace } from './honcho';
-import { checkVaultHistory, removeTrashByTombstones } from './vault';
+import { rewriteVaultHistory, HISTORY_PATHS, removeTrashByTombstones } from './vault';
 
 const home = homedir();
 
@@ -87,8 +87,8 @@ export function buildInventory(p: DeletionPaths = defaultPaths()): Inventory {
 		vault_history: [
 			{
 				kind: 'external',
-				label: 'vault git history (chat paths)',
-				remove: () => checkVaultHistory(vaultDir)
+				label: 'vault git history (chats and reports)',
+				remove: () => rewriteVaultHistory(vaultDir, HISTORY_PATHS)
 			}
 		],
 		trash: [

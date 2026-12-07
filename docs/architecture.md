@@ -93,7 +93,7 @@ The Mac is the only host. The system runs only while the Mac is awake and the se
 - The monthly, quarterly and yearly reports analyze her chats and your diary. Dr. Love and Mr. Analytics write them together. They are auto-saved to the vault and published as an animated landing page.
 - The vault is the source of truth. If Honcho and the vault disagree, the vault wins. Honcho can be rebuilt from the vault at any time.
 - Chat lines and memory extraction are sent to the provider behind 9router (decision 9). Embeddings and the Postgres and Redis stores stay on the Mac.
-- Chat files (raw and normalized) are never committed to the vault's git history. Git ignores `chats/`, and a pre-commit hook refuses them (decision 11), so a deletion leaves nothing in git to rewrite.
+- Chat files (raw and normalized) are never committed to the vault's git history. Git ignores `chats/`, and a pre-commit hook refuses them (decision 11), so a deletion leaves nothing in git to rewrite. A full deletion still rewrites the history of `chats/` and `reports/` as a safety net (F-47).
 - The vault is one copy on the Mac. There is no second copy and no backup. The owner keeps the data on this Mac and accepts the loss risk (decision 10 in `specs/001-implementation-decisions/decisions.md`).
 
 ## Consent and data rules

@@ -84,8 +84,13 @@ Limits, stated in the consent wording and the gate:
 - Copies held by the model provider cannot be deleted by this system.
 - Echo conclusions in Honcho are a separate owner decision (F-20).
 
-Check after a deletion: `git -C ~/Documents/Hermes/hermes-vault log --all --name-only -- chats` must
-print nothing. The dashboard reports `CHATS_IN_HISTORY` if it does not.
+A full deletion rewrites the vault's git history for `chats/` and `reports/` (F-47): it removes those
+paths from every commit and drops the old objects, on a mirror clone, then moves the rewritten branches
+back. The vault's working tree is not changed. Check after a deletion:
+`git -C ~/Documents/Hermes/hermes-vault log --all --oneline -S '<a known phrase>'` must print nothing.
+A vault with a git remote is refused (`REMOTE_PRESENT`): the remote would keep the old history.
+Not covered yet: diary files (no deletion category covers them) and Time Machine backups, which keep
+old copies until they expire (owner item).
 
 ## 6. Restore
 
@@ -102,7 +107,7 @@ There is **no backup** (decision 10). The owner accepts the loss risk.
 *Not verified:* a restore on a second machine, and Time Machine coverage (open in the real-data gate,
 row 13).
 
-> **Rehearsal (F-46, synthetic, temp vault):** restoring a deleted diary day from git history works (`git show <rev>:diary/<day>.md`). But the text stays in every commit that held it, so a vault delete does not remove it from history. Do not treat deletion as complete until the owner decides how to rewrite history.
+> **Rehearsal (F-46, synthetic, temp vault):** restoring a deleted diary day from git history works (`git show <rev>:diary/<day>.md`). Since F-47, a full deletion rewrites the history of `chats/` and `reports/`. Diary history is not rewritten yet, so a restore of a diary day is still possible after a full delete.
 
 ## 7. Other checks
 
