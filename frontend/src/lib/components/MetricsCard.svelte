@@ -9,8 +9,7 @@
 	<Card.Header>
 		<Card.Title>Your diary metrics</Card.Title>
 		<Card.Description>
-			From your own diary only. Each number shows how many days it is based on. Missing days are not
-			counted as zero.
+			From your own diary only. Missing days are not counted as zero.
 		</Card.Description>
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-5 text-sm">

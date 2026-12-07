@@ -110,7 +110,9 @@
 					</figcaption>
 				</figure>
 			{:else}
-				<p class="text-muted-foreground text-sm sm:col-span-3">No photos yet.</p>
+				<p class="text-muted-foreground text-sm sm:col-span-3">
+					No photos yet. Add one above to see it here.
+				</p>
 			{/each}
 		</div>
 	</Card.Content>

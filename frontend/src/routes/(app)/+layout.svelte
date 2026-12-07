@@ -86,19 +86,19 @@
 
 {#snippet today()}
 	<section class="flex flex-col gap-2">
-		<p class="text-muted-foreground text-xs uppercase">Today</p>
+		<h2 class="text-sm font-medium">Today</h2>
 		<p class="font-mono text-lg">{diary?.date ?? '-'}</p>
 		<p class="text-sm">
 			Mood: {diary?.mood ?? 'not set'}
 		</p>
 		<p class="text-sm">Feelings: {diary?.feelings?.length ?? 0} selected</p>
-		<a href="#diary" class="text-foreground $1 font-medium underline underline-offset-4">
+		<a href="#diary" class="text-foreground text-sm font-medium underline underline-offset-4">
 			Open diary
 		</a>
 	</section>
 
 	<section class="border-border flex flex-col gap-2 border-t pt-6">
-		<p class="text-muted-foreground text-xs uppercase">Reminders</p>
+		<h2 class="text-sm font-medium">Reminders</h2>
 		{#if reminders.length}
 			<ul class="flex flex-col gap-2 text-sm">
 				{#each reminders as text (text)}
@@ -111,10 +111,10 @@
 	</section>
 
 	<section class="border-border flex flex-col gap-2 border-t pt-6">
-		<p class="text-muted-foreground text-xs uppercase">Latest report</p>
+		<h2 class="text-sm font-medium">Latest report</h2>
 		{#if latestReport}
 			<p class="text-sm">{latestReport.kind} · {latestReport.period}</p>
-			<a href="#reports" class="text-foreground $1 font-medium underline underline-offset-4">
+			<a href="#reports" class="text-foreground text-sm font-medium underline underline-offset-4">
 				Read report
 			</a>
 		{:else}
@@ -123,10 +123,10 @@
 	</section>
 
 	<section class="border-border flex flex-col gap-2 border-t pt-6">
-		<p class="text-muted-foreground text-xs uppercase">Passkeys</p>
+		<h2 class="text-sm font-medium">Passkeys</h2>
 		<p class="text-sm">{passkeyCount} registered</p>
-		<a href="#security" class="text-foreground $1 font-medium underline underline-offset-4">
-			Manage
+		<a href="#security" class="text-foreground text-sm font-medium underline underline-offset-4">
+			Manage passkeys
 		</a>
 	</section>
 {/snippet}

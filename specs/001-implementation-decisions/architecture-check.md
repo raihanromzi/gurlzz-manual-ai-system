@@ -706,3 +706,11 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Item 10, hard-coded colour**: the consent colour was already a token-based dot after F-94. Nothing hard-coded is left in the shell.
 - **Item 11, sidebar note**: "Synthetic data only." is removed from the sidebar footer. The overview intro still states it.
 - **Checks**: `npm run verify` passes (156 tests). The dashboard was restarted and checked in the browser as `dummy_review`: the breadcrumb follows the section, the sidebar note is gone, and the new copy renders.
+
+## F-96: unslop pass on the dashboard (owner request 2026-12-08)
+- **Verdict**: light. Only the tells listed below were changed; the rest was kept on purpose.
+- **Fixed**: the panel labels in the right panel (Today, Reminders, Latest report, Passkeys) are sentence-case headings, not uppercase eyebrows (U1). "Open" and "Manage" links name their destination: "Read report" and "Manage passkeys" (U22). The reports card no longer says "shown as plain text" (U5). The metrics card no longer explains how to read its numbers (U13). The empty photo album says what to do next (U4).
+- **Bug fixed**: the F-94 link swap had left a literal `$1` in four link classes. Those links are fixed.
+- **Kept on purpose**: uppercase sidebar group labels (navigation structure). KPI and metric captions in uppercase (labels for figures, not eyebrows). Sidebar icons, which sit beside matching labels in a navigation menu (U11 says delete; kept because they help scanning). Consent status dot (bound to real state, U10). The mood 1 to 5 buttons (controls, not numbering). The overview intro "Synthetic data only." (a real fact about the data). Her data text and the consent version (specific, not generic).
+- **Task, not edited (U23)**: the overview has four equal KPI cards. The screen exists to show mood, so the mood mean could take more weight and the other three less. This is a layout decision for the owner.
+- **Checks**: `npm run verify` passes (156 tests). The dashboard was restarted and checked in the browser as `dummy_review`: right panel headings, link names, and no `$1` classes remain.

@@ -246,9 +246,9 @@
 								<span>{report.kind} · <span class="font-mono">{report.period}</span></span>
 								<a
 									href="#reports"
-									class="text-foreground $1 font-medium underline underline-offset-4"
+									class="text-foreground text-xs font-medium underline underline-offset-4"
 								>
-									Open
+									Read report
 								</a>
 							</li>
 						{/each}
