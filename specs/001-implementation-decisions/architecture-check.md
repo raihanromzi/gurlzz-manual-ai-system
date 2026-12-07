@@ -684,3 +684,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **What**: the icon rail is removed, so the sidebar is the only desktop navigation. The sidebar keeps the Hermes wordmark. On phones the top bar stacks the breadcrumb above the section row, and each section link is 44px tall (`min-h-11`). The section row scrolls sideways; it has no fade, because DESIGN.md bans gradients.
 - **Supersedes**: the icon rail described in F-89 and the "Sections" landmark it added.
 - **Checks**: `npm run verify` passes (0 lint, type or build errors; 156 tests pass). The dashboard was restarted and checked in the browser with the test account `dummy_review`, at 1440px and 375px. The test account is kept, not deleted.
+
+## F-92: consent in the top bar, Today panel below xl (owner request 2026-12-08)
+- **What**: the consent state moved from the sidebar footer to the top bar, so it shows at every width. The Today panel (diary, reminders, latest report, passkeys) is one snippet. At `xl` and up it stays in the right panel. Below `xl` it renders as a bordered card at the top of the main column. The sidebar footer keeps only "Synthetic data only."
+- **Trade-off**: on a phone the Today card sits above the overview, so the overview starts lower on the page.
+- **Checks**: `npm run verify` passes (156 tests). The dashboard was restarted and checked in the browser as `dummy_review` at 375px and 1024px: no sideways scroll, the consent state is visible, and the Today card shows only below `xl`.

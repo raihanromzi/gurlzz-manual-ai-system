@@ -56,6 +56,47 @@
 	</svg>
 {/snippet}
 
+{#snippet today()}
+	<section class="flex flex-col gap-2">
+		<p class="text-muted-foreground text-xs uppercase">Today</p>
+		<p class="font-mono text-lg">{diary?.date ?? '-'}</p>
+		<p class="text-sm">
+			Mood: {diary?.mood ?? 'not set'}
+		</p>
+		<p class="text-sm">Feelings: {diary?.feelings?.length ?? 0} selected</p>
+		<a href="#diary" class="text-primary text-sm">Open diary</a>
+	</section>
+
+	<section class="border-border flex flex-col gap-2 border-t pt-6">
+		<p class="text-muted-foreground text-xs uppercase">Reminders</p>
+		{#if reminders.length}
+			<ul class="flex flex-col gap-2 text-sm">
+				{#each reminders as text (text)}
+					<li>{text}</li>
+				{/each}
+			</ul>
+		{:else}
+			<p class="text-muted-foreground text-sm">Nothing due.</p>
+		{/if}
+	</section>
+
+	<section class="border-border flex flex-col gap-2 border-t pt-6">
+		<p class="text-muted-foreground text-xs uppercase">Latest report</p>
+		{#if latestReport}
+			<p class="text-sm">{latestReport.kind} · {latestReport.period}</p>
+			<a href="#reports" class="text-primary text-sm">Read report</a>
+		{:else}
+			<p class="text-muted-foreground text-sm">No reports yet.</p>
+		{/if}
+	</section>
+
+	<section class="border-border flex flex-col gap-2 border-t pt-6">
+		<p class="text-muted-foreground text-xs uppercase">Passkeys</p>
+		<p class="text-sm">{passkeyCount} registered</p>
+		<a href="#security" class="text-primary text-sm">Manage</a>
+	</section>
+{/snippet}
+
 <div class="bg-background text-foreground flex min-h-screen">
 	<!-- Sidebar -->
 	<aside
@@ -87,15 +128,7 @@
 				</a>
 			{/each}
 		</nav>
-		<div class="border-border mt-auto space-y-1 border-t p-5 text-xs">
-			<p class="text-muted-foreground uppercase">Her consent</p>
-			<p
-				class={consent === 'active'
-					? 'font-mono text-[#0ecb81]'
-					: 'text-muted-foreground font-mono'}
-			>
-				{consent}
-			</p>
+		<div class="border-border mt-auto border-t p-5 text-xs">
 			<p class="text-muted-foreground pt-2">Synthetic data only.</p>
 		</div>
 	</aside>
@@ -105,9 +138,17 @@
 		<header
 			class="border-border bg-background sticky top-0 z-10 flex flex-col gap-2 border-b px-6 py-3 md:flex-row md:items-center md:justify-between md:gap-4"
 		>
-			<p class="text-sm">
-				<span class="text-muted-foreground">Hermes /</span> Dashboard
-			</p>
+			<div class="flex items-center justify-between gap-4 md:flex-1">
+				<p class="text-sm">
+					<span class="text-muted-foreground">Hermes /</span> Dashboard
+				</p>
+				<p class="font-mono text-xs">
+					<span class="text-muted-foreground">Consent </span>
+					<span class={consent === 'active' ? 'text-[#0ecb81]' : 'text-muted-foreground'}>
+						{consent}
+					</span>
+				</p>
+			</div>
 			<nav class="flex min-w-0 overflow-x-auto md:hidden" aria-label="Sections">
 				{#each sections as item (item.href)}
 					<a
@@ -122,6 +163,13 @@
 
 		<div class="flex min-w-0 flex-1">
 			<main class="flex min-w-0 flex-1 flex-col gap-10 p-6">
+				<!-- Today, shown in the main column below xl where the right panel is hidden -->
+				<section
+					class="border-border bg-card flex flex-col gap-6 border p-6 xl:hidden"
+					aria-label="Today"
+				>
+					{@render today()}
+				</section>
 				{@render children()}
 			</main>
 
@@ -130,44 +178,7 @@
 				class="border-border bg-card hidden w-72 shrink-0 flex-col gap-6 border-l p-6 xl:flex"
 				aria-label="Today"
 			>
-				<section class="flex flex-col gap-2">
-					<p class="text-muted-foreground text-xs uppercase">Today</p>
-					<p class="font-mono text-lg">{diary?.date ?? '-'}</p>
-					<p class="text-sm">
-						Mood: {diary?.mood ?? 'not set'}
-					</p>
-					<p class="text-sm">Feelings: {diary?.feelings?.length ?? 0} selected</p>
-					<a href="#diary" class="text-primary text-sm">Open diary</a>
-				</section>
-
-				<section class="border-border flex flex-col gap-2 border-t pt-6">
-					<p class="text-muted-foreground text-xs uppercase">Reminders</p>
-					{#if reminders.length}
-						<ul class="flex flex-col gap-2 text-sm">
-							{#each reminders as text (text)}
-								<li>{text}</li>
-							{/each}
-						</ul>
-					{:else}
-						<p class="text-muted-foreground text-sm">Nothing due.</p>
-					{/if}
-				</section>
-
-				<section class="border-border flex flex-col gap-2 border-t pt-6">
-					<p class="text-muted-foreground text-xs uppercase">Latest report</p>
-					{#if latestReport}
-						<p class="text-sm">{latestReport.kind} · {latestReport.period}</p>
-						<a href="#reports" class="text-primary text-sm">Read report</a>
-					{:else}
-						<p class="text-muted-foreground text-sm">No reports yet.</p>
-					{/if}
-				</section>
-
-				<section class="border-border flex flex-col gap-2 border-t pt-6">
-					<p class="text-muted-foreground text-xs uppercase">Passkeys</p>
-					<p class="text-sm">{passkeyCount} registered</p>
-					<a href="#security" class="text-primary text-sm">Manage</a>
-				</section>
+				{@render today()}
 			</aside>
 		</div>
 	</div>
