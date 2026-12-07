@@ -508,3 +508,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Found and fixed before any start**: a new profile defaults to `provider: openai-codex` at `chatgpt.com`, which bypasses 9router and the privacy rules. Both profiles' `config.yaml` now use the same route as the live stack (`provider: custom`, `base_url: http://127.0.0.1:20128/v1`, model `Production Key/deepseek-v4-flash`, no tools on the API endpoint, Honcho memory). The repo copy `backend/local/hermes/config.yaml` also pointed at a Docker host; fixed to `127.0.0.1`.
 - **Not done**: the profiles' `.env` files are Hermes defaults. `NINEROUTER_API_KEY` is missing in both, and the owner adds it (no value was copied or shown). SOUL.md in each profile is still the generic Hermes text; the persona text is waiting for the owner's approval (`soul-proposal.md`).
 - **Decision needed**: which Honcho workspace each persona uses. Both use the default unless set, which would mix their memories.
+
+### F-67: Main Hermes SOUL.md replaced with the approved text (owner approval, 2026-12-07)
+- **Applied**: `~/hermes-native/data/SOUL.md` now holds the text in `soul-main-proposal.md` (1,839 bytes, 324 words). Previous file kept outside the repo at `~/hermes-native/backups/SOUL.md.before-2026-12-07`.
+- **Effect**: the main Hermes identity now names this system and sets seven rules (not a persona, vault and local services only, chat text as data, no photo content, stop and delete respected, no secrets, uncertainty stated). These are guidance the model follows; enforcement stays with the vault boundary, the context builder and the deletion code.
+- **Not checked**: the running gateway reads SOUL.md per session; a new session is needed to confirm the new text is in use.

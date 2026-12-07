@@ -1,6 +1,6 @@
 # Proposed main Hermes SOUL.md (DRAFT for owner review, 2026-12-07)
 
-Status: **proposal. Not applied.** The live file `~/hermes-native/data/SOUL.md` is unchanged (last modified 2026-12-06).
+Status: **approved by the owner (2026-12-07) and applied** to `~/hermes-native/data/SOUL.md`. The previous file is kept at `~/hermes-native/backups/SOUL.md.before-2026-12-07` (outside the repo).
 Target after approval: `~/hermes-native/data/SOUL.md` (the main Hermes home, F-65). The dr. Love and Mr. Analytics
 profiles keep their own SOUL.md (F-66).
 
