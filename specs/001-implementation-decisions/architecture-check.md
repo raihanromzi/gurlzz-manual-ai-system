@@ -689,3 +689,7 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **What**: the consent state moved from the sidebar footer to the top bar, so it shows at every width. The Today panel (diary, reminders, latest report, passkeys) is one snippet. At `xl` and up it stays in the right panel. Below `xl` it renders as a bordered card at the top of the main column. The sidebar footer keeps only "Synthetic data only."
 - **Trade-off**: on a phone the Today card sits above the overview, so the overview starts lower on the page.
 - **Checks**: `npm run verify` passes (156 tests). The dashboard was restarted and checked in the browser as `dummy_review` at 375px and 1024px: no sideways scroll, the consent state is visible, and the Today card shows only below `xl`.
+
+## F-93: current section marked, yellow wordmark (owner request 2026-12-08)
+- **What**: the section in view is marked in the sidebar and the phone row (`aria-current="location"`, `bg-accent text-foreground`). An IntersectionObserver in the layout tracks the seven section anchors. The sidebar wordmark "Hermes" is set in `text-primary`, the wordmark colour in DESIGN.md.
+- **Checks**: `npm run verify` passes (156 tests). The dashboard was restarted and checked in the browser as `dummy_review`: "Overview" is marked at the top of the page, "Her data" after scrolling to it, and the wordmark computes to #FCD535.

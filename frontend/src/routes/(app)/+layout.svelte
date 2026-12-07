@@ -1,6 +1,28 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	let { children } = $props();
+
+	let current = $state('overview');
+	const isCurrent = (href: string) => current === href.slice(1);
+	const tone = (href: string) =>
+		isCurrent(href) ? 'bg-accent text-foreground' : 'text-muted-foreground';
+
+	onMount(() => {
+		const hash = location.hash.slice(1);
+		if (hash) current = hash;
+		const targets = sections
+			.map((s) => document.getElementById(s.href.slice(1)))
+			.filter((el): el is HTMLElement => el !== null);
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) if (entry.isIntersecting) current = entry.target.id;
+			},
+			{ rootMargin: '-20% 0px -70% 0px' }
+		);
+		targets.forEach((el) => observer.observe(el));
+		return () => observer.disconnect();
+	});
 
 	type Item = { href: string; label: string; icon: string };
 
@@ -103,7 +125,7 @@
 		class="border-border bg-card sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r md:flex"
 	>
 		<div class="border-border border-b px-5 py-4">
-			<p class="text-lg font-semibold">Hermes</p>
+			<p class="text-primary text-lg font-semibold">Hermes</p>
 			<p class="text-muted-foreground text-xs">Private dashboard</p>
 		</div>
 		<nav class="flex flex-col gap-1 p-3" aria-label="Workspace">
@@ -111,7 +133,8 @@
 			{#each sections.slice(0, 5) as item (item.href)}
 				<a
 					href={item.href}
-					class="text-muted-foreground hover:bg-accent hover:text-foreground flex items-center gap-3 px-3 py-2 text-sm"
+					aria-current={isCurrent(item.href) ? 'location' : undefined}
+					class={`flex items-center gap-3 px-3 py-2 text-sm hover:bg-accent hover:text-foreground ${tone(item.href)}`}
 				>
 					{@render icon(item.icon)}
 					{item.label}
@@ -121,7 +144,8 @@
 			{#each sections.slice(5) as item (item.href)}
 				<a
 					href={item.href}
-					class="text-muted-foreground hover:bg-accent hover:text-foreground flex items-center gap-3 px-3 py-2 text-sm"
+					aria-current={isCurrent(item.href) ? 'location' : undefined}
+					class={`flex items-center gap-3 px-3 py-2 text-sm hover:bg-accent hover:text-foreground ${tone(item.href)}`}
 				>
 					{@render icon(item.icon)}
 					{item.label}
@@ -153,7 +177,8 @@
 				{#each sections as item (item.href)}
 					<a
 						href={item.href}
-						class="text-muted-foreground inline-flex min-h-11 items-center px-3 text-sm whitespace-nowrap"
+						aria-current={isCurrent(item.href) ? 'location' : undefined}
+						class={`inline-flex min-h-11 items-center px-3 text-sm whitespace-nowrap ${tone(item.href)}`}
 					>
 						{item.label}
 					</a>
