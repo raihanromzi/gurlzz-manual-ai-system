@@ -38,6 +38,10 @@
 		{ href: '#security', label: 'Security', icon: 'key' }
 	];
 
+	const currentLabel = $derived(
+		sections.find((s) => s.href.slice(1) === current)?.label ?? 'Overview'
+	);
+
 	const consent = $derived(page.data.consent?.state ?? 'unknown');
 	const diary = $derived(page.data.diary);
 	const reminders: string[] = $derived(page.data.reminders ?? []);
@@ -114,7 +118,7 @@
 				Read report
 			</a>
 		{:else}
-			<p class="text-muted-foreground text-sm">No reports yet.</p>
+			<p class="text-muted-foreground text-sm">The first report appears after its period ends.</p>
 		{/if}
 	</section>
 
@@ -168,9 +172,6 @@
 				</a>
 			{/each}
 		</nav>
-		<div class="border-border mt-auto border-t p-5 text-xs">
-			<p class="text-muted-foreground pt-2">Synthetic data only.</p>
-		</div>
 	</aside>
 
 	<div class="flex min-w-0 flex-1 flex-col">
@@ -180,7 +181,8 @@
 		>
 			<div class="flex items-center justify-between gap-4 md:flex-1">
 				<p class="text-sm">
-					<span class="text-muted-foreground">Hermes /</span> Dashboard
+					<span class="text-muted-foreground">Hermes /</span>
+					{currentLabel}
 				</p>
 				<p class="font-mono text-xs">
 					<span class="text-muted-foreground">Consent </span>

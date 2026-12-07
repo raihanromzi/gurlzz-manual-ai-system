@@ -21,7 +21,7 @@
 				<div>
 					<dt class="text-muted-foreground text-xs uppercase">Mood mean</dt>
 					<dd class="font-mono text-lg font-semibold">
-						{metrics.meanMood === null ? 'Not shown' : `${metrics.meanMood} of 5`}
+						{metrics.meanMood === null ? '–' : `${metrics.meanMood} of 5`}
 					</dd>
 					{#if metrics.meanMood === null}
 						<dd class="text-muted-foreground text-xs">Too few scored days</dd>

@@ -174,8 +174,10 @@
 		{@render kpi('Diary days', data.metrics.entries, 'Days with an entry')}
 		{@render kpi(
 			'Mood mean',
-			data.metrics.meanMood === null ? 'Not shown' : `${data.metrics.meanMood} / 5`,
-			`${data.metrics.moodDays} scored days`
+			data.metrics.meanMood === null ? '–' : `${data.metrics.meanMood} / 5`,
+			data.metrics.meanMood === null
+				? 'Too few scored days'
+				: `${data.metrics.moodDays} ${data.metrics.moodDays === 1 ? 'scored day' : 'scored days'}`
 		)}
 		{@render kpi('Photos', data.photos.length, 'Saved in the vault')}
 		{@render kpi('Reports', data.reports.length, 'Monthly, quarterly, yearly')}
@@ -226,7 +228,7 @@
 						{/each}
 					</svg>
 				{:else}
-					<p class="text-muted-foreground text-sm">No scored weeks yet.</p>
+					<p class="text-muted-foreground text-sm">Log a mood in the diary to see weeks here.</p>
 				{/if}
 			</Card.Content>
 		</Card.Root>
@@ -252,7 +254,9 @@
 						{/each}
 					</ul>
 				{:else}
-					<p class="text-muted-foreground text-sm">No reports yet.</p>
+					<p class="text-muted-foreground text-sm">
+						The first report appears after its period ends.
+					</p>
 				{/if}
 			</Card.Content>
 		</Card.Root>

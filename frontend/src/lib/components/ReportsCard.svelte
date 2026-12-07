@@ -21,7 +21,7 @@
 					class="max-h-96 overflow-auto border p-3 text-sm whitespace-pre-wrap">{report.text}</pre>
 			</article>
 		{:else}
-			<p class="text-sm text-muted-foreground">No reports yet.</p>
+			<p class="text-sm text-muted-foreground">The first report appears after its period ends.</p>
 		{/each}
 	</Card.Content>
 </Card.Root>

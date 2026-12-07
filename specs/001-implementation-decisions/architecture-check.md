@@ -699,3 +699,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Deviations**: the remote registry install from the DESIGN.md text (`@shadcnblocks/theme/supabase`) was not run. `muted-foreground` is `#5c5c5c` instead of `#1f1f1f`, so muted labels stay distinct. Mint is not used for text (about 1.6:1 contrast). These are listed in DESIGN.md under Project adjustments.
 - **Supersedes**: the Binance tokens and 0px corners in F-87 to F-93.
 - **Checks**: `npm run verify` passes (0 lint, type or build errors; 156 tests pass). The dashboard was restarted and checked in the browser as `dummy_review` in light mode at 1440px and 375px, and with the `dark` class. No horizontal scroll at 375px. The Svelte MCP is not connected, so `svelte-autofixer` has not run.
+
+## F-95: copy and shell fixes from the UI review (owner request 2026-12-08)
+- **Item 8, copy**: "1 scored day" is singular now. When the mood mean is unknown the value is "–" with the hint "Too few scored days", not the wrapping "Not shown". Empty states give a next step: "Log a mood in the diary to see weeks here." for the mood chart, and "The first report appears after its period ends." for the reports panel, the right panel and the reports card.
+- **Item 9, breadcrumb**: it shows the section in view ("Hermes / Her data") instead of always "Hermes / Dashboard".
+- **Item 10, hard-coded colour**: the consent colour was already a token-based dot after F-94. Nothing hard-coded is left in the shell.
+- **Item 11, sidebar note**: "Synthetic data only." is removed from the sidebar footer. The overview intro still states it.
+- **Checks**: `npm run verify` passes (156 tests). The dashboard was restarted and checked in the browser as `dummy_review`: the breadcrumb follows the section, the sidebar note is gone, and the new copy renders.
