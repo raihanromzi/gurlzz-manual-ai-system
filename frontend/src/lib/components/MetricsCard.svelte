@@ -41,22 +41,6 @@
 				</div>
 			</dl>
 
-			<div class="border-t pt-4">
-				<p class="text-muted-foreground mb-2 text-xs uppercase">By week</p>
-				<ul class="divide-y">
-					{#each metrics.weekly as week (week.week)}
-						<li class="flex flex-wrap justify-between gap-2 py-2">
-							<span class="font-mono">{week.week}</span>
-							<span class="text-muted-foreground">
-								{week.entries} entries, {week.moodDays} scored,
-								{week.meanMood === null ? 'no mean' : `mean ${week.meanMood}`}, confidence
-								{week.confidence}
-							</span>
-						</li>
-					{/each}
-				</ul>
-			</div>
-
 			{#if metrics.feelings.length}
 				<p>
 					<span class="text-muted-foreground">Feelings:</span>

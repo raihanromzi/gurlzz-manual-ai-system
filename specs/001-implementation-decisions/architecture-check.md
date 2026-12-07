@@ -669,3 +669,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **What**: the dashboard moved to the `(app)` route group (URL unchanged). It has a sidebar with section links, a top bar showing the consent state, and sections for overview, diary, chats, photos, reports, her data, and security. Login and setup are centred cards on their own wrapper. The root layout is plain.
 - **Why**: the owner found the single long column dated. Sections use anchors, with no duplicate section headings.
 - **Checks**: `npm run verify` passes (0 lint, check or test errors; 156 tests pass). The dashboard was restarted; the login page was checked in the browser. The dashboard body needs a sign-in, so its layout was not checked in the browser this time.
+
+## F-89: dashboard structure follows the owner's reference (owner request 2026-12-07)
+- **What**: the layout now has an icon rail, a labelled sidebar (Workspace and Settings groups, consent state in the footer), a top bar with breadcrumb, a main column, and a right panel (today's diary, reminders, latest report, passkey count). The overview shows four figures, a mood-by-week bar chart, and the sections below. Mood-by-week moved out of the metrics card, so the week is shown once.
+- **Scope**: the structure is copied from the owner's reference screenshot. The reference's brand name, logo, copy and sample data are not used. Colours and type follow DESIGN.md (Binance tokens, 0px corners).
+- **Checks**: `npm run verify` passes (156 tests). The dashboard was restarted. The dashboard body needs a sign-in, so it was not checked in the browser.

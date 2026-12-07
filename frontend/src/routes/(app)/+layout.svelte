@@ -2,68 +2,192 @@
 	import { page } from '$app/state';
 	let { children } = $props();
 
-	const sections = [
-		{ href: '#overview', label: 'Overview' },
-		{ href: '#diary', label: 'Diary' },
-		{ href: '#chats', label: 'Chats' },
-		{ href: '#photos', label: 'Photos' },
-		{ href: '#reports', label: 'Reports' },
-		{ href: '#her-data', label: 'Her data' },
-		{ href: '#security', label: 'Security' }
+	type Item = { href: string; label: string; icon: string };
+
+	const sections: Item[] = [
+		{ href: '#overview', label: 'Overview', icon: 'grid' },
+		{ href: '#diary', label: 'Diary', icon: 'book' },
+		{ href: '#chats', label: 'Chats', icon: 'chat' },
+		{ href: '#photos', label: 'Photos', icon: 'image' },
+		{ href: '#reports', label: 'Reports', icon: 'file' },
+		{ href: '#her-data', label: 'Her data', icon: 'shield' },
+		{ href: '#security', label: 'Security', icon: 'key' }
 	];
 
 	const consent = $derived(page.data.consent?.state ?? 'unknown');
+	const diary = $derived(page.data.diary);
+	const reminders: string[] = $derived(page.data.reminders ?? []);
+	const latestReport = $derived(page.data.reports?.[0]);
+	const passkeyCount = $derived(page.data.passkeys?.length ?? 0);
 </script>
 
-<div class="flex min-h-screen bg-background">
+{#snippet icon(name: string)}
+	<svg
+		viewBox="0 0 24 24"
+		class="size-4 shrink-0"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2"
+		stroke-linecap="square"
+		aria-hidden="true"
+	>
+		{#if name === 'grid'}
+			<rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect
+				x="14"
+				y="14"
+				width="7"
+				height="7"
+			/><rect x="3" y="14" width="7" height="7" />
+		{:else if name === 'book'}
+			<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z" />
+		{:else if name === 'chat'}
+			<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+		{:else if name === 'image'}
+			<rect x="3" y="3" width="18" height="18" /><circle cx="9" cy="9" r="2" /><path
+				d="m21 15-5-5L5 21"
+			/>
+		{:else if name === 'file'}
+			<path d="M14 2H6v20h12V6z" /><path d="M14 2v4h4" />
+		{:else if name === 'shield'}
+			<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+		{:else}
+			<circle cx="7.5" cy="15.5" r="3.5" /><path d="M10 13l10-10M17 6l3 3" />
+		{/if}
+	</svg>
+{/snippet}
+
+<div class="bg-background text-foreground flex min-h-screen">
+	<!-- Icon rail -->
+	<nav
+		class="border-border bg-card sticky top-0 hidden h-screen w-14 shrink-0 flex-col items-center gap-2 border-r py-4 lg:flex"
+		aria-label="Sections"
+	>
+		<div
+			class="bg-primary text-primary-foreground mb-2 flex size-9 items-center justify-center font-bold"
+		>
+			H
+		</div>
+		{#each sections as item (item.href)}
+			<a
+				href={item.href}
+				title={item.label}
+				aria-label={item.label}
+				class="text-muted-foreground hover:bg-accent hover:text-foreground flex size-9 items-center justify-center"
+			>
+				{@render icon(item.icon)}
+			</a>
+		{/each}
+	</nav>
+
+	<!-- Sidebar -->
 	<aside
 		class="border-border bg-card sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r md:flex"
 	>
 		<div class="border-border border-b px-5 py-4">
-			<p class="text-primary text-lg font-semibold">Hermes</p>
+			<p class="text-lg font-semibold">Hermes</p>
 			<p class="text-muted-foreground text-xs">Private dashboard</p>
 		</div>
-		<nav class="flex flex-col gap-1 p-3" aria-label="Sections">
-			{#each sections as item (item.href)}
+		<nav class="flex flex-col gap-1 p-3" aria-label="Workspace">
+			<p class="text-muted-foreground px-3 pt-2 pb-1 text-xs uppercase">Workspace</p>
+			{#each sections.slice(0, 5) as item (item.href)}
 				<a
 					href={item.href}
-					class="text-muted-foreground hover:bg-accent hover:text-foreground px-3 py-2 text-sm"
+					class="text-muted-foreground hover:bg-accent hover:text-foreground flex items-center gap-3 px-3 py-2 text-sm"
 				>
+					{@render icon(item.icon)}
+					{item.label}
+				</a>
+			{/each}
+			<p class="text-muted-foreground px-3 pt-4 pb-1 text-xs uppercase">Settings</p>
+			{#each sections.slice(5) as item (item.href)}
+				<a
+					href={item.href}
+					class="text-muted-foreground hover:bg-accent hover:text-foreground flex items-center gap-3 px-3 py-2 text-sm"
+				>
+					{@render icon(item.icon)}
 					{item.label}
 				</a>
 			{/each}
 		</nav>
-		<p class="text-muted-foreground mt-auto border-t border-border p-5 text-xs">
-			Synthetic data only.
-		</p>
+		<div class="border-border mt-auto space-y-1 border-t p-5 text-xs">
+			<p class="text-muted-foreground uppercase">Her consent</p>
+			<p
+				class={consent === 'active'
+					? 'font-mono text-[#0ecb81]'
+					: 'text-muted-foreground font-mono'}
+			>
+				{consent}
+			</p>
+			<p class="text-muted-foreground pt-2">Synthetic data only.</p>
+		</div>
 	</aside>
 
 	<div class="flex min-w-0 flex-1 flex-col">
-		<header class="border-border bg-background sticky top-0 z-10 border-b">
-			<div class="flex items-center justify-between gap-4 px-6 py-3">
-				<nav class="flex gap-1 overflow-x-auto md:hidden" aria-label="Sections">
-					{#each sections as item (item.href)}
-						<a href={item.href} class="text-muted-foreground px-2 py-1 text-sm whitespace-nowrap">
-							{item.label}
-						</a>
-					{/each}
-				</nav>
-				<p class="text-muted-foreground hidden text-sm md:block">Dashboard</p>
-				<p class="flex items-center gap-2 text-xs uppercase">
-					<span class="text-muted-foreground">Her consent</span>
-					<span
-						class={consent === 'active'
-							? 'text-[#0ecb81] font-semibold'
-							: 'text-muted-foreground font-semibold'}
-					>
-						{consent}
-					</span>
-				</p>
-			</div>
+		<!-- Top bar -->
+		<header
+			class="border-border bg-background sticky top-0 z-10 flex items-center justify-between gap-4 border-b px-6 py-3"
+		>
+			<p class="text-sm">
+				<span class="text-muted-foreground">Hermes /</span> Dashboard
+			</p>
+			<nav class="flex gap-1 overflow-x-auto md:hidden" aria-label="Sections">
+				{#each sections as item (item.href)}
+					<a href={item.href} class="text-muted-foreground px-2 py-1 text-sm whitespace-nowrap">
+						{item.label}
+					</a>
+				{/each}
+			</nav>
 		</header>
 
-		<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 p-6">
-			{@render children()}
+		<div class="flex min-w-0 flex-1">
+			<main class="flex min-w-0 flex-1 flex-col gap-10 p-6">
+				{@render children()}
+			</main>
+
+			<!-- Right panel -->
+			<aside
+				class="border-border bg-card hidden w-72 shrink-0 flex-col gap-6 border-l p-6 xl:flex"
+				aria-label="Today"
+			>
+				<section class="flex flex-col gap-2">
+					<p class="text-muted-foreground text-xs uppercase">Today</p>
+					<p class="font-mono text-lg">{diary?.date ?? '-'}</p>
+					<p class="text-sm">
+						Mood: {diary?.mood ?? 'not set'}
+					</p>
+					<p class="text-sm">Feelings: {diary?.feelings?.length ?? 0} selected</p>
+					<a href="#diary" class="text-primary text-sm">Open diary</a>
+				</section>
+
+				<section class="border-border flex flex-col gap-2 border-t pt-6">
+					<p class="text-muted-foreground text-xs uppercase">Reminders</p>
+					{#if reminders.length}
+						<ul class="flex flex-col gap-2 text-sm">
+							{#each reminders as text (text)}
+								<li>{text}</li>
+							{/each}
+						</ul>
+					{:else}
+						<p class="text-muted-foreground text-sm">Nothing due.</p>
+					{/if}
+				</section>
+
+				<section class="border-border flex flex-col gap-2 border-t pt-6">
+					<p class="text-muted-foreground text-xs uppercase">Latest report</p>
+					{#if latestReport}
+						<p class="text-sm">{latestReport.kind} · {latestReport.period}</p>
+						<a href="#reports" class="text-primary text-sm">Read report</a>
+					{:else}
+						<p class="text-muted-foreground text-sm">No reports yet.</p>
+					{/if}
+				</section>
+
+				<section class="border-border flex flex-col gap-2 border-t pt-6">
+					<p class="text-muted-foreground text-xs uppercase">Passkeys</p>
+					<p class="text-sm">{passkeyCount} registered</p>
+					<a href="#security" class="text-primary text-sm">Manage</a>
+				</section>
+			</aside>
 		</div>
 	</div>
 </div>

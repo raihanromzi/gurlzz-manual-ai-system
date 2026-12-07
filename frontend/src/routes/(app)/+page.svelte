@@ -145,12 +145,14 @@
 	</div>
 {/snippet}
 
-<section id="overview" class="scroll-mt-20 flex flex-col gap-4">
-	<div>
-		<h1 class="text-2xl font-semibold">Overview</h1>
-		<p class="text-muted-foreground text-sm">
-			Synthetic data only. Real chat exports, diary entries and photos are not accepted yet.
-		</p>
+<section id="overview" class="scroll-mt-20 flex flex-col gap-6">
+	<div class="flex flex-wrap items-end justify-between gap-2">
+		<div>
+			<h1 class="text-2xl font-semibold">Overview</h1>
+			<p class="text-muted-foreground text-sm">
+				Synthetic data only. Real chat exports, diary entries and photos are not accepted yet.
+			</p>
+		</div>
 	</div>
 
 	{#if data.reminders.length}
@@ -158,16 +160,49 @@
 	{/if}
 
 	<div class="border-border grid grid-cols-2 divide-x divide-y border md:grid-cols-4 md:divide-y-0">
-		{@render kpi(
-			'Her consent',
-			data.consent.state,
-			'Collection and analysis',
-			data.consent.state === 'active' ? 'text-[#0ecb81]' : ''
-		)}
 		{@render kpi('Diary days', data.metrics.entries, 'Days with an entry')}
+		{@render kpi(
+			'Mood mean',
+			data.metrics.meanMood === null ? 'Not shown' : `${data.metrics.meanMood}/5`,
+			`${data.metrics.moodDays} scored days`
+		)}
 		{@render kpi('Photos', data.photos.length, 'Saved in the vault')}
 		{@render kpi('Reports', data.reports.length, 'Monthly, quarterly, yearly')}
 	</div>
+
+	<Card.Root>
+		<Card.Header>
+			<Card.Title>Mood by week</Card.Title>
+			<Card.Description>
+				Mean of scored days. A week with too few scored days has no bar.
+			</Card.Description>
+		</Card.Header>
+		<Card.Content>
+			{#if data.metrics.weekly.length}
+				<div class="flex h-48 items-end gap-3">
+					{#each data.metrics.weekly as week (week.week)}
+						<div class="flex h-full flex-1 flex-col items-center justify-end gap-2">
+							<p class="text-muted-foreground font-mono text-xs">
+								{week.meanMood === null ? '-' : week.meanMood}
+							</p>
+							{#if week.meanMood !== null}
+								<div
+									class="bg-primary w-full"
+									style={`height: ${Math.round((week.meanMood / 5) * 100)}%`}
+									aria-hidden="true"
+								></div>
+							{:else}
+								<div class="border-border h-px w-full border-t" aria-hidden="true"></div>
+							{/if}
+							<p class="text-muted-foreground font-mono text-[10px]">{week.week}</p>
+						</div>
+					{/each}
+				</div>
+			{:else}
+				<p class="text-muted-foreground text-sm">No diary weeks yet.</p>
+			{/if}
+		</Card.Content>
+	</Card.Root>
 </section>
 
 <section id="diary" class="scroll-mt-20 grid gap-6 xl:grid-cols-5">
