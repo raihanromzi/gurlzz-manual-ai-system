@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { loadState } from '../lib/server/auth/passkey-state';
-import { DELETION_CATEGORIES } from '../lib/server/consent/consent';
+import { CONSENT_TEXT_VERSION, DELETION_CATEGORIES } from '../lib/server/consent/consent';
 import { readConsent } from '../lib/server/consent/store';
 import { withdrawnDates } from '../lib/server/consent/withdrawal';
 import { CONSENT_FILE, defaultPaths } from '../lib/server/deletion/config';
@@ -45,6 +45,7 @@ export const load: PageServerLoad = () => {
 	return {
 		passkeys,
 		consent,
+		consentTextVersion: CONSENT_TEXT_VERSION,
 		categories: [...DELETION_CATEGORIES],
 		diary,
 		photos,

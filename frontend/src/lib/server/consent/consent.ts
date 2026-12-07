@@ -6,6 +6,9 @@
 
 export class ConsentError extends Error {}
 
+/** Version of the consent text she agreed to (English, consent-draft.md). Change it when the text changes. */
+export const CONSENT_TEXT_VERSION = '2026-12-07-en';
+
 export type ConsentState =
 	| { state: 'pending' }
 	| { state: 'active'; version: string }

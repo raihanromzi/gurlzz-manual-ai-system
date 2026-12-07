@@ -485,3 +485,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Not done by the system**: consent becomes active only when the owner records the agreement in the dashboard (passkey sign-in, owner only). The system does not record it.
 - **Check before relying on it**: the agreed text covers chat lines sent through a router to an AI provider, the reports, and deletion. Personas and the Honcho memory are not named in the text; confirm the text covers them, or extend it.
 - **Still open**: the privacy and security review before any real chat is sent (owner's gate).
+
+### F-63: Dashboard button records her agreement (owner request, 2026-12-07)
+- **Added**: a "Record her agreement" button on the Her data card, enabled while consent is pending or stopped. It posts to `POST /api/consent/agree` (session required) with the consent text version `2026-12-07-en` (`CONSENT_TEXT_VERSION` in `consent/consent.ts`). The server refuses any other version (409), and a second agreement while active.
+- **Tests**: `deletion/agree.test.ts` (4 synthetic tests: pending to active with a log line, wrong version refused, double agree refused, agree again only after stop with a new version). `npm run verify` passed (149 tests).
+- **Not done**: the Svelte MCP was not connected, so `svelte-autofixer` was not run on the page change. A browser check needs the owner's passkey sign-in.
+- **Text version**: change `CONSENT_TEXT_VERSION` whenever the consent text changes, so a new agreement is needed.

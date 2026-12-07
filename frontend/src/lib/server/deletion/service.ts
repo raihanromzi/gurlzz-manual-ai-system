@@ -1,8 +1,26 @@
 // Use cases for the dashboard controls: stop collection, and delete her data.
 // Order for a delete: stop first when asked (blocks collection), delete, then log the scope.
-import { deletionScope, type DeletionCategory, type ConsentState } from '../consent/consent';
+import {
+	CONSENT_TEXT_VERSION,
+	ConsentError,
+	deletionScope,
+	type DeletionCategory,
+	type ConsentState
+} from '../consent/consent';
 import { appendDeletionLog, applyConsentEvent, readConsent } from '../consent/store';
 import { runDeletion, type DeletionReport, type Inventory } from './deletion';
+
+/** Records her agreement to the given text version. Only the owner's dashboard calls this. */
+export async function agreeCollection(
+	consentFile: string,
+	version: string,
+	now: Date
+): Promise<ConsentState> {
+	if (version !== CONSENT_TEXT_VERSION) {
+		throw new ConsentError(`Consent text version must be ${CONSENT_TEXT_VERSION}.`);
+	}
+	return applyConsentEvent(consentFile, { type: 'agree', version }, now).state;
+}
 
 export async function stopCollection(consentFile: string, now: Date): Promise<ConsentState> {
 	return applyConsentEvent(consentFile, { type: 'stop' }, now).state;

@@ -47,6 +47,7 @@
 	let consentError = $state('');
 
 	const canStop = $derived(data.consent.state === 'active');
+	const canAgree = $derived(data.consent.state !== 'active');
 	const scope = $derived(kind === 'full' ? data.categories : picked);
 	const canDelete = $derived(scope.length > 0 && !busy);
 
@@ -66,6 +67,19 @@
 		const json = await res.json().catch(() => null);
 		if (!res.ok) throw new Error(json?.message ?? `Request failed (${res.status}).`);
 		return json;
+	}
+
+	async function agree() {
+		busy = true;
+		consentError = '';
+		try {
+			await post('/api/consent/agree', { version: data.consentTextVersion });
+			await invalidateAll();
+		} catch (err) {
+			consentError = err instanceof Error ? err.message : 'Recording the agreement failed.';
+		} finally {
+			busy = false;
+		}
 	}
 
 	async function stop() {
@@ -150,6 +164,15 @@
 				<Alert.Description>{consentError}</Alert.Description>
 			</Alert.Root>
 		{/if}
+
+		<div>
+			<Button disabled={!canAgree || busy} onclick={agree}>
+				Record her agreement (text {data.consentTextVersion})
+			</Button>
+			{#if !canAgree}
+				<span class="text-muted-foreground ml-2 text-xs">Agreement is already active.</span>
+			{/if}
+		</div>
 
 		<div>
 			<Button variant="outline" disabled={!canStop || busy} onclick={stop}>Stop collection</Button>
