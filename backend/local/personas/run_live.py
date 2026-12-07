@@ -35,6 +35,24 @@ def read_records(vault: str) -> list[dict]:
     return records
 
 
+def read_saved_critiques(out: str) -> list[dict]:
+    """Analysis critiques already saved in the folder, one per day. Reports read these, so a period
+    covers every saved day, not only the day this run wrote."""
+    found = []
+    for path in sorted(glob.glob(os.path.join(out, "critiques", "analysis", "*.md"))):
+        name = os.path.basename(path)
+        with open(path, encoding="utf-8") as fh:
+            found.append({"day": name[:10], "audience": "analysis", "text": fh.read().strip()})
+    return found
+
+
+def parse_report(value: str) -> tuple[str, str]:
+    kind, _, key = value.partition(":")
+    if kind not in ("monthly", "quarterly", "yearly") or not key:
+        raise argparse.ArgumentTypeError("use monthly:YYYY-MM, quarterly:YYYY-Qn or yearly:YYYY")
+    return kind, key
+
+
 def parse_interest(value: str) -> tuple[str, list[str]]:
     name, _, terms = value.partition("=")
     words = [t.strip() for t in terms.split(",") if t.strip()]
@@ -53,6 +71,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--owner", required=True)
     ap.add_argument("--consent", choices=["active", "paused"], default="paused")
     ap.add_argument("--interest", type=parse_interest, action="append", default=[])
+    ap.add_argument(
+        "--report",
+        type=parse_report,
+        action="append",
+        default=[],
+        help="monthly:YYYY-MM, quarterly:YYYY-Qn or yearly:YYYY (default: monthly for --month)",
+    )
     ap.add_argument("--out")
     args = ap.parse_args(argv)
 
@@ -67,7 +92,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"records read: {len(records)}")
 
     statuses: dict[str, str] = {}
-    analysis_critiques = []
+    analysis_critiques = read_saved_critiques(out)
     for kind in ("her_chats", "own_messages"):
         result = critique_day(
             client, kind, args.day, records, consent_active=consent, owner_sender=args.owner
@@ -76,19 +101,22 @@ def main(argv: list[str] | None = None) -> int:
         if result["status"] == "written":
             write_critique(out, result)
             if result["audience"] == "analysis":
+                analysis_critiques = [c for c in analysis_critiques if c["day"] != result["day"]]
                 analysis_critiques.append(result)
 
-    report = build_report(
-        "monthly",
-        args.month,
-        analysis_critiques=analysis_critiques,
-        diary_entries=[],
-        client=client,
-        consent_active=consent,
-    )
-    statuses["report:monthly"] = report["status"]
-    if report["status"] == "written":
-        write_report(out, report)
+    reports = args.report or [("monthly", args.month)]
+    for kind, key in reports:
+        report = build_report(
+            kind,
+            key,
+            analysis_critiques=analysis_critiques,
+            diary_entries=[],
+            client=client,
+            consent_active=consent,
+        )
+        statuses[f"report:{kind}:{key}"] = report["status"]
+        if report["status"] == "written":
+            write_report(out, report)
 
     analysis_dir = os.path.join(out, "analysis")
     os.makedirs(analysis_dir, exist_ok=True)

@@ -135,7 +135,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 
 ## Task 18: Generate periodic reports
 - Status (2026-12-07, F-43): done on synthetic data with a mock model. `backend/local/personas/reports.py` (period bounds, mood summary from diary metrics, `write_report` writes once). Tests: 9 pass. Still open: the real model call (owner decision on provider, see F-41) and the dependency on 17a for the OpenUI view.
-- [~] Generate monthly, quarterly and yearly reports jointly using both personas, saved to the vault with evidence and appropriate audience boundaries. *(F-82: monthly report run live on synthetic data. Quarterly and yearly are built and tested, not run live. The report uses Mr. Analytics only, so dr. Love's coaching stays out (architecture rule). Owner to decide whether 'jointly' means that.)*
+- [~] Generate monthly, quarterly and yearly reports jointly using both personas, saved to the vault with evidence and appropriate audience boundaries. *(F-82: monthly report run live on synthetic data. F-83: quarterly and yearly reports also run live on synthetic data, from seven daily critiques. Reports are write-once, so a period must be built after it closes (owner decision on a rebuild command). The report uses Mr. Analytics only, so dr. Love's coaching stays out (architecture rule). Owner to decide whether 'jointly' means that.)*
 - Verification: test period boundaries, missing data, scheduling idempotency, withdrawal and exclusion of private coaching.
 - Depends on: 11, 13, 15, 17, 17a. Likely files: report generator, schedules, tests. Scope: M.
 
