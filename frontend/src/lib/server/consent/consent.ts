@@ -20,6 +20,7 @@ export type ConsentEvent =
 export const DELETION_CATEGORIES = [
 	'vault_chats',
 	'diary',
+	'photos',
 	'raw_exports',
 	'vault_history',
 	'analysis_reports',

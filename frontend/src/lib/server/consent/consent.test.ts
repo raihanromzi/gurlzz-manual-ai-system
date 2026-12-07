@@ -54,6 +54,7 @@ describe('deletion scope', () => {
 
 	it('accepts the diary category, and rejects unknown categories', () => {
 		expect(DELETION_CATEGORIES).toContain('diary');
+		expect(DELETION_CATEGORIES).toContain('photos');
 		expect(deletionScope('partial', ['diary'])).toEqual(['diary']);
 		expect(() => deletionScope('partial', ['provider_copies' as never])).toThrow(ConsentError);
 		expect(() => deletionScope('partial', [])).toThrow(ConsentError);

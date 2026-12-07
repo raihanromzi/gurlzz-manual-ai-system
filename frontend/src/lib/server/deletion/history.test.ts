@@ -68,6 +68,16 @@ describe('vault history rewrite', () => {
 		expect(git('status', '--porcelain')).toBe('');
 	});
 
+	it('removes committed photo files from history too', async () => {
+		await mkdir(path.join(vault, 'photos'), { recursive: true });
+		await writeFile(path.join(vault, 'photos', 'p.jpg'), 'SYNTH-PHOTO-BYTES\n');
+		git('add', '-A');
+		execFileSync('git', ['-C', vault, 'commit', '-q', '-m', 'photo'], { env });
+		await rm(path.join(vault, 'photos'), { recursive: true, force: true });
+		await rewriteVaultHistory(vault, HISTORY_PATHS);
+		expect(git('log', '--all', '-S', 'SYNTH-PHOTO-BYTES', '--oneline')).toBe('');
+	});
+
 	it('does nothing for a folder that has no history', async () => {
 		await rewriteVaultHistory(vault, ['does-not-exist']);
 		expect(git('rev-list', '--count', 'HEAD')).toBe('2');

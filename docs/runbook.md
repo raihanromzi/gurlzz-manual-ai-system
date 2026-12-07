@@ -89,7 +89,7 @@ paths from every commit and drops the old objects, on a mirror clone, then moves
 back. The vault's working tree is not changed. Check after a deletion:
 `git -C ~/Documents/Hermes/hermes-vault log --all --oneline -S '<a known phrase>'` must print nothing.
 A vault with a git remote is refused (`REMOTE_PRESENT`): the remote would keep the old history.
-The diary folder is a deletion category too (F-48) and is in the rewrite. Not covered yet: Time Machine backups, which keep
+The diary folder is a deletion category too (F-48) and is in the rewrite. Photos are a category too (F-49). Not covered yet: Time Machine backups, which keep
 old copies until they expire (owner item).
 
 ## 6. Restore

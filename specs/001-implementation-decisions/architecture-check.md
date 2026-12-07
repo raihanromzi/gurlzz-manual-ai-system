@@ -410,3 +410,7 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Implementation**: `consent.ts` (category list, order after `vault_chats`), `config.ts` (inventory: `diary/` directory, removed with tombstones), `vault.ts` (history paths), dashboard label "Diary entries". Tests updated: the consent test, the inventory test, and the history test, which now expects the diary text gone from every commit. `npm run verify`: 121 passed, 2 opt-in skipped.
 - **Still open**: Photos are not in any category (the earlier open item a). Time Machine backups keep old copies until they expire. The rewrite has not run on the real vault; it runs only when a full deletion is requested.
 
+### F-49: Photos are a deletion category (2026-12-07)
+- **Change**: `photos` added to `DELETION_CATEGORIES`, the inventory (`vault/photos/` directory, removed with tombstones), the history rewrite list, and the dashboard label. Test: a committed photo is gone from history after the rewrite. This closes open item (a) of F-33.
+- **Note**: the stored photo id is the SHA-256 of the sanitized bytes, the same hash the tombstones use, so a deleted photo's bytes are recorded. Upload does not yet refuse a tombstoned photo; that is a follow-up.
+

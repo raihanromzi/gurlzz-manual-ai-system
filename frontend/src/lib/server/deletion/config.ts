@@ -52,6 +52,13 @@ export function buildInventory(p: DeletionPaths = defaultPaths()): Inventory {
 	const { vaultDir } = p;
 	return {
 		diary: [{ kind: 'dir', label: 'diary entries', path: join(vaultDir, 'diary') }],
+		photos: [
+			{
+				kind: 'dir',
+				label: 'photos (sanitized files and sidecars)',
+				path: join(vaultDir, 'photos')
+			}
+		],
 		vault_chats: [
 			{
 				kind: 'dir',
