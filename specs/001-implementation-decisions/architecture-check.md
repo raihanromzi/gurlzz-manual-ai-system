@@ -679,3 +679,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **What**: the overview has four KPI cards, a mood-by-week line chart (weeks without a mean are left out) and a latest-reports panel. Layout and tokens are unchanged from F-89.
 - **Not copied**: the reference's pink gradient and wallpaper, rounded corners, drop shadows, brand name and sample figures. DESIGN.md sets 0px corners, Binance tokens and no gradients; those are owner decisions, so they need a DESIGN.md change before the look changes.
 - **Checks**: `npm run verify` passes (0 lint, type or build errors, 156 tests). The dashboard was restarted. The body needs a sign-in, so it was not checked in the browser.
+
+## F-91: one navigation, phone header fixes (owner request 2026-12-08)
+- **What**: the icon rail is removed, so the sidebar is the only desktop navigation. The sidebar keeps the Hermes wordmark. On phones the top bar stacks the breadcrumb above the section row, and each section link is 44px tall (`min-h-11`). The section row scrolls sideways; it has no fade, because DESIGN.md bans gradients.
+- **Supersedes**: the icon rail described in F-89 and the "Sections" landmark it added.
+- **Checks**: `npm run verify` passes (0 lint, type or build errors; 156 tests pass). The dashboard was restarted and checked in the browser with the test account `dummy_review`, at 1440px and 375px. The test account is kept, not deleted.

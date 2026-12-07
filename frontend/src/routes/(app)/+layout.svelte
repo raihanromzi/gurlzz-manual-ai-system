@@ -57,28 +57,6 @@
 {/snippet}
 
 <div class="bg-background text-foreground flex min-h-screen">
-	<!-- Icon rail -->
-	<nav
-		class="border-border bg-card sticky top-0 hidden h-screen w-14 shrink-0 flex-col items-center gap-2 border-r py-4 lg:flex"
-		aria-label="Sections"
-	>
-		<div
-			class="bg-primary text-primary-foreground mb-2 flex size-9 items-center justify-center font-bold"
-		>
-			H
-		</div>
-		{#each sections as item (item.href)}
-			<a
-				href={item.href}
-				title={item.label}
-				aria-label={item.label}
-				class="text-muted-foreground hover:bg-accent hover:text-foreground flex size-9 items-center justify-center"
-			>
-				{@render icon(item.icon)}
-			</a>
-		{/each}
-	</nav>
-
 	<!-- Sidebar -->
 	<aside
 		class="border-border bg-card sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r md:flex"
@@ -125,14 +103,17 @@
 	<div class="flex min-w-0 flex-1 flex-col">
 		<!-- Top bar -->
 		<header
-			class="border-border bg-background sticky top-0 z-10 flex items-center justify-between gap-4 border-b px-6 py-3"
+			class="border-border bg-background sticky top-0 z-10 flex flex-col gap-2 border-b px-6 py-3 md:flex-row md:items-center md:justify-between md:gap-4"
 		>
 			<p class="text-sm">
 				<span class="text-muted-foreground">Hermes /</span> Dashboard
 			</p>
-			<nav class="flex gap-1 overflow-x-auto md:hidden" aria-label="Sections">
+			<nav class="flex min-w-0 overflow-x-auto md:hidden" aria-label="Sections">
 				{#each sections as item (item.href)}
-					<a href={item.href} class="text-muted-foreground px-2 py-1 text-sm whitespace-nowrap">
+					<a
+						href={item.href}
+						class="text-muted-foreground inline-flex min-h-11 items-center px-3 text-sm whitespace-nowrap"
+					>
 						{item.label}
 					</a>
 				{/each}
