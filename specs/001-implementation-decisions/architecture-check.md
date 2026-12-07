@@ -442,7 +442,7 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 
 ### F-55: Export reminder with owner settings (Task 17, 2026-12-07)
 - **Rule**: due when consent is active, the switch is on, a 14-day slot (from the anchor day, 10:00 local) has come, and no chat import ran at or after that slot. `lastUploadAt` is set by `POST /api/chats/import` on success.
-- **Settings**: `POST /api/reminders/settings` (session required) saves the switch and the anchor day. The switch is off by default and cannot be turned on without an anchor. The file `reminder-settings.json` sits next to the consent file (path set by `DASHBOARD_REMINDER_FILE`) and holds only the switch, the anchor and the last upload time. No chat text. It is not in the deletion inventory, because it holds no content; say so if you want it deleted with a full delete.
+- **Settings**: `POST /api/reminders/settings` (session required) saves the switch and the anchor day. The switch is off by default and cannot be turned on without an anchor. The file `reminder-settings.json` sits next to the consent file (path set by `DASHBOARD_REMINDER_FILE`) and holds only the switch, the anchor and the last upload time. No chat text. Owner decision (F-57): it is deleted with chats (the `vault_chats` category), because its upload time refers to the chats.
 - **Tests**: 11 synthetic settings and rule tests (consent, switch, slot, upload, cycle), 1 route test (no session, nothing written), `npm run verify` 137 passed. The settings card shows no Svelte warnings.
 - **Not done**: a browser check (needs a passkey sign-in); the reminder shows only on the dashboard, as decided.
 
@@ -453,3 +453,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Tests**: `deletion/config.test.ts` (diary-only delete removes diary text and keeps chats and reports; chats plus reports delete keeps the diary). `service.test.ts` inventory assertion updated for the extra target.
 - **Cost**: one mirror clone and rewrite per selected folder. A full delete runs several rewrites; the vault is small, so this is acceptable. Recheck if the vault grows.
 - **Not done**: Time Machine copies are not covered (owner item, real-data gate row 13).
+
+### F-57: Settings file in deletion, and withdrawn diary days in analysis (owner decisions, 2026-12-07)
+- **Reminder settings**: `reminder-settings.json` is part of the `vault_chats` deletion target, next to the chat import index (`deletion/config.ts`, `DeletionPaths.reminderFile`). Test in `deletion/config.test.ts`.
+- **Withdrawn days**: `consent/withdrawal.ts` finds the latest stop that no later agree followed. The dashboard's diary statistics (`+page.server.ts` into `diaryMetrics`) skip diary days on or after that local day. The diary files are not changed. Tests in `consent/withdrawal.test.ts` (4).
+- **Not done**: the dashboard does not yet say that statistics are paused; no browser check (passkey needed).

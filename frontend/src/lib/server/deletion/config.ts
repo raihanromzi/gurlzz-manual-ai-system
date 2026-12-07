@@ -19,6 +19,8 @@ export type DeletionPaths = {
 	honchoEnabled: boolean;
 	/** Dedupe index of imported messages (ids only), kept outside the vault. */
 	chatIndexFile: string;
+	/** Export reminder settings: switch, anchor day and last upload time (no content). */
+	reminderFile: string;
 };
 
 export function defaultPaths(env: NodeJS.ProcessEnv = process.env): DeletionPaths {
@@ -32,7 +34,8 @@ export function defaultPaths(env: NodeJS.ProcessEnv = process.env): DeletionPath
 		honchoUrl: env.HONCHO_URL ?? 'http://127.0.0.1:8000/v3',
 		honchoWorkspace: env.HONCHO_WORKSPACE ?? 'hermes',
 		honchoEnabled: env.HONCHO_DELETE_ENABLED === '1',
-		chatIndexFile: join(hermesHome, 'data', 'chat-import-index.json')
+		chatIndexFile: join(hermesHome, 'data', 'chat-import-index.json'),
+		reminderFile: env.DASHBOARD_REMINDER_FILE ?? join(hermesHome, 'data', 'reminder-settings.json')
 	};
 }
 
@@ -43,9 +46,7 @@ export const CONSENT_FILE =
 export const TOMBSTONE_FILE = defaultPaths().tombstoneFile;
 
 /** Export reminder settings: a switch, an anchor day and the last upload time (no content). */
-export const REMINDER_FILE =
-	process.env.DASHBOARD_REMINDER_FILE ??
-	join(defaultPaths().hermesHome, 'data', 'reminder-settings.json');
+export const REMINDER_FILE = defaultPaths().reminderFile;
 
 /**
  * What a deletion touches on this Mac. Honcho deletes the whole workspace (her chats are not
@@ -81,7 +82,12 @@ export function buildInventory(p: DeletionPaths = defaultPaths()): Inventory {
 				label: 'vault chats (normalized)',
 				path: join(vaultDir, 'chats', 'normalized')
 			},
-			{ kind: 'files', label: 'chat import index', paths: [p.chatIndexFile] },
+			// The reminder file holds the last upload time, which refers to the chats (no content).
+			{
+				kind: 'files',
+				label: 'chat import index and export reminder settings',
+				paths: [p.chatIndexFile, p.reminderFile]
+			},
 			history('chats', 'chats')
 		],
 		raw_exports: [

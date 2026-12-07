@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -47,7 +47,8 @@ beforeEach(async () => {
 		honchoUrl: 'http://127.0.0.1:1/v3',
 		honchoWorkspace: 'hermes',
 		honchoEnabled: false,
-		chatIndexFile: path.join(root, 'index.json')
+		chatIndexFile: path.join(root, 'index.json'),
+		reminderFile: path.join(root, 'reminder-settings.json')
 	};
 });
 afterEach(async () => {
@@ -77,5 +78,17 @@ describe('deletion inventory wiring', () => {
 		expect(inHistory('SYNTH-CFG-CHAT')).toBe(false);
 		expect(inHistory('SYNTH-CFG-REPORT')).toBe(false);
 		expect(inHistory('SYNTH-CFG-DIARY')).toBe(true);
+	});
+
+	it('a chats delete also removes the export reminder settings file', async () => {
+		await writeFile(paths.reminderFile, '{"enabled":true,"anchor":"2026-12-01"}');
+		const report = await runDeletion({
+			scope: ['vault_chats'],
+			inventory: buildInventory(paths),
+			tombstonePath: paths.tombstoneFile,
+			now: new Date()
+		});
+		expect(report.results.find((r) => r.label.includes('reminder'))?.outcome).toBe('removed');
+		await expect(access(paths.reminderFile)).rejects.toThrow();
 	});
 });
