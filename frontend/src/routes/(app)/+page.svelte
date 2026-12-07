@@ -14,6 +14,19 @@
 
 	let { data }: { data: PageData } = $props();
 
+	const chartWeeks = $derived(data.metrics.weekly);
+	const chartPoints = $derived.by(() => {
+		const n = Math.max(chartWeeks.length - 1, 1);
+		return chartWeeks
+			.map((w, i) =>
+				w.meanMood === null
+					? null
+					: { x: 40 + (i * 540) / n, y: 190 - ((w.meanMood - 1) / 4) * 170, mean: w.meanMood }
+			)
+			.filter((p) => p !== null);
+	});
+	const chartLine = $derived(chartPoints.map((p) => `${p.x},${p.y}`).join(' '));
+
 	const LABELS: Record<string, string> = {
 		vault_chats: 'Chats in the vault',
 		diary: 'Diary entries',
@@ -146,63 +159,99 @@
 {/snippet}
 
 <section id="overview" class="scroll-mt-20 flex flex-col gap-6">
-	<div class="flex flex-wrap items-end justify-between gap-2">
-		<div>
-			<h1 class="text-2xl font-semibold">Overview</h1>
-			<p class="text-muted-foreground text-sm">
-				Synthetic data only. Real chat exports, diary entries and photos are not accepted yet.
-			</p>
-		</div>
+	<div>
+		<h1 class="text-2xl font-semibold">Overview</h1>
+		<p class="text-muted-foreground text-sm">
+			Synthetic data only. Real chat exports, diary entries and photos are not accepted yet.
+		</p>
 	</div>
 
 	{#if data.reminders.length}
 		<ReminderCard messages={data.reminders} />
 	{/if}
 
-	<div class="border-border grid grid-cols-2 divide-x divide-y border md:grid-cols-4 md:divide-y-0">
+	<div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
 		{@render kpi('Diary days', data.metrics.entries, 'Days with an entry')}
 		{@render kpi(
 			'Mood mean',
-			data.metrics.meanMood === null ? 'Not shown' : `${data.metrics.meanMood}/5`,
+			data.metrics.meanMood === null ? 'Not shown' : `${data.metrics.meanMood} / 5`,
 			`${data.metrics.moodDays} scored days`
 		)}
 		{@render kpi('Photos', data.photos.length, 'Saved in the vault')}
 		{@render kpi('Reports', data.reports.length, 'Monthly, quarterly, yearly')}
 	</div>
 
-	<Card.Root>
-		<Card.Header>
-			<Card.Title>Mood by week</Card.Title>
-			<Card.Description>
-				Mean of scored days. A week with too few scored days has no bar.
-			</Card.Description>
-		</Card.Header>
-		<Card.Content>
-			{#if data.metrics.weekly.length}
-				<div class="flex h-48 items-end gap-3">
-					{#each data.metrics.weekly as week (week.week)}
-						<div class="flex h-full flex-1 flex-col items-center justify-end gap-2">
-							<p class="text-muted-foreground font-mono text-xs">
-								{week.meanMood === null ? '-' : week.meanMood}
-							</p>
-							{#if week.meanMood !== null}
-								<div
-									class="bg-primary w-full"
-									style={`height: ${Math.round((week.meanMood / 5) * 100)}%`}
-									aria-hidden="true"
-								></div>
-							{:else}
-								<div class="border-border h-px w-full border-t" aria-hidden="true"></div>
-							{/if}
-							<p class="text-muted-foreground font-mono text-[10px]">{week.week}</p>
-						</div>
-					{/each}
-				</div>
-			{:else}
-				<p class="text-muted-foreground text-sm">No diary weeks yet.</p>
-			{/if}
-		</Card.Content>
-	</Card.Root>
+	<div class="grid gap-4 xl:grid-cols-3">
+		<Card.Root class="xl:col-span-2">
+			<Card.Header>
+				<Card.Title>Mood by week</Card.Title>
+				<Card.Description>
+					Mean of scored days. Weeks with too few scored days are left out.
+				</Card.Description>
+			</Card.Header>
+			<Card.Content>
+				{#if chartWeeks.length && chartPoints.length}
+					<svg viewBox="0 0 600 220" class="w-full" role="img" aria-label="Mood mean by week">
+						{#each [1, 2, 3, 4, 5] as level (level)}
+							<line
+								x1="40"
+								x2="600"
+								y1={190 - ((level - 1) / 4) * 170}
+								y2={190 - ((level - 1) / 4) * 170}
+								stroke="var(--border)"
+							/>
+							<text
+								x="0"
+								y={194 - ((level - 1) / 4) * 170}
+								fill="var(--muted-foreground)"
+								font-size="11"
+							>
+								{level}
+							</text>
+						{/each}
+						<polyline points={chartLine} fill="none" stroke="var(--primary)" stroke-width="2" />
+						{#each chartPoints as p (p.x)}
+							<circle cx={p.x} cy={p.y} r="4" fill="var(--primary)" />
+						{/each}
+						{#each chartWeeks as w, i (w.week)}
+							<text
+								x={40 + (i * 540) / Math.max(chartWeeks.length - 1, 1)}
+								y="212"
+								text-anchor="middle"
+								fill="var(--muted-foreground)"
+								font-size="10"
+							>
+								{w.week}
+							</text>
+						{/each}
+					</svg>
+				{:else}
+					<p class="text-muted-foreground text-sm">No scored weeks yet.</p>
+				{/if}
+			</Card.Content>
+		</Card.Root>
+
+		<Card.Root>
+			<Card.Header>
+				<Card.Title>Latest reports</Card.Title>
+				<Card.Description>Plain text, written only while consent is active.</Card.Description>
+			</Card.Header>
+			<Card.Content>
+				{#if data.reports.length}
+					<ul class="divide-border flex flex-col divide-y">
+						{#each data.reports.slice(0, 4) as report (report.kind + report.period)}
+							<li class="flex items-center justify-between gap-2 py-3 text-sm first:pt-0">
+								<span>{report.kind} · <span class="font-mono">{report.period}</span></span>
+								<a href="#reports" class="text-primary text-xs">Open</a>
+							</li>
+						{/each}
+					</ul>
+				{:else}
+					<p class="text-muted-foreground text-sm">No reports yet.</p>
+				{/if}
+			</Card.Content>
+		</Card.Root>
+	</div>
 </section>
 
 <section id="diary" class="scroll-mt-20 grid gap-6 xl:grid-cols-5">

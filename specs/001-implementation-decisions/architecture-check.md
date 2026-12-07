@@ -674,3 +674,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **What**: the layout now has an icon rail, a labelled sidebar (Workspace and Settings groups, consent state in the footer), a top bar with breadcrumb, a main column, and a right panel (today's diary, reminders, latest report, passkey count). The overview shows four figures, a mood-by-week bar chart, and the sections below. Mood-by-week moved out of the metrics card, so the week is shown once.
 - **Scope**: the structure is copied from the owner's reference screenshot. The reference's brand name, logo, copy and sample data are not used. Colours and type follow DESIGN.md (Binance tokens, 0px corners).
 - **Checks**: `npm run verify` passes (156 tests). The dashboard was restarted. The dashboard body needs a sign-in, so it was not checked in the browser.
+
+## F-90: overview follows the second reference (owner request 2026-12-07)
+- **What**: the overview has four KPI cards, a mood-by-week line chart (weeks without a mean are left out) and a latest-reports panel. Layout and tokens are unchanged from F-89.
+- **Not copied**: the reference's pink gradient and wallpaper, rounded corners, drop shadows, brand name and sample figures. DESIGN.md sets 0px corners, Binance tokens and no gradients; those are owner decisions, so they need a DESIGN.md change before the look changes.
+- **Checks**: `npm run verify` passes (0 lint, type or build errors, 156 tests). The dashboard was restarted. The body needs a sign-in, so it was not checked in the browser.
