@@ -105,14 +105,14 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 ## Task 15: Add evidence-based analysis
 - [~] Part 1 done (F-39): diary metrics in `frontend/src/lib/server/analysis/diary-metrics.ts`: weekly and overall mood means with sample size, a confidence level, source dates, missing days counted apart from zero, withdrawn dates removed first, and feeling counts. Thresholds (3, 14, 28 scored days) are a proposal for owner review. 8 tests. Not done: interest progress, personality map and relationship mood (these need chat analysis through the model, so Task 16's route decision comes first).
 - Status (2026-12-07, F-37): see part 1 above.
-- [ ] Define and generate interest progress, personality map, mood and growth metrics with uncertainty, dated evidence and appropriate persona scope.
+- [~] Define and generate interest progress, personality map, mood and growth metrics with uncertainty, dated evidence and appropriate persona scope. *(F-82: interest progress (no model) and personality map (9router) built and run on synthetic data. Relationship mood and growth metrics are not built; they need owner definitions.)*
 - Verification: fixture tests for missing and contradictory evidence, score definitions, provenance and withdrawal behavior.
 - Depends on: 9, 11, 13, 14. Likely files: analysis rules, vault output, tests. Scope: M; split individual metric implementations if needed.
 
 ## Task 16: Add daily critique
 - Status (2026-12-07, F-42): done on synthetic data with a mock model. `backend/local/personas/critique.py`: `critique_day` returns written, paused, no_data or failed; consent pause honoured. 19 tests with test_context. Not done: a live model call (provider decision, F-41).
 - Status (2026-12-07, F-42): critique workflow done on synthetic data with a mock model. Real model runs on her lines wait for the privacy and security review, which runs before any real chat is sent (owner's instruction).
-- [ ] Generate distinct critiques of her chats and the user's messages within consent and persona boundaries.
+- [x] Generate distinct critiques of her chats and the user's messages within consent and persona boundaries. *(F-82: live on synthetic data through 9router; her critique goes to the analysis folder, the owner's critique to owner_private. Real runs wait for the privacy and security review.)*
 - Verification: inspect synthetic inputs and outputs, minimization, stop behavior and separation of coaching from shared reports.
 - Depends on: 9, 13, 15. Likely files: critique workflow, prompts, tests. Scope: M.
 
@@ -135,7 +135,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 
 ## Task 18: Generate periodic reports
 - Status (2026-12-07, F-43): done on synthetic data with a mock model. `backend/local/personas/reports.py` (period bounds, mood summary from diary metrics, `write_report` writes once). Tests: 9 pass. Still open: the real model call (owner decision on provider, see F-41) and the dependency on 17a for the OpenUI view.
-- [ ] Generate monthly, quarterly and yearly reports jointly using both personas, saved to the vault with evidence and appropriate audience boundaries.
+- [~] Generate monthly, quarterly and yearly reports jointly using both personas, saved to the vault with evidence and appropriate audience boundaries. *(F-82: monthly report run live on synthetic data. Quarterly and yearly are built and tested, not run live. The report uses Mr. Analytics only, so dr. Love's coaching stays out (architecture rule). Owner to decide whether 'jointly' means that.)*
 - Verification: test period boundaries, missing data, scheduling idempotency, withdrawal and exclusion of private coaching.
 - Depends on: 11, 13, 15, 17, 17a. Likely files: report generator, schedules, tests. Scope: M.
 

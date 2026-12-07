@@ -30,8 +30,8 @@ The repository currently holds the approved design and the implementation plan. 
 | Tasks 16 to 19: critique, reminders, reports, dashboard views | Done on synthetic data with a mock model (F-42 to F-45). Reminders are not enabled. Real model calls wait for the privacy and security review (the model choice inside 9router is the owner's). |
 | Task 20: runbook | Draft at [docs/runbook.md](docs/runbook.md) (F-37), partly verified |
 | Task 14: derived memory | Rebuild module tested against a fake Honcho (F-39). Not run against live Honcho |
-| Task 15: analysis | Diary metrics with sample size, confidence and sources (F-39). Chat-based metrics wait for the model review |
-| Tasks 16–19 | Done on synthetic data with a mock model (F-42 to F-55). Real model runs wait for the privacy and security review. See [tasks/todo.md](tasks/todo.md) |
+| Task 15: analysis | Diary metrics with sample size, confidence and sources (F-39). Interest progress and a personality map built and run on synthetic data (F-82). Relationship mood and growth metrics are not built |
+| Tasks 16–19 | Done on synthetic data (F-42 to F-55). Daily critique and monthly report run live through 9router on synthetic data (F-82). Real model runs wait for the privacy and security review. See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](frontend/DESIGN.md) |
 | CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |
 | Code, build, tests | Task 3 skeleton in `frontend/` (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` passes. Backend stack and native Mac scripts in `backend/`. See [AGENTS.md](AGENTS.md#commands-verified) |
