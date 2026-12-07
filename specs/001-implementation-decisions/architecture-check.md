@@ -305,8 +305,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 
 ### F-30: Task 8 closed: vault trash, git check, and live rehearsal (2026-12-07)
 
-- **Vault trash**: `frontend/src/lib/server/deletion/vault.ts` removes trash files whose bytes match a tombstone. Diary files are never tombstoned, so they stay. Limit: a chat file that was trashed before any deletion request has no tombstone, so it stays until the owner reviews `.trash`.
-- **Git history**: `checkVaultHistory` runs `git log --all -- chats`. Any chat path in history fails the target with `CHATS_IN_HISTORY`. A repo with no commits or no repo returns 0.
+- **Vault trash**: `frontend/src/lib/server/deletion/vault.ts` removes trash files whose bytes match a tombstone. (Diary files were kept out of this step; since F-48 the diary folder is its own deletion category.) Limit: a chat file that was trashed before any deletion request has no tombstone, so it stays until the owner reviews `.trash`.
+- **Git history** (superseded by F-47): this first version of `checkVaultHistory` ran `git log --all -- chats` and failed with `CHATS_IN_HISTORY`. The vault target now rewrites history instead.
 - **Tombstones are written per target**, so trash cleanup in the same run matches the chats just removed.
 - **Inventory paths are injectable** (`buildInventory(paths)`), so tests and the rehearsal use temp folders, never the real vault or Hermes folders.
 - **Rehearsal** (`rehearsal.live.test.ts`, opt-in with `HONCHO_REHEARSAL=1`): on the live Honcho it created the workspace `rehearsal-<time>` with 2 sessions, 1 message and 1 conclusion (all synthetic), and temp vault, memory and log folders with markers. A full run removed the 3 Honcho items (2 sessions and the workspace), the chat, raw and report files, the memory files, the log, and the matching trash copy. The diary and the non-matching trash file stayed. The `hermes` workspace and its session count were unchanged. Result: pass.
@@ -328,7 +328,7 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 
 - **Built**: `frontend/src/lib/server/diary/diary.ts` (one file per day in `vault/diary/`, atomic write, strict date check so no path can come from input, mood 1 to 5, fixed feelings list, body up to 20,000 characters, refusal of a body line that is only `---`). Routes `GET` and `PUT /api/diary/[date]` need a session. The loader gives today's entry to the dashboard. `DiaryCard.svelte` autosaves after 0.8 s and shows Saved, Saving or the error.
 - **Concurrency**: a save names the version it replaces (hash of the stored file). A stale save returns 409 and writes nothing. Validation runs before the version check, so bad input returns 400 first.
-- **Separation**: diary files are never under `chats/`, and no chat deletion touches them. The deletion inventory does not list `diary/`.
+- **Separation**: diary files are never under `chats/`, and no chat deletion touches them. (Superseded by F-48: the deletion inventory now lists `diary/` under its own category.)
 - **Checked**: 14 tests (service, plus the real route handlers with a session and without one). `npm run check` and `npm run verify` pass. Not checked: the signed-in browser autosave and the failed-save message in a real browser (needs a passkey sign-in).
 
 ### F-33: Photo album (Task 12, 2026-12-07)
@@ -408,7 +408,7 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 ### F-48: Diary is a deletion category (owner decision, 2026-12-07)
 - **Decision**: "Yes, add it". The diary folder is now a deletion category (`diary`) and is in every full deletion. Its history is rewritten with the chat and report history (`HISTORY_PATHS` = chats, reports, diary).
 - **Implementation**: `consent.ts` (category list, order after `vault_chats`), `config.ts` (inventory: `diary/` directory, removed with tombstones), `vault.ts` (history paths), dashboard label "Diary entries". Tests updated: the consent test, the inventory test, and the history test, which now expects the diary text gone from every commit. `npm run verify`: 121 passed, 2 opt-in skipped.
-- **Still open**: Photos are not in any category (the earlier open item a). Time Machine backups keep old copies until they expire. The rewrite has not run on the real vault; it runs only when a full deletion is requested.
+- **Still open**: (photos are now a category, F-49). Time Machine backups keep old copies until they expire. The rewrite has not run on the real vault; it runs only when a full deletion is requested.
 
 ### F-49: Photos are a deletion category (2026-12-07)
 - **Change**: `photos` added to `DELETION_CATEGORIES`, the inventory (`vault/photos/` directory, removed with tombstones), the history rewrite list, and the dashboard label. Test: a committed photo is gone from history after the rewrite. This closes open item (a) of F-33.

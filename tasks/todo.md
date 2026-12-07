@@ -106,14 +106,14 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 
 ## Task 16: Add daily critique
 - Status (2026-12-07, F-42): done on synthetic data with a mock model. `backend/local/personas/critique.py`: `critique_day` returns written, paused, no_data or failed; consent pause honoured. 19 tests with test_context. Not done: a live model call (provider decision, F-41).
-- Status (2026-12-07, F-37): not started. It needs chat-model calls through 9router, which send her lines to the provider. Depends on 13 and 15. Owner: confirm provider retention (real-data gate, row 3) before any model run on her lines.
+- Status (2026-12-07, F-42): critique workflow done on synthetic data with a mock model. Real model runs on her lines wait for the privacy and security review, which runs before any real chat is sent (owner's instruction).
 - [ ] Generate distinct critiques of her chats and the user's messages within consent and persona boundaries.
 - Verification: inspect synthetic inputs and outputs, minimization, stop behavior and separation of coaching from shared reports.
 - Depends on: 9, 13, 15. Likely files: critique workflow, prompts, tests. Scope: M.
 
 ## Task 17: Deliver local reminders
 - Status (2026-12-07, F-44, F-54): dashboard reminders. Diary reminder shows on the dashboard after 21:00 when today's entry is empty (`frontend/src/lib/server/reminders/schedule.ts`, 8 tests; card on the page). Export reminder (F-55): shown when consent is active, the switch is on (default off), a 14-day slot has come, and no chat import has run since it. Settings card on the dashboard (anchor date and switch) saves to `reminder-settings.json` next to the consent file. Exact-boundary bug fixed in `reminders.py` (39 Python tests). Mechanism is dashboard-only (decided 2026-12-06). Not checked in a browser (needs passkey sign-in).
-- Status (2026-12-07, F-37): not started. The owner decided dashboard-only reminders, to be built after Task 7 (consent wording and her agreement), which is an owner step.
+- Status (2026-12-07, F-54, F-55): done on synthetic data. Dashboard-only (owner decision). Diary and export reminders with the settings card. Consent wording and her agreement are still the owner's step.
 - [ ] Add reminders for the nightly diary and biweekly manual-export reminders, without Telegram. The mechanism is an owner decision (for example a macOS notification from a local scheduler, or the dashboard itself).
 - Verification: test the schedule and timezone, retries, and that no photos or raw chats appear in any notification.
 - Depends on: 4, 7, 13. Likely files: scheduler config, schedules, tests. Scope: M.
@@ -136,7 +136,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 
 ## Task 19: View reports and metrics
 - Status (2026-12-07, F-45): done on synthetic data. `frontend/src/lib/server/reports/list.ts` (lists saved reports, newest first, plain text) and `frontend/src/lib/components/MetricsCard.svelte` / `ReportsCard.svelte`, wired into `+page.server.ts` and `+page.svelte`. Tests: 2 for the list. Not checked in a browser (needs a passkey sign-in). Animated landing page: draft spec for review in `specs/001-implementation-decisions/animated-landing-page.md` (F-53); not built.
-- Status (2026-12-07, F-37): not started. Depends on 15, 17a and 18. Browser checks need a passkey sign-in.
+- Status (2026-12-07, F-45, F-53): dashboard views done on synthetic data (metrics, saved reports, reminders, album). The animated landing page is a draft spec awaiting the owner's decisions. Browser checks need a passkey sign-in.
 - [ ] Add authenticated dashboard views for metrics, OpenUI-rendered reports as animated landing pages, and the album. Respect reduced motion and audience rules.
 - Verification: browser-check access, responsiveness, reduced motion, empty and error states, and report content with synthetic fixtures.
 - Depends on: 12, 15, 17a, 18. Likely files: dashboard views, styles, browser tests. Scope: M; split by view if needed.
