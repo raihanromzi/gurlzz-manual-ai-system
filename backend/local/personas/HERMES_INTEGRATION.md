@@ -67,3 +67,6 @@ in the real-data gate (row 3).
 - The running gateway (`hermes gateway run`, launched by `backend/local/native/run-hermes.sh`) has `HERMES_HOME=/Users/raihanromzi/hermes-native/data` (checked in the process environment).
 - So the live file is **`~/hermes-native/data/SOUL.md`** (667 bytes, Dec 6). `~/.hermes/SOUL.md` (668 bytes, Oct 9) is not read by the running gateway. The two files differ. The earlier note that named `~/.hermes/SOUL.md` as live was wrong.
 - Any persona change goes to `~/hermes-native/data/SOUL.md`, after the owner's review. No change has been made.
+
+### Update 2026-12-07: two profiles
+- Profiles `dr-love` and `mr-analytics` exist under `~/.hermes/profiles/`, not started. Their `config.yaml` matches the live stack's 9router route (F-66). Still needed: the owner adds `NINEROUTER_API_KEY` to each profile's `.env`, chooses each profile's Honcho workspace, and approves the persona SOUL.md text. See `specs/001-implementation-decisions/soul-proposal.md`.

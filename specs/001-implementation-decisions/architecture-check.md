@@ -502,3 +502,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 ### F-65: The live SOUL.md is `~/hermes-native/data/SOUL.md` (2026-12-07)
 - The running Hermes gateway has `HERMES_HOME=~/hermes-native/data` (process environment, `run-hermes.sh`). `load_soul_md` reads SOUL.md from that home. `~/.hermes/SOUL.md` is not read. Earlier notes that named `~/.hermes/SOUL.md` were wrong and are corrected in `backend/local/personas/HERMES_INTEGRATION.md`.
 - No SOUL.md or persona change was made.
+
+### F-66: Two Hermes profiles created, not started (owner decision, 2026-12-07)
+- **Created**: `dr-love` and `mr-analytics` (`hermes profile create`, no clone, so no secrets or channels were copied). Homes are `~/.hermes/profiles/<name>/`. Gateways are stopped.
+- **Found and fixed before any start**: a new profile defaults to `provider: openai-codex` at `chatgpt.com`, which bypasses 9router and the privacy rules. Both profiles' `config.yaml` now use the same route as the live stack (`provider: custom`, `base_url: http://127.0.0.1:20128/v1`, model `Production Key/deepseek-v4-flash`, no tools on the API endpoint, Honcho memory). The repo copy `backend/local/hermes/config.yaml` also pointed at a Docker host; fixed to `127.0.0.1`.
+- **Not done**: the profiles' `.env` files are Hermes defaults. `NINEROUTER_API_KEY` is missing in both, and the owner adds it (no value was copied or shown). SOUL.md in each profile is still the generic Hermes text; the persona text is waiting for the owner's approval (`soul-proposal.md`).
+- **Decision needed**: which Honcho workspace each persona uses. Both use the default unless set, which would mix their memories.
