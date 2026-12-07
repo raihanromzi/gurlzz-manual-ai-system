@@ -479,3 +479,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 ### F-61: Relay privacy terms read; option B questions drafted (2026-12-07)
 - **Result**: `kelontongai.id/privacy` (last updated 24 Jul 2026) says prompts go to the selected provider, whose policy applies; it makes no training or retention commitment of its own; storage location is not stated. Earlier searches had missed these pages.
 - **Gate**: row 3 stays open. The owner must send the written questions in `provider-retention-review.md` (section 9) and record the answers.
+
+### F-62: Owner reports her agreement (2026-12-07)
+- **Reported by the owner**: she agreed to the consent text for the project as it is being built. No name or signature is recorded in the repo.
+- **Not done by the system**: consent becomes active only when the owner records the agreement in the dashboard (passkey sign-in, owner only). The system does not record it.
+- **Check before relying on it**: the agreed text covers chat lines sent through a router to an AI provider, the reports, and deletion. Personas and the Honcho memory are not named in the text; confirm the text covers them, or extend it.
+- **Still open**: the privacy and security review before any real chat is sent (owner's gate).
