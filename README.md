@@ -28,7 +28,9 @@ The repository currently holds the approved design and the implementation plan. 
 | Task 10: real-data gate | Document written (F-34). Real data is not accepted until the owner closes the gate items. See [specs/001-implementation-decisions/real-data-gate.md](specs/001-implementation-decisions/real-data-gate.md) |
 | Task 13: personas | Drafts in [personas/](personas/) (F-35), owner-reviewed decisions recorded. Selected-line context builder with 10 synthetic tests (F-36). Not installed in Hermes; no live request trace yet |
 | Task 20: runbook | Draft at [docs/runbook.md](docs/runbook.md) (F-37), partly verified |
-| Tasks 14–19 | Not started (F-37); several need owner decisions (consent wording, provider retention). See [tasks/todo.md](tasks/todo.md) |
+| Task 14: derived memory | Rebuild module tested against a fake Honcho (F-39). Not run against live Honcho |
+| Task 15: analysis | Diary metrics with sample size, confidence and sources (F-39). Chat-based metrics not started |
+| Tasks 16–19 | Not started (F-37); several need owner decisions (consent wording, provider retention). See [tasks/todo.md](tasks/todo.md) |
 | Design system | Binance reference and dashboard rules. See [DESIGN.md](frontend/DESIGN.md) |
 | CI | GitHub Actions runs verify and the Docker check on every push and pull request. See [ci.yml](.github/workflows/ci.yml) |
 | Code, build, tests | Task 3 skeleton in `frontend/` (SvelteKit + TypeScript, synthetic fixtures). `npm run verify` passes. Backend stack and native Mac scripts in `backend/`. See [AGENTS.md](AGENTS.md#commands-verified) |

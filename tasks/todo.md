@@ -87,6 +87,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Status (2026-12-07): persona drafts written for owner review (F-35): `personas/dr_love.md` and `personas/mr_analytics.md`. Not installed. The live personality is still `~/.hermes/SOUL.md`, and no runtime config was changed. Not done: owner approval of the scopes, installing the files into Hermes, the selected-line context builder, and the synthetic prompt-injection and request-trace checks. Those need the running Hermes and 9router route.
 
 ## Task 14: Rebuild derived memory
+- [x] Rebuild module written (F-39): `frontend/src/lib/server/memory/rebuild.ts`. It writes the vault's normalized chats into a throwaway workspace (name must match `rebuild-*`; the real `hermes` workspace is refused; localhost only). Tombstoned uploads are not read. Peer ids are hashes of sender names. Tests: 6 with a fake Honcho. Not done: a run against live Honcho (needs a throwaway rebuild and a model route check); the explicit reset uses the existing `deleteHonchoWorkspace`; the rebuild into her real workspace is the owner's decision.
 - Status (2026-12-07, F-37): not done. Honcho is running on localhost. A rebuild would write her chats into the real `hermes` workspace, which is an owner decision. The rebuild and deleted-marker checks need a throwaway workspace and a trace of which lines leave the Mac. Owner: say whether to rebuild, and against which workspace.
 - [ ] Connect the local Honcho to Hermes using the proved configuration, with the vault as the source and an explicit rebuild operation.
 - Verification: rebuild synthetic memory from the vault, verify that only selected lines leave the Mac, and test that deleted markers do not return.
@@ -96,7 +97,8 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [ ] Exercise diary, album, personas and memory rebuild using synthetic content.
 
 ## Task 15: Add evidence-based analysis
-- Status (2026-12-07, F-37): not started. Depends on 13 and 14, and 14 is blocked (above).
+- [~] Part 1 done (F-39): diary metrics in `frontend/src/lib/server/analysis/diary-metrics.ts`: weekly and overall mood means with sample size, a confidence level, source dates, missing days counted apart from zero, withdrawn dates removed first, and feeling counts. Thresholds (3, 14, 28 scored days) are a proposal for owner review. 8 tests. Not done: interest progress, personality map and relationship mood (these need chat analysis through the model, so Task 16's route decision comes first).
+- Status (2026-12-07, F-37): see part 1 above.
 - [ ] Define and generate interest progress, personality map, mood and growth metrics with uncertainty, dated evidence and appropriate persona scope.
 - Verification: fixture tests for missing and contradictory evidence, score definitions, provenance and withdrawal behavior.
 - Depends on: 9, 11, 13, 14. Likely files: analysis rules, vault output, tests. Scope: M; split individual metric implementations if needed.
