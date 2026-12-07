@@ -127,3 +127,26 @@ The owner withdrew option A. Ollama is not to be used in this project. The chat 
 
 Still open for gate row 3: the terms of the paid model's provider (the relay, or a provider the owner
 picks under option B or C). The owner has not yet said which model or which terms path to take.
+
+## 9. Option B: the relay's published terms (read 2026-12-07)
+
+Earlier searches found no relay terms. The relay's own pages are at `https://kelontongai.id/privacy` and `https://kelontongai.id/terms` (privacy policy last updated 24 July 2026, in Indonesian). What they say about her lines:
+
+- **Prompts and responses** pass through the relay gateway to its internal services and to "the model provider selected". The relay says it does not sell prompt or response content.
+- **Provider processing** "may follow the relevant provider's privacy policy". So the relay defers to the vendor; it gives no commitment of its own on training or retention of prompt content.
+- **Operational logs** are kept only as needed for diagnosis and the service's retention policy. Detailed usage logs shown as 24-hour history are deleted automatically after their retention period. No number of days is given for prompt content.
+- **Aggregate usage** may be kept longer "without storing prompt and response content". This is a statement about aggregates, not a promise that prompts are never stored.
+- **Storage location** and **training use by the relay** are not stated.
+
+Conclusion: the relay's terms do not answer the retention question for her lines. The vendor of the model the owner selects in 9router decides the rest, and that is not yet confirmed. Gate row 3 stays open.
+
+### Written questions for the owner to send (the system does not send them)
+
+To KelontongAI (sales or support):
+1. Does the gateway store prompt and response content, and for how long? Is any of it stored after the response is returned?
+2. Is any prompt or response content used to train or improve models, by KelontongAI or by any provider it routes to?
+3. In which country are prompts, responses and logs stored, and which provider receives each request?
+4. For the model I select in 9Router, which provider serves it, and what are that provider's retention and training terms for API traffic? Can you confirm them in writing?
+5. Is there a zero data retention option, and does it apply to this model?
+
+To DeepSeek (only if the selected model is DeepSeek's, routed directly or through a relay): whether API inputs are excluded from training, and their retention period for API traffic.

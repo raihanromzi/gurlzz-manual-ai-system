@@ -475,3 +475,7 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 ### F-60: Option A withdrawn; chat model stays on 9router (owner, 2026-12-07)
 - **Direction**: no local model and no Ollama in this project. The chat model runs through 9router with the paid model the owner selects there.
 - **Not changed**: routing, 9router settings, and the relay. Gate row 3 stays open until the owner picks the model's provider terms (option B or C in `provider-retention-review.md`).
+
+### F-61: Relay privacy terms read; option B questions drafted (2026-12-07)
+- **Result**: `kelontongai.id/privacy` (last updated 24 Jul 2026) says prompts go to the selected provider, whose policy applies; it makes no training or retention commitment of its own; storage location is not stated. Earlier searches had missed these pages.
+- **Gate**: row 3 stays open. The owner must send the written questions in `provider-retention-review.md` (section 9) and record the answers.
