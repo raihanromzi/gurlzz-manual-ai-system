@@ -1,16 +1,16 @@
 import type { PageServerLoad } from './$types';
-import { loadState } from '../lib/server/auth/passkey-state';
-import { CONSENT_TEXT_VERSION, DELETION_CATEGORIES } from '../lib/server/consent/consent';
-import { readConsent } from '../lib/server/consent/store';
-import { withdrawnDates } from '../lib/server/consent/withdrawal';
-import { CONSENT_FILE, defaultPaths } from '../lib/server/deletion/config';
-import { diaryMetrics } from '../lib/server/analysis/diary-metrics';
-import { listReports } from '../lib/server/reports/list';
-import { DIARY_TEXT, EXPORT_TEXT, diaryReminderDue } from '../lib/server/reminders/schedule';
-import { exportReminderDue, readSettings } from '../lib/server/reminders/settings';
-import { REMINDER_FILE } from '../lib/server/deletion/config';
-import { listEntries, loadEntry } from '../lib/server/diary/diary';
-import { listPhotos } from '../lib/server/photos/store';
+import { loadState } from '../../lib/server/auth/passkey-state';
+import { CONSENT_TEXT_VERSION, DELETION_CATEGORIES } from '../../lib/server/consent/consent';
+import { readConsent } from '../../lib/server/consent/store';
+import { withdrawnDates } from '../../lib/server/consent/withdrawal';
+import { CONSENT_FILE, defaultPaths } from '../../lib/server/deletion/config';
+import { diaryMetrics } from '../../lib/server/analysis/diary-metrics';
+import { listReports } from '../../lib/server/reports/list';
+import { DIARY_TEXT, EXPORT_TEXT, diaryReminderDue } from '../../lib/server/reminders/schedule';
+import { exportReminderDue, readSettings } from '../../lib/server/reminders/settings';
+import { REMINDER_FILE } from '../../lib/server/deletion/config';
+import { listEntries, loadEntry } from '../../lib/server/diary/diary';
+import { listPhotos } from '../../lib/server/photos/store';
 
 export const load: PageServerLoad = () => {
 	const passkeys = loadState().passkeys.map((p) => ({

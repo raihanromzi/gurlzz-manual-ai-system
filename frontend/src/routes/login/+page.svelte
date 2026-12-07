@@ -64,46 +64,50 @@
 	}
 </script>
 
-<Card.Root class="mx-auto my-auto w-full max-w-md">
-	<Card.Header>
-		<Card.Title class="text-xl font-semibold">Sign in</Card.Title>
-		<Card.Description>Sign in with your username and password, or with a passkey.</Card.Description>
-	</Card.Header>
-	<Card.Content class="flex flex-col gap-4">
-		{#if message}
-			<Alert.Root variant="destructive">
-				<Alert.Description>{message}</Alert.Description>
-			</Alert.Root>
-		{/if}
-		<form class="flex flex-col gap-3" onsubmit={signInWithPassword}>
-			<div class="flex flex-col gap-1">
-				<Label for="username">Username</Label>
-				<Input
-					id="username"
-					name="username"
-					autocomplete="username"
-					bind:value={username}
-					required
-				/>
+<div class="flex min-h-screen items-center justify-center p-6">
+	<Card.Root class="w-full max-w-md">
+		<Card.Header>
+			<Card.Title class="text-xl font-semibold">Sign in</Card.Title>
+			<Card.Description>
+				Sign in with your username and password, or with a passkey.
+			</Card.Description>
+		</Card.Header>
+		<Card.Content class="flex flex-col gap-4">
+			{#if message}
+				<Alert.Root variant="destructive">
+					<Alert.Description>{message}</Alert.Description>
+				</Alert.Root>
+			{/if}
+			<form class="flex flex-col gap-3" onsubmit={signInWithPassword}>
+				<div class="flex flex-col gap-1">
+					<Label for="username">Username</Label>
+					<Input
+						id="username"
+						name="username"
+						autocomplete="username"
+						bind:value={username}
+						required
+					/>
+				</div>
+				<div class="flex flex-col gap-1">
+					<Label for="password">Password</Label>
+					<Input
+						id="password"
+						name="password"
+						type="password"
+						autocomplete="current-password"
+						bind:value={password}
+						required
+					/>
+				</div>
+				<Button type="submit" class="w-full" disabled={busy}>Sign in</Button>
+			</form>
+			<div class="flex items-center gap-2 text-sm text-muted-foreground">
+				<span class="h-px flex-1 bg-border"></span>or<span class="h-px flex-1 bg-border"></span>
 			</div>
-			<div class="flex flex-col gap-1">
-				<Label for="password">Password</Label>
-				<Input
-					id="password"
-					name="password"
-					type="password"
-					autocomplete="current-password"
-					bind:value={password}
-					required
-				/>
-			</div>
-			<Button type="submit" class="w-full" disabled={busy}>Sign in</Button>
-		</form>
-		<div class="flex items-center gap-2 text-sm text-muted-foreground">
-			<span class="h-px flex-1 bg-border"></span>or<span class="h-px flex-1 bg-border"></span>
-		</div>
-		<Button variant="outline" class="w-full" onclick={signIn} disabled={busy}>
-			Sign in with passkey
-		</Button>
-	</Card.Content>
-</Card.Root>
+			<Button variant="outline" class="w-full" onclick={signIn} disabled={busy}>
+				Sign in with passkey
+			</Button>
+		</Card.Content>
+	</Card.Root>
+</div>

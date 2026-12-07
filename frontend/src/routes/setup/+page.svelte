@@ -64,44 +64,46 @@
 	}
 </script>
 
-<Card.Root class="mx-auto my-auto w-full max-w-md">
-	<Card.Header>
-		<Card.Title class="text-xl font-semibold">Set up passkeys</Card.Title>
-		<Card.Description>
-			Register two passkeys on two devices. The second one is the recovery method: if you lose one
-			device, the other still signs you in.
-		</Card.Description>
-	</Card.Header>
-	<Card.Content class="flex flex-col gap-4">
-		{#if status}
-			<p class="text-sm text-muted-foreground">
-				{status.passkeys} of {status.maxPasskeys} registered.
-			</p>
-			{#if status.passkeys < status.maxPasskeys}
-				{#if !status.authenticated}
-					<div class="flex flex-col gap-2">
-						<Label for="setup-token">Setup token</Label>
-						<Input
-							id="setup-token"
-							type="password"
-							autocomplete="off"
-							spellcheck="false"
-							bind:value={setupToken}
-						/>
-						<p class="text-xs text-muted-foreground">
-							Copy it from the token file named in the server log. Paste it without extra spaces.
-						</p>
-					</div>
+<div class="flex min-h-screen items-center justify-center p-6">
+	<Card.Root class="w-full max-w-md">
+		<Card.Header>
+			<Card.Title class="text-xl font-semibold">Set up passkeys</Card.Title>
+			<Card.Description>
+				Register two passkeys on two devices. The second one is the recovery method: if you lose one
+				device, the other still signs you in.
+			</Card.Description>
+		</Card.Header>
+		<Card.Content class="flex flex-col gap-4">
+			{#if status}
+				<p class="text-sm text-muted-foreground">
+					{status.passkeys} of {status.maxPasskeys} registered.
+				</p>
+				{#if status.passkeys < status.maxPasskeys}
+					{#if !status.authenticated}
+						<div class="flex flex-col gap-2">
+							<Label for="setup-token">Setup token</Label>
+							<Input
+								id="setup-token"
+								type="password"
+								autocomplete="off"
+								spellcheck="false"
+								bind:value={setupToken}
+							/>
+							<p class="text-xs text-muted-foreground">
+								Copy it from the token file named in the server log. Paste it without extra spaces.
+							</p>
+						</div>
+					{/if}
+					<Button class="w-full" onclick={register} disabled={busy}>Register a passkey</Button>
+				{:else}
+					<p class="text-sm">Setup is complete. <a class="underline" href="/login">Sign in</a>.</p>
 				{/if}
-				<Button class="w-full" onclick={register} disabled={busy}>Register a passkey</Button>
-			{:else}
-				<p class="text-sm">Setup is complete. <a class="underline" href="/login">Sign in</a>.</p>
 			{/if}
-		{/if}
-		{#if message}
-			<Alert.Root variant={error ? 'destructive' : 'default'}>
-				<Alert.Description>{message}</Alert.Description>
-			</Alert.Root>
-		{/if}
-	</Card.Content>
-</Card.Root>
+			{#if message}
+				<Alert.Root variant={error ? 'destructive' : 'default'}>
+					<Alert.Description>{message}</Alert.Description>
+				</Alert.Root>
+			{/if}
+		</Card.Content>
+	</Card.Root>
+</div>

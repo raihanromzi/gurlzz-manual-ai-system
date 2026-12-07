@@ -664,3 +664,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Unchanged**: all handlers, consent wording on the server, delete scope, the passkey and reminder logic.
 - **Checks**: `npm run lint`, `npm run check` (0 errors, 0 warnings), `npm test` (156 pass), `npm run build`. The dashboard was restarted on the new build and read in the browser (signed in as the synthetic test account). Write paths (stop, delete, diary save, import, photo upload) were not exercised on the owner's store; their route tests cover them.
 - **Svelte MCP**: not connected in this session, so the `svelte-autofixer` step could not run. Re-run it when the MCP is connected.
+
+## F-88: dashboard shell with sidebar and sections (owner feedback 2026-12-07)
+- **What**: the dashboard moved to the `(app)` route group (URL unchanged). It has a sidebar with section links, a top bar showing the consent state, and sections for overview, diary, chats, photos, reports, her data, and security. Login and setup are centred cards on their own wrapper. The root layout is plain.
+- **Why**: the owner found the single long column dated. Sections use anchors, with no duplicate section headings.
+- **Checks**: `npm run verify` passes (0 lint, check or test errors; 156 tests pass). The dashboard was restarted; the login page was checked in the browser. The dashboard body needs a sign-in, so its layout was not checked in the browser this time.
