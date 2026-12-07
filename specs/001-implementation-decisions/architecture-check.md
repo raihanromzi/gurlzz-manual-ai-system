@@ -530,3 +530,7 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - Behaviour: for those two profiles only, the plugin takes words from the user's message, selects matching vault chat lines through `context.py` (caps, media and excluded records skipped, photos refused, escaped data block), and returns the block as context. Hermes adds it at API time and does not save it to history. Other profiles get nothing. Errors fail closed with no context; logs carry the error type and count, never text.
 - Checked: 5 synthetic plugin tests plus the 10 context tests pass. Through Hermes's plugin manager with a synthetic vault (`HERMES_VAULT_DIR` set to a scratch folder), the `dr-love` profile returns the expected block.
 - Not done: a live model request from a started profile; the real vault is still empty, so nothing from real chats reaches the model. Real chat lines go out only after the real-data gate (privacy and security review) closes.
+
+## F-71: profile SOUL texts applied (owner approval, 2026-12-07)
+- Applied `soul-proposal.md` option 1 to `~/.hermes/profiles/dr-love/SOUL.md` and option 2 to `~/.hermes/profiles/mr-analytics/SOUL.md`. Base paragraph kept (decision 2 default). Previous files backed up to `~/hermes-native/backups/*.before-2026-12-07`. Mode 600.
+- Not checked yet: the recorded system prompt from a started profile (verification plan steps 2 to 4). Profiles are not started.

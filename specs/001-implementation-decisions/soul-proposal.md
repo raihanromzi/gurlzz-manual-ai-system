@@ -1,6 +1,6 @@
 # Proposed SOUL.md change (DRAFT for owner review, 2026-12-07)
 
-Status: **proposal. Not applied.** Nothing in `~/hermes-native/data/SOUL.md` has been changed.
+Status (2026-12-07): **approved by the owner and applied to the two profile SOUL files** (F-71): option 1 to `~/.hermes/profiles/dr-love/SOUL.md` and option 2 to `~/.hermes/profiles/mr-analytics/SOUL.md`, with the base paragraph kept (decision 2 default). The main `~/hermes-native/data/SOUL.md` was not changed by this step. Live request checks are still to do (verification plan below, steps 2 to 4).
 
 ## Target
 
