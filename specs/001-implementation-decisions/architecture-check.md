@@ -544,3 +544,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - Decision 3: held. It waits for a clean decision 2 trace, which must show the context block.
 - Decision 5: pending. Suggested names: `hermes-dr-love` and `hermes-mr-analytics` (the main workspace stays `hermes`). Not created.
 - Decision 6: held for scope. The `hermes` workspace has 9,997 conclusions. A crude pattern (synthetic, ignore-all-rules, api says and similar) matched 98. Many others start with `hermes states` (2,982) or `api is` (505). Need the owner's rule before any deletion. Read-only; nothing deleted.
+
+## F-73: decision 6 done: all Honcho conclusions in the hermes workspace deleted (owner choice, 2026-12-07)
+- Before: 9,997 conclusions (9,991 created 2026-12-06, 6 on 2026-12-07). No real chat had been loaded, so all came from synthetic tests and the echo loop (F-20).
+- Action: DELETE on each conclusion id through the Honcho API (`DELETE /v3/workspaces/hermes/conclusions/{id}`). 9,997 deleted, 0 failed. Remaining conclusions: 0.
+- Not touched: the 440 sessions and their messages in the `hermes` workspace, and the workspace itself. These are still there. Deleting them is a separate owner decision.
+- Ids of the deleted conclusions are kept outside the repo in the session scratchpad (`decision6-deleted-conclusion-ids.txt`). Content is not kept.
