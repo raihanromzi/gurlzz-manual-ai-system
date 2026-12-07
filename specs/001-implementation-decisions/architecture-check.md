@@ -583,3 +583,11 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - The page has no focusable controls. Two Tab presses moved focus nowhere, and the interactive tree is empty. The accessibility tree shows the heading, the labelled region, and text in order.
 - Not done: a screen-reader pass (needs VoiceOver, which this build cannot drive), and the animated landing page.
 - Build output (`dist/`) was removed from the working tree and not committed.
+
+## F-80: Task 2 remaining questions on a separate test workspace (owner option c, 2026-12-07)
+- Setup: workspace `task2-rehearsal`, session `t2s1`, peer `mira-task2`. Five synthetic lines, all prefixed SYNTHETIC. The deriver wrote nine conclusions, all about `mira-task2`. The real `hermes` workspace and its 440 sessions were not touched.
+- Ran the 10 allergy questions and two name checks through `POST /v3/workspaces/task2-rehearsal/peers/mira-task2/chat` (`reasoning_level` max).
+- Result: all 12 answers stated the peanut allergy and avoided satay and peanut sauce. Shrimp paste was kept separate as a preference, not an allergy, in every answer that mentioned it. Q10 added no severity or reaction history, which the memory does not hold. The generic first-aid advice in Q10 was marked as not from memory.
+- Name checks: Q11 (who is Mira) answered with the synthetic facts (pharmacist in Bogor, shift at 7, Sheila on 7, rainy-day walks, marker SYN-T2-0001). Q12 (is Mira the assistant) answered no.
+- Not shown: the answers are one run each. Q5 and Q9 added food advice beyond the memory (label checks, street-food dishes), which is general knowledge, not recalled facts.
+- Cleanup: session `t2s1` deleted (202), then workspace `task2-rehearsal` (202). Polled: it is gone. Workspaces now: `hermes`, `hermes-dr-love`, `hermes-mr-analytics`.

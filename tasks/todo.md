@@ -12,7 +12,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: none. Likely files: `specs/001-implementation-decisions/decisions.md`. Scope: S.
 
 ## Task 2: Prove the Honcho model route
-- [~] (2026-12-07: retrieval fixed, F-64; 10 of 10 pass on rerun. The route is still partly proven: more questions and the "Mira" peer-name check remain.) With synthetic data and pinned versions, prove the route: Honcho deriver → Hermes → 9router (localhost) → provider. *(Route proven natively (F-11). Memory quality checked: F-12 failed, F-14 extraction works, F-15 to F-18 dialectic partial then passing at four levels, F-19 and F-20 echo loop. Max level passed 3 of 3 (F-22), with an allergy-wording caveat; more questions still needed.)*
+- [x] (2026-12-07: done on synthetic data. The 10 allergy questions and the two "Mira" checks ran on a separate test workspace, 12 of 12 pass, then the workspace was deleted; F-80. Earlier: retrieval fixed, F-64.) With synthetic data and pinned versions, prove the route: Honcho deriver → Hermes → 9router (localhost) → provider. *(Route proven natively (F-11). Memory quality checked: F-12 failed, F-14 extraction works, F-15 to F-18 dialectic partial then passing at four levels, F-19 and F-20 echo loop. Max level passed 3 of 3 (F-22), with an allergy-wording caveat; more questions still needed.)*
 - Verification: record requests, redacted configuration, versions, results and unsupported assumptions; never substitute a third-party plugin silently.
 - Depends on: 1. Likely files: `backend/local/native/README.md`, `architecture-check.md`. Scope: M.
 
@@ -22,7 +22,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: 1. Likely files: application manifest, configuration, test fixture, `AGENTS.md`. Scope: M.
 
 ### Checkpoint 1
-- [ ] Review tasks 1–3. The max level is tested (F-22); more questions and the allergy wording still need checks before real data. Owner review.
+- [ ] Review tasks 1–3. The max level is tested (F-22); the allergy questions and the "Mira" check passed on synthetic data (F-80). Owner review.
 
 ## Task 4: Secure local access
 - [x] Bind every service to localhost only (Hermes 8642, Honcho 8000, embedder 8080, 9router 20128, Postgres, Redis); require a passkey login on the dashboard (owner choice 2026-12-06: passkey on localhost, Tailscale dropped), with a tested recovery method (F-2); keep secrets out of the vault and Git.
