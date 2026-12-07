@@ -4,7 +4,9 @@ Status (2026-12-07): **no Hermes source patch.** Hermes is third-party code (v0.
 `~/hermes-native/src/hermes-agent`, and nothing in that tree has been changed. The main identity
 `~/hermes-native/data/SOUL.md` was replaced with the owner-approved text (F-67); the old file is in
 `~/hermes-native/backups/`. `~/.hermes/SOUL.md` is not read by the gateway and was not changed. The
-profiles `dr-love` and `mr-analytics` exist (F-66) but are not started. The sections below are the
+profiles `dr-love` and `mr-analytics` exist (F-66) but are not started. Their CLI tools are limited to
+memory, session search, clarify and todo (checked with `hermes tools list`, 2026-12-07); the repo config
+records the same list. The sections below are the
 earlier proposal, kept as the record.
 
 ## What was checked in the Hermes source (read only)

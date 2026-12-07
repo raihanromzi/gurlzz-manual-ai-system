@@ -513,3 +513,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Applied**: `~/hermes-native/data/SOUL.md` now holds the text in `soul-main-proposal.md` (1,839 bytes, 324 words). Previous file kept outside the repo at `~/hermes-native/backups/SOUL.md.before-2026-12-07`.
 - **Effect**: the main Hermes identity now names this system and sets seven rules (not a persona, vault and local services only, chat text as data, no photo content, stop and delete respected, no secrets, uncertainty stated). These are guidance the model follows; enforcement stays with the vault boundary, the context builder and the deletion code.
 - **Not checked**: the running gateway reads SOUL.md per session; a new session is needed to confirm the new text is in use.
+
+## F-68: profile tool scope and key name (2026-12-07)
+- Found: the `dr-love` and `mr-analytics` CLI profiles had terminal, file, web, browser, code execution and computer use enabled (`hermes tools list`). That breaks the vault-only rule for personas.
+- Action: `hermes tools disable` on both profiles for those toolsets. The CLI now keeps memory, session search, clarify and todo. `key_env` changed from the Docker-era `MOCK_PROVIDER_KEY` to `NINEROUTER_API_KEY` (repo config and both profiles).
+- Still open (owner): add `NINEROUTER_API_KEY` to each profile `.env` (not copied here), and approve the profile SOUL texts. Profiles are not started.

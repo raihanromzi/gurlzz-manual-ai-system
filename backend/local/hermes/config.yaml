@@ -5,12 +5,20 @@ model:
   default: Production Key/deepseek-v4-flash
   provider: custom
   base_url: http://127.0.0.1:20128/v1
-  key_env: MOCK_PROVIDER_KEY
+  key_env: NINEROUTER_API_KEY
 
 # No tools on the API endpoint: the default gives agent work the local,
 # unsandboxed terminal. Chat completions need no tools.
+# The CLI keeps only memory, session search, clarify and todo. Terminal, file, web, browser,
+# code execution, vision, media, skills, cron, delegation and computer use are disabled so the
+# personas cannot reach beyond the vault (Task 13). Profiles get this by `hermes tools disable`.
 platform_toolsets:
   api_server: []
+  cli:
+    - clarify
+    - memory
+    - session_search
+    - todo
 
 # Honcho memory plugin (pinned by hermes-honcho/fetch-plugin.sh). Its server is the local
 # Honcho API; the native start script sets HONCHO_BASE_URL, so no turn goes to api.honcho.dev.
