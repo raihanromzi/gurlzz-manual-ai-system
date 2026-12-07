@@ -34,4 +34,5 @@ Agreed by: ______________  Date: ____________
 1. The provider's name and its retention terms (decision 9 still lists these as open). **Now more pressing:** the 9router default pick rotates, so the set of providers that may receive her lines is not fixed. The text needs the list of possible providers, or a rule for them, before real use.
 2. Whether she should agree again, since her earlier consent was for a cloud provider from the start. **Answered 2026-12-07:** she said yes to this text. Still to record: the agreement date and her name in the dashboard, not in this file.
 3. "No backups" is true only while decision 10 stands.
-4. Language: an Indonesian version may be needed. (Still open.)
+4. Language: an Indonesian version may be needed. **Draft written 2026-12-07** in `consent-draft.id.md` (not agreed; the owner checks the wording and the register).
+5. **Proposed wording for the providers (not agreed, not in the text above):** the router picks a model from the providers available at that time, and the list can change. The list and the retention terms are to be confirmed before real use (see `provider-retention-review.md`, section 7). The Indonesian draft carries the same proposal.
