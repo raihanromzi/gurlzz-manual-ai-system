@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile, access } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile, access } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -48,22 +48,21 @@ describe('vault history rewrite', () => {
 		// The deletion removes the chat and report files from the working tree.
 		await rm(path.join(vault, 'chats'), { recursive: true, force: true });
 		await rm(path.join(vault, 'reports'), { recursive: true, force: true });
+		await rm(path.join(vault, 'diary'), { recursive: true, force: true });
 
 		const commits = await rewriteVaultHistory(vault, HISTORY_PATHS);
 		expect(commits).toBe(2);
 
-		for (const text of ['SYNTH-CHAT-TEXT', 'SYNTH-REPORT-TEXT']) {
+		for (const text of ['SYNTH-CHAT-TEXT', 'SYNTH-REPORT-TEXT', 'SYNTH-DIARY-TEXT']) {
 			const hits = git('rev-list', '--all', '--objects');
 			expect(hits).not.toContain(text);
 			expect(git('log', '--all', '-S', text, '--oneline')).toBe('');
 		}
-		// Diary history is not in the rewrite list, so it is kept as it was.
-		expect(git('log', '--all', '-S', 'SYNTH-DIARY-TEXT', '--oneline')).not.toBe('');
+		// Diary is in the rewrite list (F-48), so its old text is gone too.
+		expect(git('log', '--all', '-S', 'SYNTH-DIARY-TEXT', '--oneline')).toBe('');
 		// The working tree is unchanged: the deleted folders stay deleted.
 		expect(await exists(path.join(vault, 'chats'))).toBe(false);
-		expect(await readFile(path.join(vault, 'diary', '2026-12-02.md'), 'utf8')).toBe(
-			'SYNTH-DIARY-TWO\n'
-		);
+		expect(await exists(path.join(vault, 'diary'))).toBe(false);
 		// The rewritten branch has the same number of commits and a clean index.
 		expect(git('rev-list', '--count', 'HEAD')).toBe('2');
 		expect(git('status', '--porcelain')).toBe('');

@@ -17,6 +17,7 @@
 
 	const LABELS: Record<string, string> = {
 		vault_chats: 'Chats in the vault',
+		diary: 'Diary entries',
 		raw_exports: 'Raw exports',
 		vault_history: 'Vault git history',
 		analysis_reports: 'Analysis reports',

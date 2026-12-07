@@ -405,3 +405,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Tests**: 5 real-git tests in a temp vault (`history.test.ts`): the deleted text is gone from every commit, the diary history is kept, the working tree is unchanged, a remote is refused, unsafe paths are refused.
 - **Not covered yet (open)**: (a) diary files: no deletion category covers them, so a full deletion neither deletes them nor rewrites their history; a diary category and worktree delete are needed first. (b) Time Machine backups keep old copies until they expire. (c) The provider's copies (F-41) are not affected. The rewrite has not been run on the real vault.
 
+### F-48: Diary is a deletion category (owner decision, 2026-12-07)
+- **Decision**: "Yes, add it". The diary folder is now a deletion category (`diary`) and is in every full deletion. Its history is rewritten with the chat and report history (`HISTORY_PATHS` = chats, reports, diary).
+- **Implementation**: `consent.ts` (category list, order after `vault_chats`), `config.ts` (inventory: `diary/` directory, removed with tombstones), `vault.ts` (history paths), dashboard label "Diary entries". Tests updated: the consent test, the inventory test, and the history test, which now expects the diary text gone from every commit. `npm run verify`: 121 passed, 2 opt-in skipped.
+- **Still open**: Photos are not in any category (the earlier open item a). Time Machine backups keep old copies until they expire. The rewrite has not run on the real vault; it runs only when a full deletion is requested.
+

@@ -19,6 +19,7 @@ export type ConsentEvent =
 /** Copies on this Mac that a deletion request can reach. Provider-side copies are not listed. */
 export const DELETION_CATEGORIES = [
 	'vault_chats',
+	'diary',
 	'raw_exports',
 	'vault_history',
 	'analysis_reports',

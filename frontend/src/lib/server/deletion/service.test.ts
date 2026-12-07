@@ -113,7 +113,7 @@ describe('delete her data', () => {
 });
 
 describe('default inventory', () => {
-	it('names every category the deletion list needs, and never the diary', () => {
+	it('names every category the deletion list needs, and the diary folder only under the diary category', () => {
 		const inv = buildInventory();
 		const labels = Object.values(inv)
 			.flat()
@@ -123,6 +123,15 @@ describe('default inventory', () => {
 		const paths = Object.values(inv)
 			.flat()
 			.flatMap((t) => (t.kind === 'dir' ? [t.path] : t.kind === 'files' ? t.paths : []));
-		expect(paths.join(' ')).not.toMatch(/diary/i);
+		expect(inv.diary?.map((t) => (t.kind === 'dir' ? t.path : ''))).toEqual([
+			expect.stringMatching(/\/diary$/)
+		]);
+		expect(
+			Object.entries(inv)
+				.filter(([, ts]) =>
+					ts.some((t) => t.kind !== 'external' && JSON.stringify(t).includes('/diary'))
+				)
+				.map(([k]) => k)
+		).toEqual(['diary']);
 	});
 });

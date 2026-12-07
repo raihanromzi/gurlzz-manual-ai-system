@@ -12,8 +12,8 @@ Events: `agree(version)` (from pending or stopped), `stop` (from active only). R
 ## Deletion scope
 - Full request: every category in `DELETION_CATEGORIES`.
 - Partial request: only the named categories. An empty or unknown list is refused.
-- Categories: `vault_chats`, `raw_exports`, `vault_history` (git history), `analysis_reports`, `honcho_memory`, `hermes_memory`, `hermes_logs`, `trash`.
-- Never in scope: the diary. Provider-side copies are not a category: the system cannot delete them, and the consent text says so.
+- Categories: `vault_chats`, `diary`, `raw_exports`, `vault_history` (git history), `analysis_reports`, `honcho_memory`, `hermes_memory`, `hermes_logs`, `trash`.
+- The diary is a category (`diary`, added by F-48) and is in every full deletion. Provider-side copies are not a category: the system cannot delete them, and the consent text says so.
 - Stop does not delete. Deletion does not change the consent state unless the request also stops.
 
 ## What the consent log stores

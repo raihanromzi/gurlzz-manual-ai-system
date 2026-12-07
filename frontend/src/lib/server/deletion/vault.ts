@@ -86,10 +86,9 @@ export async function removeTrashByTombstones(
 	return removed;
 }
 
-// Vault folders whose files a full deletion removes. Their history is rewritten so that the old
-// text is no longer in any commit (owner decision, F-47). Diary and photos are not listed: no
-// deletion category covers them yet.
-export const HISTORY_PATHS = ['chats', 'reports'] as const;
+// Vault folders whose files a deletion removes. Their history is rewritten so that the old text is
+// no longer in any commit (owner decision, F-47; diary added by F-48). Photos are not listed yet.
+export const HISTORY_PATHS = ['chats', 'reports', 'diary'] as const;
 
 const SAFE_HISTORY_PATH = /^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*$/;
 

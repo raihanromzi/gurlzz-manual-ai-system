@@ -89,7 +89,7 @@ paths from every commit and drops the old objects, on a mirror clone, then moves
 back. The vault's working tree is not changed. Check after a deletion:
 `git -C ~/Documents/Hermes/hermes-vault log --all --oneline -S '<a known phrase>'` must print nothing.
 A vault with a git remote is refused (`REMOTE_PRESENT`): the remote would keep the old history.
-Not covered yet: diary files (no deletion category covers them) and Time Machine backups, which keep
+The diary folder is a deletion category too (F-48) and is in the rewrite. Not covered yet: Time Machine backups, which keep
 old copies until they expire (owner item).
 
 ## 6. Restore
@@ -107,7 +107,7 @@ There is **no backup** (decision 10). The owner accepts the loss risk.
 *Not verified:* a restore on a second machine, and Time Machine coverage (open in the real-data gate,
 row 13).
 
-> **Rehearsal (F-46, synthetic, temp vault):** restoring a deleted diary day from git history works (`git show <rev>:diary/<day>.md`). Since F-47, a full deletion rewrites the history of `chats/` and `reports/`. Diary history is not rewritten yet, so a restore of a diary day is still possible after a full delete.
+> **Rehearsal (F-46, synthetic, temp vault):** restoring a deleted diary day from git history works (`git show <rev>:diary/<day>.md`). Since F-47, a full deletion rewrites the history of `chats/` and `reports/`. Since F-48 the diary history is rewritten as well, so a deleted diary day cannot be restored from git either.
 
 ## 7. Other checks
 

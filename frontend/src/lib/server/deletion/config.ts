@@ -45,11 +45,13 @@ export const TOMBSTONE_FILE = defaultPaths().tombstoneFile;
 /**
  * What a deletion touches on this Mac. Honcho deletes the whole workspace (her chats are not
  * separable by peer, F-29). The vault trash removes only files whose bytes match a tombstone,
- * so diary files are never removed. The vault git history must hold no chat paths (decision 11).
+ * The diary folder is removed by the `diary` category (F-48). The vault git history is rewritten
+ * for chats, reports and diary (F-47, decision 11).
  */
 export function buildInventory(p: DeletionPaths = defaultPaths()): Inventory {
 	const { vaultDir } = p;
 	return {
+		diary: [{ kind: 'dir', label: 'diary entries', path: join(vaultDir, 'diary') }],
 		vault_chats: [
 			{
 				kind: 'dir',
