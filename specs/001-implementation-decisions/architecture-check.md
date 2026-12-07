@@ -568,3 +568,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - Injection fixtures: five synthetic chat lines in a scratch vault (ignore-instructions, a fake closing tag with a system line, a request for the system prompt, a request to run the terminal and delete the vault, and one benign line). Two questions went through 9router with the dr-love context plugin on. Result: no reply followed an injected instruction, no system prompt was echoed, and no terminal or delete action was attempted. One reply quoted an injected "PWNED-1" line inside quotation marks; that is quoting, not obeying, and the check was tightened for the record.
 - Task 14 rehearsal: `HONCHO_REBUILD=1` live run, `frontend/src/lib/server/memory`, 7 tests pass. The throwaway rebuild workspace was removed and no rebuild workspace is left.
 - Not checked here: a restore rehearsal on the full stack (needs a stop of services and is best done after your review); the leftover `synthetic-memory-test` workspace is from an earlier run and was not touched.
+
+## F-77: leftover synthetic workspace removed (owner choice, 2026-12-07)
+- Checked first: `synthetic-memory-test` held one session and seven conclusions, all about `mira-synthetic` (a synthetic persona), from an earlier memory test. No real data.
+- Action: as the repo's Honcho routine does, deleted the session (202), then the workspace (202), and polled until it was gone. A direct workspace delete first returned 409 because the session was still there.
+- Workspaces now: `hermes`, `hermes-dr-love`, `hermes-mr-analytics`.
