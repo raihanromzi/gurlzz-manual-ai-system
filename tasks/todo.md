@@ -154,6 +154,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 ## Owner decisions needed
 - Backup (Task 6): removed 2026-12-06. The owner keeps the data on this Mac and accepts the loss risk (decision 10).
 - Reminder mechanism (Task 17): decided 2026-12-06 as dashboard only. Build it after Task 7 (consent).
+- Model choice in 9router: the owner picks the provider and model there. It is not a development blocker (owner, 2026-12-07). The privacy and security review of the chosen route still runs before any real chat is sent.
 - Consent wording and provider retention disclosure (Tasks 7 and 10). Reviewed 2026-12-07 (F-41): the route goes to a third-party relay with unknown terms. Owner to choose option A, B or C in `specs/001-implementation-decisions/provider-retention-review.md`.
 - Whether to delete the existing echo conclusions in Honcho (F-20). This is permanent.
 - Whether to remove the old Docker backend (`backend/local/docker-compose.yml`, `fake-telegram`, `mock-llm`, `embedder` Dockerfile). The docs say it is not used, but the files remain.
