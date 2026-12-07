@@ -102,7 +102,11 @@ There is **no backup** (decision 10). The owner accepts the loss risk.
 *Not verified:* a restore on a second machine, and Time Machine coverage (open in the real-data gate,
 row 13).
 
+> **Rehearsal (F-46, synthetic, temp vault):** restoring a deleted diary day from git history works (`git show <rev>:diary/<day>.md`). But the text stays in every commit that held it, so a vault delete does not remove it from history. Do not treat deletion as complete until the owner decides how to rewrite history.
+
 ## 7. Other checks
+
+- Frontend-only packages: install with `OPENUI_TELEMETRY_DISABLED=1` if any OpenUI package is ever added (its install sends PostHog telemetry by default, F-46).
 
 - Egress: Hermes stack traffic should go only to 127.0.0.1 and, for chat lines, to 9router's provider.
   The egress check from section 2 lists listeners only; a live connection check is *not verified*.

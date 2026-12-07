@@ -393,3 +393,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Gap**: `diaryMetrics` accepts a set of withdrawn dates, but nothing in the code produces one yet, so the dashboard passes an empty set. Wire this to consent withdrawal before real data.
 - **Not done**: Task 17a (OpenUI), Task 20 restore rehearsal, and the real model call (blocked on the provider decision, F-41).
 
+### F-46: OpenUI static review (Task 17a, partial) and restore rehearsal (Task 20, partial), 2026-12-07
+- **OpenUI**: the Svelte binding is `@openuidev/svelte-lang` 0.4.2 (MIT, Svelte 5, zod peer). It depends on `@openuidev/lang-core` 0.4.1, whose postinstall sends **install telemetry to PostHog by default** (salted project ID, OS and package-manager metadata, the observed IP). Opt out with `OPENUI_TELEMETRY_DISABLED=1` or `DO_NOT_TRACK=1`. Runtime telemetry is opt-in. Disclosure: the scratch install in this session ran with the default, so one install ping was sent to PostHog before this was found.
+- **Decision (proposed)**: do not add OpenUI to the dashboard until (a) installs run with the opt-out set, and (b) the synthetic prototype and live trace (still not done) show no outbound request during render. Until then the plain-text reports (F-45) remain the only report view.
+- **Restore rehearsal**: in a temp git vault, a synthetic diary day was deleted by commit and restored from `HEAD~1`; the restore worked. The deleted text is still in **two commits**. A "delete" in the vault does not remove it from history. Owner decision: rewrite history for deleted diary days (and their photo or chat copies), or keep history out of the vault for diary and chats. Until decided, do not promise deletion through the vault's git history.
+- **Not done**: the OpenUI prototype and live trace, and the full-stack restore check (dashboard start, deletion across the listed copies, restore). Both need the owner's decisions above.
+

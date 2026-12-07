@@ -122,7 +122,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [ ] Review synthetic analysis evidence, audience separation and reminder behavior.
 
 ## Task 17a: Prove OpenUI report compatibility
-- Status (2026-12-07, F-37): not started. Needs a package install and a live network trace of the render path. Depends on 13.
+- Status (2026-12-07, F-46): partly done. Package identified and statically reviewed (`@openuidev/svelte-lang` 0.4.2, MIT, depends on `@openuidev/lang-core` 0.4.1). Found a PostHog install telemetry ping that is on by default. Not done: the synthetic prototype and the live network trace of the render path. Depends on 13.
 - [ ] Prototype an accessible report component library and rendering path with synthetic content. Record the framework, package versions, and how Hermes-generated content reaches the renderer.
 - [ ] Trace network calls, provider routing, data sent to model tools, artifact storage, retention and deletion. Identify whether the path keeps to the approved vault and Hermes-only boundaries. Any hosted gateway or artifact service is not allowed for private data.
 - Verification: render a synthetic report with charts and evidence, exercise invalid output and reduced motion, and document an architecture decision before real data use.
@@ -142,6 +142,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: 12, 15, 17a, 18. Likely files: dashboard views, styles, browser tests. Scope: M; split by view if needed.
 
 ## Task 20: Rehearse launch and recovery
+- Status (2026-12-07, F-46): partly done. Restore from git history rehearsed in a temp vault; it works, and the deleted text remains in history (owner decision). Full-stack restore and egress check not done.
 - Status (2026-12-07, F-37): partly done. The runbook is at `docs/runbook.md`: start and stop from the real scripts, the listener check (Hermes services on 127.0.0.1 only), update, recovery, deletion and restore. Not verified: the dashboard start is not in a script yet, the restore on a second machine, a live egress check, and a deletion-and-restore rehearsal on the full stack. Depends on 14, 16, 17 and 19, which are not done.
 - [ ] Document and exercise the Mac launch and stop scripts, update, failure recovery, deletion and restore procedures. Verify local access and the selected-line data flow end to end.
 - Verification: run the configured tests and build, check listeners and egress, repeat synthetic deletion and restore, and log unresolved risks.
