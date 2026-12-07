@@ -29,7 +29,8 @@ export type RebuildOptions = {
 export type RebuildReport = {
 	uploads: number; // normalized files read
 	skippedDeleted: number; // files skipped because their hash is tombstoned
-	sessions: number;
+	sessions: number; // created in this run
+	sessionsAlreadyPresent: number; // existed already, so not written again
 	messages: number;
 	skippedLines: number; // media-only or empty lines
 };
@@ -58,6 +59,7 @@ export async function rebuildFromVault(opts: RebuildOptions): Promise<RebuildRep
 		uploads: 0,
 		skippedDeleted: 0,
 		sessions: 0,
+		sessionsAlreadyPresent: 0,
 		messages: 0,
 		skippedLines: 0
 	};
@@ -70,7 +72,7 @@ export async function rebuildFromVault(opts: RebuildOptions): Promise<RebuildRep
 		: [];
 	if (files.length === 0) return report;
 
-	await post(fetchImpl, `${opts.baseUrl}/workspaces`, { id: opts.workspace }, [201, 409]);
+	await post(fetchImpl, `${opts.baseUrl}/workspaces`, { id: opts.workspace }, [200, 201]);
 
 	for (const file of files) {
 		const uploadId = file.slice(0, -'.jsonl'.length);
@@ -94,13 +96,19 @@ export async function rebuildFromVault(opts: RebuildOptions): Promise<RebuildRep
 		}
 		if (messages.length === 0) continue;
 
+		// The session id comes from the upload hash. An existing session already holds this upload's
+		// messages (Honcho answers 200), so it is skipped: a second run must not write them twice.
 		const session = `upload-${uploadId.slice(0, 16)}`;
-		await post(
+		const created = await post(
 			fetchImpl,
 			`${opts.baseUrl}/workspaces/${opts.workspace}/sessions`,
 			{ id: session },
-			[201, 409]
+			[200, 201]
 		);
+		if (created.status === 200) {
+			report.sessionsAlreadyPresent += 1;
+			continue;
+		}
 		report.sessions += 1;
 		for (let i = 0; i < messages.length; i += batch) {
 			const chunk = messages.slice(i, i + batch);
@@ -116,7 +124,12 @@ export async function rebuildFromVault(opts: RebuildOptions): Promise<RebuildRep
 	return report;
 }
 
-async function post(fetchImpl: typeof fetch, url: string, body: unknown, okStatuses: number[]) {
+async function post(
+	fetchImpl: typeof fetch,
+	url: string,
+	body: unknown,
+	okStatuses: number[]
+): Promise<Response> {
 	let res: Response;
 	try {
 		res = await fetchImpl(url, {

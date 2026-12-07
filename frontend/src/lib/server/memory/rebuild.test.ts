@@ -58,6 +58,7 @@ describe('derived memory rebuild', () => {
 			uploads: 1,
 			skippedDeleted: 1,
 			sessions: 1,
+			sessionsAlreadyPresent: 0,
 			messages: 2,
 			skippedLines: 2
 		});
