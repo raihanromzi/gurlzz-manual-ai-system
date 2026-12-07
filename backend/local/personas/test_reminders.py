@@ -68,3 +68,25 @@ class Due(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExportBoundaryTests(unittest.TestCase):
+    """F-54: at exactly the slot time the slot is due once, and no earlier slot is reported."""
+
+    def test_exact_slot_time_reports_that_slot(self):
+        now = datetime(2026, 12, 15, 10, 0, tzinfo=JAKARTA)  # ANCHOR + 14 days
+        from reminders import last_export_slot
+        self.assertEqual(last_export_slot(now, JAKARTA, ANCHOR), datetime(2026, 12, 15, 10, 0, tzinfo=JAKARTA))
+
+    def test_exact_slot_time_is_not_resent_a_minute_later(self):
+        from reminders import last_export_slot
+        slot = datetime(2026, 12, 15, 10, 0, tzinfo=JAKARTA)
+        at_slot = due_now(slot, tz=JAKARTA, export_anchor=ANCHOR, consent_active=True, export_enabled=True, last_sent={})
+        self.assertEqual([r.kind for r in at_slot if r.kind == "export"], ["export"])
+        sent = {"export": slot}
+        later = due_now(datetime(2026, 12, 15, 10, 1, tzinfo=JAKARTA), tz=JAKARTA, export_anchor=ANCHOR, consent_active=True, export_enabled=True, last_sent=sent)
+        self.assertEqual([r for r in later if r.kind == "export"], [])
+
+    def test_before_first_slot_there_is_none(self):
+        from reminders import last_export_slot
+        self.assertIsNone(last_export_slot(datetime(2026, 12, 1, 9, 0, tzinfo=JAKARTA), JAKARTA, ANCHOR))

@@ -81,8 +81,26 @@ def due_now(
     if diary_due <= now and last_sent.get("diary") != diary_due:
         out.append(Reminder("diary", diary_due, DIARY_TEXT))
     if consent_active and export_enabled:
-        export_due = next_export(now, tz, export_anchor)
-        last = export_due - timedelta(days=EXPORT_PERIOD_DAYS)
-        if last <= now and last_sent.get("export") != last:
+        last = last_export_slot(now, tz, export_anchor)
+        if last is not None and last_sent.get("export") != last:
             out.append(Reminder("export", last, EXPORT_TEXT))
     return out
+
+
+def last_export_slot(now: datetime, tz: ZoneInfo, anchor: date) -> datetime | None:
+    """The most recent export slot at or before `now`, or None if none has come yet.
+
+    Exact by construction: a slot equal to `now` counts as due, and no slot is ever reported
+    from an earlier period (the bug that re-sent a reminder at exactly 10:00:00, F-54).
+    """
+    local = now.astimezone(tz)
+    days = (local.date() - anchor).days
+    if days < 0:
+        return None
+    periods = days // EXPORT_PERIOD_DAYS
+    slot = _local(anchor + timedelta(days=periods * EXPORT_PERIOD_DAYS), EXPORT_AT, tz)
+    if slot > local:
+        if periods == 0:
+            return None
+        slot = _local(anchor + timedelta(days=(periods - 1) * EXPORT_PERIOD_DAYS), EXPORT_AT, tz)
+    return slot

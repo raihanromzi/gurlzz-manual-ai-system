@@ -5,6 +5,7 @@ import { readConsent } from '../lib/server/consent/store';
 import { CONSENT_FILE, defaultPaths } from '../lib/server/deletion/config';
 import { diaryMetrics } from '../lib/server/analysis/diary-metrics';
 import { listReports } from '../lib/server/reports/list';
+import { DIARY_TEXT, diaryReminderDue } from '../lib/server/reminders/schedule';
 import { listEntries, loadEntry } from '../lib/server/diary/diary';
 import { listPhotos } from '../lib/server/photos/store';
 
@@ -24,6 +25,8 @@ export const load: PageServerLoad = () => {
 		listEntries(vaultDir).map((e) => ({ date: e.date, mood: e.mood, feelings: e.feelings }))
 	);
 	const reports = listReports(vaultDir);
+	const now = new Date();
+	const reminders = diaryReminderDue(now, diary.body) ? [DIARY_TEXT] : [];
 	return {
 		passkeys,
 		consent,
@@ -31,6 +34,7 @@ export const load: PageServerLoad = () => {
 		diary,
 		photos,
 		metrics,
-		reports
+		reports,
+		reminders
 	};
 };

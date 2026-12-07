@@ -435,3 +435,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Owner decisions needed**: report format (plain text vs structured), motion style, which reports get the page, charts, and the renderer (OpenUI or plain Svelte).
 - **Not built.** Reports are still plain text, so the page cannot split sections yet.
 
+### F-54: Dashboard reminders and an export-slot boundary fix (Task 17, 2026-12-07)
+- **Boundary bug found and fixed** in `reminders.py`: at exactly 10:00 on an export day, `due_now` reported the slot from 14 days earlier, so a scheduler polling each minute would re-send the reminder. The fix is `last_export_slot`, which returns the most recent slot at or before now. Tests added (3), 39 Python tests pass.
+- **Dashboard**: `reminders/schedule.ts` (lastDiarySlot, lastExportSlot, diaryReminderDue). The diary reminder shows after 21:00 when today's entry is empty. It stores nothing, so it cannot be sent twice. 8 synthetic tests; `ReminderCard` on the page.
+- **Not done**: the export reminder on the dashboard (needs an owner setting for the anchor date and the on/off switch); a browser check (needs passkey sign-in).
+

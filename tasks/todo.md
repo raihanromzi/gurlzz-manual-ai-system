@@ -112,7 +112,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: 9, 13, 15. Likely files: critique workflow, prompts, tests. Scope: M.
 
 ## Task 17: Deliver local reminders
-- Status (2026-12-07, F-44): schedule module only, in `backend/local/personas/reminders.py` (diary 21:00, export 10:00 every 14 days, one retry an hour later, max 2). 8 tests pass. Not enabled: no scheduler is running, and the reminder mechanism is dashboard-only (decided 2026-12-06).
+- Status (2026-12-07, F-44, F-54): dashboard reminders. Diary reminder shows on the dashboard after 21:00 when today's entry is empty (`frontend/src/lib/server/reminders/schedule.ts`, 8 tests; card on the page). Export reminder: slot logic done and tested (exact-boundary bug fixed in `reminders.py`, 39 Python tests), but not shown yet, because it needs an owner setting for the anchor date and the on/off switch. Mechanism is dashboard-only (decided 2026-12-06). Not checked in a browser (needs passkey sign-in).
 - Status (2026-12-07, F-37): not started. The owner decided dashboard-only reminders, to be built after Task 7 (consent wording and her agreement), which is an owner step.
 - [ ] Add reminders for the nightly diary and biweekly manual-export reminders, without Telegram. The mechanism is an owner decision (for example a macOS notification from a local scheduler, or the dashboard itself).
 - Verification: test the schedule and timezone, retries, and that no photos or raw chats appear in any notification.
