@@ -5,6 +5,7 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import ChatImport from '#lib/components/ChatImport.svelte';
+	import DiaryCard from '#lib/components/DiaryCard.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -220,6 +221,8 @@
 		{/if}
 	</Card.Content>
 </Card.Root>
+
+<DiaryCard entry={data.diary} />
 
 <ChatImport />
 

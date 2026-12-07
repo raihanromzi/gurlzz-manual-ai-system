@@ -55,7 +55,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 ## Task 9: Import text chat exports
 - [x] Add authenticated manual text-only upload with bounded validation, raw retention and deterministic deduplication before vault writes; handle repeated and partial imports safely.
 - Verification: fixture tests for the supported format, duplicates, malformed or media input, interrupted writes and path traversal; inspect the raw and normalized vault output.
-- Status (2026-12-07): done on synthetic data (F-31). Supports WhatsApp Android and iOS text exports; parser, import service, route `POST /api/chats/import` (session and active consent required, 5 MB cap), and a dashboard form. Raw kept at `chats/raw/<sha256>.txt`, messages at `chats/normalized/<sha256>.jsonl`, dedupe index outside the vault. Tests: 22 import and parser tests. Not yet checked: a real export from her phone (owner step). Uploads above 512 KB need `BODY_SIZE_LIMIT=5M` on the dashboard start command.
+- Status (2026-12-07): done on synthetic data (F-31). Supports WhatsApp Android and iOS text exports; parser, import service, route `POST /api/chats/import` (session and active consent required, 5 MB cap), and a dashboard form. Raw kept at `chats/raw/<sha256>.txt`, messages at `chats/normalized/<sha256>.jsonl`, dedupe index outside the vault. Tests: 11 import and parser tests. Not yet checked: a real export from her phone (owner step). Uploads above 512 KB need `BODY_SIZE_LIMIT=5M` on the dashboard start command.
 - Depends on: 3, 7, 8. Likely files: import service, dashboard form, tests. Scope: M.
 
 ## Task 10: Verify the real-data gate
@@ -67,8 +67,9 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - [ ] Review the evidence and authorize real-data use only when the data gate is satisfied.
 
 ## Task 11: Save diary entries
-- [ ] Add authenticated diary template with feelings and mood, autosaved to the vault without changing consented chat data.
+- [x] Add authenticated diary template with feelings and mood, autosaved to the vault without changing consented chat data.
 - Verification: test save, reload, failed-save feedback, concurrent editing and access control using fixtures.
+- Status (2026-12-07): done on synthetic data (F-32). One markdown file per day in `vault/diary/YYYY-MM-DD.md`, mood 1 to 5, a fixed feelings list (`frontend/src/lib/diary-feelings.ts`), and notes up to 20,000 characters. Autosave after 0.8 s; a save names the version it replaces, so a stale tab gets a conflict. Tests: 14 (service and real route handlers, including the no-session refusal). Not yet checked in a browser: the signed-in autosave (needs a passkey sign-in).
 - Depends on: 4, 5, 7. Likely files: diary UI, vault adapter, tests. Scope: M.
 
 ## Task 12: Build the private date album

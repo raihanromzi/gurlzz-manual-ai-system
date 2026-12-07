@@ -322,5 +322,12 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Paths**: file names are the upload's SHA-256, never the uploaded name. Test: a hostile message body with `../` and `<script>` is stored as text only.
 - **Deletion**: the dedupe index is in the `vault_chats` inventory, so a deletion clears it. Deleted raw uploads leave tombstones, so the same export is refused later.
 - **Body limit**: adapter-node defaults to 512 KB (`handler.js`: `BODY_SIZE_LIMIT`, default `512K`). A full export needs `BODY_SIZE_LIMIT=5M` on the dashboard start command.
-- **Checked**: 22 import and parser tests; `npm run verify` passes. Not checked: a real export from her phone (owner step), and the 5 MB limit on the live server (needs a sign-in).
+- **Checked**: 11 import and parser tests; `npm run verify` passes. Not checked: a real export from her phone (owner step), and the 5 MB limit on the live server (needs a sign-in).
+
+### F-32: Diary entries (Task 11, 2026-12-07)
+
+- **Built**: `frontend/src/lib/server/diary/diary.ts` (one file per day in `vault/diary/`, atomic write, strict date check so no path can come from input, mood 1 to 5, fixed feelings list, body up to 20,000 characters, refusal of a body line that is only `---`). Routes `GET` and `PUT /api/diary/[date]` need a session. The loader gives today's entry to the dashboard. `DiaryCard.svelte` autosaves after 0.8 s and shows Saved, Saving or the error.
+- **Concurrency**: a save names the version it replaces (hash of the stored file). A stale save returns 409 and writes nothing. Validation runs before the version check, so bad input returns 400 first.
+- **Separation**: diary files are never under `chats/`, and no chat deletion touches them. The deletion inventory does not list `diary/`.
+- **Checked**: 14 tests (service, plus the real route handlers with a session and without one). `npm run check` and `npm run verify` pass. Not checked: the signed-in browser autosave and the failed-save message in a real browser (needs a passkey sign-in).
 
