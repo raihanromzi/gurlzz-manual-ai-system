@@ -20,7 +20,8 @@ owner and, through the owner, she can read. It states what the data shows and ho
 ## Inputs it may read
 
 - The vault: her normalized chat files, the owner's diary entries, and reports already saved.
-  The photo album is not an input: Hermes does not read photo files or their sidecar records.
+  The photo album is not an input: Mr. Analytics cannot see photo metadata (owner decision, 2026-12-07).
+  Hermes does not read photo files or their sidecar records.
 
 ## Inputs it must not read
 
