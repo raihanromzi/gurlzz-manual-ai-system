@@ -430,3 +430,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Result**: the real `<Renderer>` renders valid synthetic output; invalid children are dropped, truncated output shows nothing, and injected text is shown as data. In the built-in browser every request went to loopback only, with no console messages.
 - **Decision (proposed)**: OpenUI is technically viable for the report view. It stays out of the dashboard until (a) a keyboard and screen-reader pass is done, (b) telemetry opt-out is set for every install, and (c) the owner approves adding the packages to the project.
 
+### F-53: Animated landing page, draft spec (2026-12-07)
+- **Result**: draft spec at `animated-landing-page.md`. It covers privacy (no coaching, authenticated only), motion (once, under 600 ms, none under reduced motion, content never hidden), rendering rules for untrusted output, accessibility, DESIGN.md rules, and synthetic tests.
+- **Owner decisions needed**: report format (plain text vs structured), motion style, which reports get the page, charts, and the renderer (OpenUI or plain Svelte).
+- **Not built.** Reports are still plain text, so the page cannot split sections yet.
+

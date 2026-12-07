@@ -135,7 +135,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: 11, 13, 15, 17, 17a. Likely files: report generator, schedules, tests. Scope: M.
 
 ## Task 19: View reports and metrics
-- Status (2026-12-07, F-45): done on synthetic data. `frontend/src/lib/server/reports/list.ts` (lists saved reports, newest first, plain text) and `frontend/src/lib/components/MetricsCard.svelte` / `ReportsCard.svelte`, wired into `+page.server.ts` and `+page.svelte`. Tests: 2 for the list. Not checked in a browser (needs a passkey sign-in). Animated landing page: owner decision, not built.
+- Status (2026-12-07, F-45): done on synthetic data. `frontend/src/lib/server/reports/list.ts` (lists saved reports, newest first, plain text) and `frontend/src/lib/components/MetricsCard.svelte` / `ReportsCard.svelte`, wired into `+page.server.ts` and `+page.svelte`. Tests: 2 for the list. Not checked in a browser (needs a passkey sign-in). Animated landing page: draft spec for review in `specs/001-implementation-decisions/animated-landing-page.md` (F-53); not built.
 - Status (2026-12-07, F-37): not started. Depends on 15, 17a and 18. Browser checks need a passkey sign-in.
 - [ ] Add authenticated dashboard views for metrics, OpenUI-rendered reports as animated landing pages, and the album. Respect reduced motion and audience rules.
 - Verification: browser-check access, responsiveness, reduced motion, empty and error states, and report content with synthetic fixtures.
