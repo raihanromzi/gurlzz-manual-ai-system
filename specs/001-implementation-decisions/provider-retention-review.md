@@ -96,3 +96,26 @@ Free tier (oc/): oc/big-pickle, oc/mimo-v2.6-flash-free, oc/deepseek-v4.1-flash-
 mmf: mmf/mimo-auto
 
 Each model's provider terms are still to be reviewed before real use (the review runs before any real chat).
+
+## 7. Vendor terms for the allowed providers (researched 2026-12-07)
+
+Found by web search on 2026-12-07 (summaries of the sources, not read in full; the owner should read the primary pages before any real chat). The routes are reached through the `Production Key` relay (section 1), so a vendor's terms apply only if the relay passes her lines on under them. Nothing here changes gate row 3, which stays open until the relay's own terms are known.
+
+| Provider (inferred from model names) | Models seen | Training on API data | Retention (default) | Zero retention | Source |
+|---|---|---|---|---|---|
+| Relay "Klontong" (`kelontongai.id`) | all 50 `Production Key/*` | **Not found** | **Not found** | **Not found** | No terms found by search |
+| Anthropic | 8 `claude-*` models (relay); `ag/` and `cx/` routes need identifying | Not used for commercial API data by default | 30 days (older page; a June 2026 covered-models change is unconfirmed) | On request, via account representative | [API and data retention](https://platform.claude.com/docs/en/build-with-claude/api-and-data-retention) |
+| OpenAI | `gpt-*` (via relay; `cx/gpt-5.6-terra` via the owner's Codex account) | Not used since 1 Mar 2023 unless opted in | Abuse-monitoring logs up to 30 days; Responses API state 30 days | Only with prior OpenAI approval | [Your data](https://developers.openai.com/api/docs/guides/your-data) |
+| Google | `gemini-*` (relay); `ag/gemini-3.8-flash-high` | Paid-tier prompts not used to improve products | Logs 55 days by default (configurable 7/14/28/55); grounding 30 days; datasets no set period | Use Vertex AI for ZDR | [Data logging and sharing](https://ai.google.dev/gemini-api/docs/logs-policy) |
+| Zhipu / Z.ai (`glm-*`, `ocg/glm-5.3`) | 5 `glm-*` models (relay); `ocg/glm-5.3` | **Unclear**: API customers are pointed to a DPA that was not found; the terms' training line reads like a draft | Announced Sept 2026: a no-retention option, applied for, not a default | Yes, on application (Sept 2026 announcement) | [Privacy policy](https://docs.z.ai/legal-agreement/privacy-policy) |
+| Moonshot (Kimi) (`kimi-*`) | 7 `kimi-*` models (relay) | **Conflicting**: help page says no training; OpenPlatform terms (30 Jul 2026) allow improvement unless an enterprise agreement says otherwise | Not stated for the standard route | Enterprise only, on request | [ZDR](https://platform.kimi.ai/docs/guide/zero-data-retention), [Data processing](https://www.kimi.com/help/kimi-api/api-data-security) |
+| Alibaba (Qwen) (`qwen3.8-*`) | `qwen3.8-flash`, `qwen3.8-max` (relay) | Not used for training (official FAQ and agreement) | Direct model calls: not stored after inference (official retention page); third-party trackers say 30 days (conflict) | Enterprise, on supported models | [Data retention policy](https://www.alibabacloud.com/help/en/model-studio/data-retention-policy) |
+| MiniMax (`minimax-m3.1-flash`) | 1 model (relay) | **Unclear**: sources conflict | Not stated | Not offered on the direct API (one reseller says otherwise) | [Transparency](https://platform.minimax.io/docs/guides/transparency), [Privacy policy](https://www.minimax.io/privacy-policy-v2.html) |
+| Xiaomi (MiMo) (`mimo-v2.6-*`, `mmf/mimo-auto` excluded) | 2 models (relay) | Not stated for the API | Not stated; prompts and outputs collected to run requests; two policy versions with different dates | Not stated | [MiMo privacy](https://mimo.xiaomi.com/legal/privacy) |
+| DeepSeek (`deepseek-*`) | 6 models (relay), incl. the default `deepseek-v4-flash`; `se-mvp-saver` adds `deepseek-v4.1-flash` | Inputs may be used to train other models; no opt-out stated | No period stated; data stored in the PRC | Not stated | [Privacy policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html), [Open Platform terms](https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html) |
+| Tencent (`hy4-flash`) | 1 model (relay) | Not researched | Not researched | Not researched | Gap |
+| Others with no vendor identified (`muse-spark-1.3`, `muse-wonder-1.0`, `atria-dawn`, `step-5-preview`, `gemini-4-carbon`, `ocg/grok-4.7`, `ocg/`, `ag/`) | see table | Not researched | Not researched | Not researched | Gap: identify the vendor first |
+
+**What this means.** Only Alibaba and Anthropic have a clear "not used for training" statement for API data, and even those depend on the relay passing the traffic through unchanged. For Moonshot, Zhipu, MiniMax and DeepSeek the training position is unclear or permits training. Her consent text cannot name a retention period for the relay until its terms are known. Gate row 3 stays open.
+
+**Gaps to close before real use:** (1) the relay's written terms (retention, logging, training, location, and whether it forwards to the vendor); (2) the vendor for each unlisted model; (3) the owner's choice under section 5 (A, B or C).
