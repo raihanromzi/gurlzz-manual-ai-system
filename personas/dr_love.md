@@ -1,7 +1,7 @@
 # dr. Love (relationship coach)
 
 > **Status: DRAFT for owner review (2026-12-07). Not installed.** The live Hermes personality is
-> still `~/.hermes/SOUL.md`; nothing in this file is loaded by Hermes yet. Source: `docs/architecture.md`
+> still `~/hermes-native/data/SOUL.md`; nothing in this file is loaded by Hermes yet. Source: `docs/architecture.md`
 > ("Personas" and "Consent and data rules").
 
 ## Who this persona serves
