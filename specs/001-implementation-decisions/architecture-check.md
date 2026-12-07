@@ -471,3 +471,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Not known from memory**: the allergy's severity, whether she carries epinephrine, and her emergency contacts. Ask her; do not infer them.
 - **Verdict**: passes the allergy wording for these ten; does not pass reliability (5 of 10 lost retrieval). The real-data gate stays closed until a rerun has no retrieval errors.
 - **Persona install (Task 13)**: not applied. Two `SOUL.md` files exist (`~/.hermes/SOUL.md` and `~/hermes-native/data/SOUL.md`); which one Hermes reads must be confirmed first. Details in `backend/local/personas/HERMES_INTEGRATION.md` (update 2026-12-07).
+
+### F-60: Owner chose option A for her chat lines (2026-12-07)
+- **Decision**: keep her chat lines local (`provider-retention-review.md`, section 8). This reopens decision 7 for a local runtime; a new decision entry is needed before setup.
+- **Not changed**: routing, 9router settings, and the relay. Gate row 3 stays open.
+- **Open**: runtime and model choice (Ollama is installed but unused; 18 GB memory); the owner's 9router change; retest of the allergy questions after the switch.

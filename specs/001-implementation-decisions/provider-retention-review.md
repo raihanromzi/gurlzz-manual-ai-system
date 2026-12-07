@@ -119,3 +119,15 @@ Found by web search on 2026-12-07 (summaries of the sources, not read in full; t
 **What this means.** Only Alibaba and Anthropic have a clear "not used for training" statement for API data, and even those depend on the relay passing the traffic through unchanged. For Moonshot, Zhipu, MiniMax and DeepSeek the training position is unclear or permits training. Her consent text cannot name a retention period for the relay until its terms are known. Gate row 3 stays open.
 
 **Gaps to close before real use:** (1) the relay's written terms (retention, logging, training, location, and whether it forwards to the vendor); (2) the vendor for each unlisted model; (3) the owner's choice under section 5 (A, B or C).
+
+## 8. Owner decision: option A (2026-12-07)
+
+The owner chose **A: keep her chat lines local**. No routing has changed yet. Her lines still go to the `Production Key` relay until a local model is chosen and set up. This reopens decision 7 for a local model runtime; it needs a new decision entry in `decisions.md` before it is set up.
+
+What is known on this Mac (read-only check, 2026-12-07): Apple M3 Pro, 18 GB memory, 11 CPUs. Ollama is installed at `/opt/homebrew/bin/ollama`, but it is not in use and was removed from the stack on 2026-12-06. LM Studio and `llama-server` are not installed.
+
+What is still needed before any change:
+1. The owner picks the local runtime (Ollama is the one already installed) and the model. With 18 GB of memory the model must be small enough to run alongside Honcho and Postgres.
+2. 9router's provider settings belong to the owner. The system does not change them; the owner adds the local provider in 9router, or allows a change made with their approval.
+3. Retesting after the switch: the chat route, the allergy questions (F-59) and the retrieval errors must pass again.
+4. Gate row 3 stays open until the local route is verified. The relay's terms then no longer apply to her lines, but the deletion copy and consent text must say where the model runs.
