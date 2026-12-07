@@ -550,3 +550,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - Action: DELETE on each conclusion id through the Honcho API (`DELETE /v3/workspaces/hermes/conclusions/{id}`). 9,997 deleted, 0 failed. Remaining conclusions: 0.
 - Not touched: the 440 sessions and their messages in the `hermes` workspace, and the workspace itself. These are still there. Deleting them is a separate owner decision.
 - Ids of the deleted conclusions are kept outside the repo in the session scratchpad (`decision6-deleted-conclusion-ids.txt`). Content is not kept.
+
+## F-74: mock trace re-run and first synthetic request through 9router (decisions 2 and 3, 2026-12-07)
+- Mock trace (decision 2): a scratch copy of the dr-love profile (no Honcho plugin, persona_context on) ran in-process against a local mock endpoint. One streaming request reached the mock with model `Production Key/deepseek-v4-flash`. The system prompt contains the dr-love role block. The user message contains the selected synthetic line inside the untrusted-data block (`<context persona="dr_love" ...>`). This closes the gap from F-72.
+- First request through 9router (decision 3): same scratch profile, base URL `http://127.0.0.1:20128/v1`, synthetic vault only. The provider answered. The model treated the synthetic line as data and offered to read the vault. Tools in the CLI profile are limited to memory, session search, clarify and todo, so it could not read the vault.
+- Problems found: the CLI one-shot path (`hermes -z`) refuses a scratch home with `profile_mismatch` when a gateway is running. Running the agent in-process avoids this. A first attempt failed with HTTP 401 because the test passed a placeholder key. Hermes reads the key from the profile `.env`.
+- Cleanup: the scratch profile copies (which held a copy of the key) were deleted.
+- Not done: the real vault has no chats, so the request used synthetic lines only. Real chat lines still wait for the privacy and security review.
