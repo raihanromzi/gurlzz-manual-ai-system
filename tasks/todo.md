@@ -73,9 +73,10 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: 4, 5, 7. Likely files: diary UI, vault adapter, tests. Scope: M.
 
 ## Task 12: Build the private date album
-- [ ] Add manual photo upload and date and location album views backed by the vault. Photos never leave the Mac: no automatic upload and no image bytes in model requests.
+- [x] Add manual photo upload and date and location album views backed by the vault. Photos never leave the Mac: no automatic upload and no image bytes in model requests.
 - Verification: test upload validation and access control, and check that no image bytes enter a model request.
 - Depends on: 4, 5, 7. Likely files: album UI, photo handler, tests. Scope: M.
+- Status (2026-12-07): done on synthetic data (F-33). Sanitizer strips EXIF, XMP, comments and text chunks; store writes `vault/photos/<sha256>.<jpg|png>` plus a sidecar JSON (date, place up to 120, caption up to 300). Routes: `POST /api/photos` (multipart, session and active consent), `GET /api/photos` (index), `GET /api/photos/[id]` (session, `private, no-store`). Album card on the dashboard. Tests: 12 store and sanitizer, 5 real route handlers. Open for the owner: (a) photos are not in the deletion categories yet, so a full delete does not remove them; (b) the dashboard start command needs `BODY_SIZE_LIMIT=11M`, or uploads above 512 KB are refused before the handler runs; the native scripts do not start the dashboard, so Task 20 must add it. Not yet checked in a browser (needs a passkey sign-in).
 
 ## Task 13: Configure bounded Hermes personas
 - [ ] Configure dr. Love and Mr. Analytics with explicit scopes, vault-only tools, selected-line model context and untrusted-chat isolation.

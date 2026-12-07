@@ -19,6 +19,9 @@ exports/
 vault/
 data/
 photos/
+# Source code for the photo feature (not photo files): these two folders only
+!frontend/src/lib/server/photos/
+!frontend/src/routes/api/photos/
 diary/
 reports/
 *.zip

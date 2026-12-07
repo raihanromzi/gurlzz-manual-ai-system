@@ -5,6 +5,7 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import ChatImport from '#lib/components/ChatImport.svelte';
+	import PhotoAlbum from '#lib/components/PhotoAlbum.svelte';
 	import DiaryCard from '#lib/components/DiaryCard.svelte';
 	import type { PageData } from './$types';
 
@@ -225,6 +226,8 @@
 <DiaryCard entry={data.diary} />
 
 <ChatImport />
+
+<PhotoAlbum photos={data.photos} />
 
 <Card.Root class="w-full">
 	<Card.Header>

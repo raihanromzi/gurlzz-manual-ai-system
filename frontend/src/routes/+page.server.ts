@@ -4,6 +4,7 @@ import { DELETION_CATEGORIES } from '../lib/server/consent/consent';
 import { readConsent } from '../lib/server/consent/store';
 import { CONSENT_FILE, defaultPaths } from '../lib/server/deletion/config';
 import { loadEntry } from '../lib/server/diary/diary';
+import { listPhotos } from '../lib/server/photos/store';
 
 export const load: PageServerLoad = () => {
 	const passkeys = loadState().passkeys.map((p) => ({
@@ -15,5 +16,6 @@ export const load: PageServerLoad = () => {
 	// Local calendar day, as the owner sees it on this Mac.
 	const today = new Date().toLocaleDateString('en-CA');
 	const diary = loadEntry(defaultPaths().vaultDir, today);
-	return { passkeys, consent, categories: [...DELETION_CATEGORIES], diary };
+	const photos = listPhotos(defaultPaths().vaultDir);
+	return { passkeys, consent, categories: [...DELETION_CATEGORIES], diary, photos };
 };
