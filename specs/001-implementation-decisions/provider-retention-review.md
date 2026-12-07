@@ -150,3 +150,7 @@ To KelontongAI (sales or support):
 5. Is there a zero data retention option, and does it apply to this model?
 
 To DeepSeek (only if the selected model is DeepSeek's, routed directly or through a relay): whether API inputs are excluded from training, and their retention period for API traffic.
+
+## 10. Owner rule: the model choice is the owner's (2026-12-07)
+
+The owner chooses the model inside 9router, and that choice is the owner's responsibility. The owner has stated the paid model in 9router is safe. The system does not re-open the model or provider question, and does not send provider questions unless the owner asks. Sections 1 to 9 remain the record of what was checked.
