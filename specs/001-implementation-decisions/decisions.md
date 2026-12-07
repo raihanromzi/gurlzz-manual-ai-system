@@ -98,6 +98,7 @@ Entries are never deleted.
 
 - **Status**: selected by the owner
 - **Choice**: Hermes calls the chat model through 9router, an OpenAI-compatible router on `http://127.0.0.1:20128/v1`. The active route is `Production Key/deepseek-v4-flash`. The earlier Codex (ChatGPT) route, `cx/gpt-5.6-terra`, is inactive in 9router and is no longer used by Hermes. The local 7B model is removed. Anthropic API is not used.
+- **Model selection (owner, 2026-12-07)**: the default model is `deepseek-v4-flash`. If it is not available, 9router may select another model that is available. The owner chooses the models in 9router; this system does not set them. Any model 9router selects is covered by the review of its provider's terms (see the open items below).
 - **Reason**: The owner already pays for ChatGPT Pro and Gemini AI Pro. Pay-per-token APIs were not wanted, and local inference slowed the Mac (about 2.2 GB for the model runner).
 - **Privacy change**: Chat lines and memory extraction now leave the Mac for the provider behind 9router. This supersedes decision 8's "nothing leaves the Mac" rule. Embeddings and the Postgres and Redis stores stay local.
 - **Safeguards applied**: 9router was restarted bound to `127.0.0.1` only. Its listener had been on all interfaces. The key is in `~/hermes-native/secrets/ninerouter.env` (chmod 600, outside the repo) and is never committed.

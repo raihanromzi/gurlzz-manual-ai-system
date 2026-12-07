@@ -70,3 +70,21 @@ real export (consent step, Task 7). Until then, no real data enters the system.
 
 Pick A, B or C, and tell me which. Then, for B, send me the relay's written answers and I will update
 row 3 of the real-data gate.
+
+## Fixed provider list (owner, 2026-12-07)
+
+The owner asked for the full list from 9router's local API (`GET http://127.0.0.1:20128/v1/models`, read-only) for now. It may change later. The routing combo `gurlzz-ai-system` sends to `deepseek-v4-flash` by default (decision 9).
+
+Total: 65 models. Groups: 2 routing combos, 50 under `Production Key`, 12 free-tier under `oc/`, 1 under `mmf/`.
+
+**Open: free tier (owner: decide later).** The `oc/*-free` and other free-tier routes may use prompts for training. Not decided whether her lines may reach them.
+
+Routing combos: se-mvp-saver, gurlzz-ai-system
+
+Production Key: Production Key/claude-fable-5-2, Production Key/claude-haiku-5.5, Production Key/claude-opus-4.6, Production Key/claude-opus-4.8, Production Key/claude-opus-5, Production Key/claude-opus-5.5, Production Key/claude-sonnet-5, Production Key/claude-sonnet-5.5, Production Key/gpt-5.6-luna, Production Key/gpt-5.6-sol, Production Key/gpt-5.6-terra, Production Key/gpt-6-astra, Production Key/gpt-6-astra-ultrafast, Production Key/gpt-6-luna, Production Key/gpt-6-sol, Production Key/gpt-6.1-sol, Production Key/gpt-6.1-terra, Production Key/gpt-6.2-astra, Production Key/gpt-6.2-sol, Production Key/glm-5.2, Production Key/glm-5.3, Production Key/glm-5.3-flash, Production Key/glm-5.3-flash-b, Production Key/glm-5.4, Production Key/deepseek-v4-flash, Production Key/deepseek-v4-flash-0731, Production Key/deepseek-v4-pro, Production Key/deepseek-v4.1-flash, Production Key/deepseek-v4.1-flash-b, Production Key/deepseek-v4.1-flash-uncen, Production Key/kimi-k2.5, Production Key/kimi-k2.6, Production Key/kimi-k2.7-code, Production Key/kimi-k2.8, Production Key/kimi-k3, Production Key/kimi-k3-ultra, Production Key/kimi-k3.1-pro, Production Key/qwen3.8-flash, Production Key/qwen3.8-max, Production Key/gemini-3.8-flash, Production Key/gemini-4-hydrogen, Production Key/mimo-v2.6-flash, Production Key/mimo-v2.6-pro, Production Key/muse-spark-1.3, Production Key/muse-wonder-1.0, Production Key/atria-dawn, Production Key/hy4-flash, Production Key/minimax-m3.1-flash, Production Key/step-5-preview, Production Key/gemini-4-carbon
+
+Free tier (oc/): oc/big-pickle, oc/mimo-v2.6-flash-free, oc/deepseek-v4.1-flash-free, oc/iceman-free, oc/flint-40b-free, oc/nemotron-3.5-super-vl-free, oc/jev-1.13-free, oc/nemotron-3.5-lightning-free, oc/hy4-flash-free, oc/seaglass-alpha-free, oc/subq-savant-1.4-free, oc/tinsel-alpha-free
+
+mmf: mmf/mimo-auto
+
+Each model's provider terms are still to be reviewed before real use (the review runs before any real chat).
