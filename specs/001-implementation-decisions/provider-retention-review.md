@@ -81,7 +81,7 @@ Total: 65 models. Groups: 2 routing combos, 50 under `Production Key`, 12 free-t
 
 **Decided (owner, 2026-12-07): the combo `se-mvp-saver` is allowed, with all its members:** `ag/gemini-3.8-flash-high`, `Production Key/deepseek-v4.1-flash`, `ocg/glm-5.3`, `Production Key/kimi-k2.7-code`, `ocg/grok-4.7`, `cx/gpt-5.6-terra`. The owner confirmed the Codex account (`cx/`) is theirs.
 
-**Open for the review:** the `ocg/` prefix has no provider mapping in 9router's provider table, so its free or paid status is not confirmed. The `ag/` (antigravity) connection is inactive in 9router.
+**Decided (owner, 2026-12-07): the `ocg/` models are paid and allowed** (`ocg/glm-5.3`, `ocg/grok-4.7`). The owner has not confirmed the provider; the review still checks their terms. The `ag/` (antigravity) connection is inactive in 9router.
 
 **Security note (2026-12-07):** a read-only check of 9router's database printed stored credentials into a session transcript. They are not in the repo. Rotate the Klontong API key, the opencode key, and the antigravity and Codex tokens in their providers, and check 9router's storage (decision 9 already notes that keys are stored in clear text).
 
