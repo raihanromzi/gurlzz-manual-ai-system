@@ -79,7 +79,9 @@ Total: 65 models. Groups: 2 routing combos, 50 under `Production Key`, 12 free-t
 
 **Decided (owner, 2026-12-07): free tier is excluded.** Her lines must not reach the `oc/*` free-tier routes. The routes stay listed here only as a record. The owner is to remove them in 9router (the owner picks models there); the system does not change 9router's settings.
 
-**Open:** `mmf/mimo-auto` and the combo `se-mvp-saver` (their underlying providers are not identified yet).
+**Decided (owner, 2026-12-07): the combo `se-mvp-saver` is allowed.** Its underlying providers still need identifying for the review.
+
+**Open:** `mmf/mimo-auto` (owner has not decided; its underlying provider is not identified yet).
 
 Routing combos: se-mvp-saver, gurlzz-ai-system
 
