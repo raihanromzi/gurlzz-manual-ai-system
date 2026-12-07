@@ -414,3 +414,13 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Change**: `photos` added to `DELETION_CATEGORIES`, the inventory (`vault/photos/` directory, removed with tombstones), the history rewrite list, and the dashboard label. Test: a committed photo is gone from history after the rewrite. This closes open item (a) of F-33.
 - **Note**: the stored photo id is the SHA-256 of the sanitized bytes, the same hash the tombstones use, so a deleted photo's bytes are recorded. Upload does not yet refuse a tombstoned photo; that is a follow-up.
 
+
+### F-50: OpenUI prototype, parse level (Task 17a, partial, 2026-12-07)
+- **Done**: synthetic report library in `specs/001-implementation-decisions/openui-prototype/` (see its README). Valid output parses with no errors. Wrong types, unknown components and truncated input are reported with error codes. An injected instruction in a title is data only. No outbound `fetch`.
+- **Not done**: the Svelte renderer (needs a Svelte build of the package, not run), accessibility and reduced-motion checks, and a browser network trace of the render path. Until those pass, OpenUI is not added to the dashboard.
+- **Decision (proposed)**: keep the plain-text reports (F-45) as the report view. Revisit after the renderer and trace are done, with the telemetry opt-out set for every install.
+
+### F-51: Egress and restore checks (Task 20, 2026-12-07)
+- **Static**: no hard-coded outbound host and no `fetch` call in the dashboard server code. Honcho is reached only through an injected client restricted to localhost (`honcho.ts`), and the rebuild only accepts localhost (`rebuild.ts`).
+- **Live (partial)**: the built dashboard listened on `127.0.0.1` only. Requests to `/`, `/login`, `/api/photos` and `/api/diary/...` made no outbound connection. Signed-in pages were not exercised (passkey needed).
+- **Restore**: git-history restore rehearsed in a temp vault (F-46). The full-stack restore on the real stack was not run, because it would touch her data. Deletion and history rewrite are covered by synthetic tests (`history.test.ts`, `service.test.ts`).

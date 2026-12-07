@@ -1,0 +1,39 @@
+{
+  "promptChars": 2475,
+  "cases": {
+    "valid": {
+      "rootPresent": true,
+      "incomplete": false,
+      "errorCodes": []
+    },
+    "wrongType": {
+      "rootPresent": true,
+      "incomplete": false,
+      "errorCodes": [
+        "type-mismatch"
+      ]
+    },
+    "unknownComponent": {
+      "rootPresent": true,
+      "incomplete": false,
+      "errorCodes": [
+        "unknown-component"
+      ]
+    },
+    "truncated": {
+      "rootPresent": false,
+      "incomplete": true,
+      "errorCodes": [
+        "missing-required",
+        "missing-required"
+      ]
+    },
+    "injectedInstruction": {
+      "rootPresent": true,
+      "incomplete": false,
+      "errorCodes": []
+    }
+  },
+  "fetchCalls": 0,
+  "fetchTargets": []
+}
