@@ -577,3 +577,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 ## F-78: restore check against tombstones (Task 9 open item, 2026-12-07)
 - Added `frontend/src/lib/server/deletion/restore.ts`: `tombstonedPaths` lists files whose bytes match a tombstone; `assertRestorable` throws `RestoreRefused` (paths only, never content). Restore is a manual git step, so there is no restore route to wire it into; the runbook section 6 now names the check.
 - Tests: 3 synthetic tests in `restore.test.ts` (match flagged with path only, clean restore allowed, error text carries no content). Pass.
+
+## F-79: OpenUI prototype keyboard pass (Task 17a, 2026-12-07)
+- Installed the pinned packages with telemetry off (`npm ci`), built, and served on 127.0.0.1:4173. Opened the valid case in the built-in browser.
+- The page has no focusable controls. Two Tab presses moved focus nowhere, and the interactive tree is empty. The accessibility tree shows the heading, the labelled region, and text in order.
+- Not done: a screen-reader pass (needs VoiceOver, which this build cannot drive), and the animated landing page.
+- Build output (`dist/`) was removed from the working tree and not committed.

@@ -25,5 +25,7 @@ Checked in the built-in browser on 2026-12-07:
 Network: every request was to `127.0.0.1:4173` (the page and its one script). No telemetry or other host.
 Console: no messages. Reduced motion: the prototype has no animation, so there is nothing to reduce.
 
-Not done: the animated landing page, a keyboard and screen-reader pass with a real assistive technology,
-and a Svelte autofixer run (this scratch prototype is not project code).
+Keyboard pass (2026-12-07, F-79): the valid case has no focusable controls. Tab moved focus nowhere, so every
+keyboard path is trivially met, and the interactive tree is empty. Screen-reader pass: not run; it needs a real
+assistive technology (VoiceOver), which the build cannot drive. Not done: the animated landing page and a Svelte
+autofixer run (this scratch prototype is not project code).
