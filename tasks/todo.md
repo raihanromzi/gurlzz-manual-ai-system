@@ -12,7 +12,7 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Depends on: none. Likely files: `specs/001-implementation-decisions/decisions.md`. Scope: S.
 
 ## Task 2: Prove the Honcho model route
-- [~] With synthetic data and pinned versions, prove the route: Honcho deriver → Hermes → 9router (localhost) → provider. *(Route proven natively (F-11). Memory quality checked: F-12 failed, F-14 extraction works, F-15 to F-18 dialectic partial then passing at four levels, F-19 and F-20 echo loop. Max level passed 3 of 3 (F-22), with an allergy-wording caveat; more questions still needed.)*
+- [~] (2026-12-07: retrieval fixed, F-64; 10 of 10 pass on rerun. The route is still partly proven: more questions and the "Mira" peer-name check remain.) With synthetic data and pinned versions, prove the route: Honcho deriver → Hermes → 9router (localhost) → provider. *(Route proven natively (F-11). Memory quality checked: F-12 failed, F-14 extraction works, F-15 to F-18 dialectic partial then passing at four levels, F-19 and F-20 echo loop. Max level passed 3 of 3 (F-22), with an allergy-wording caveat; more questions still needed.)*
 - Verification: record requests, redacted configuration, versions, results and unsupported assumptions; never substitute a third-party plugin silently.
 - Depends on: 1. Likely files: `backend/local/native/README.md`, `architecture-check.md`. Scope: M.
 
@@ -158,4 +158,5 @@ Done: decisions recorded (Task 1), the native stack runs (Task 2 route, F-11), a
 - Model choice in 9router: the owner picks the provider and model there. It is not a development blocker (owner, 2026-12-07). The privacy and security review of the chosen route still runs before any real chat is sent.
 - Consent wording: **approved by the owner and she said yes (2026-12-07), text unchanged.** Still open: the provider list for the rotating 9router pick (the text needs it), the agreement recorded in the dashboard, and the Indonesian version if needed. Provider retention disclosure (Tasks 7 and 10). Reviewed 2026-12-07 (F-41): the route goes to a third-party relay with unknown terms. Owner to choose option A, B or C in `specs/001-implementation-decisions/provider-retention-review.md`.
 - Whether to delete the existing echo conclusions in Honcho (F-20). This is permanent.
+- [x] Consent agreement recorded in the dashboard (2026-12-07, F-62, F-63). Consent file shows active for text `2026-12-07-en`.
 - [x] Old Docker backend removed (2026-12-07, owner confirmed): `docker-compose.yml`, `fake-telegram`, `mock-llm`, the `embedder` and `hermes-honcho` Dockerfiles, `prove_route.py`. `embedder/server.py`, `hermes-honcho/fetch-plugin.sh` and the patch stay (the native stack uses them).

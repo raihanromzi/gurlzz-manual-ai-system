@@ -491,3 +491,10 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Tests**: `deletion/agree.test.ts` (4 synthetic tests: pending to active with a log line, wrong version refused, double agree refused, agree again only after stop with a new version). `npm run verify` passed (149 tests).
 - **Not done**: the Svelte MCP was not connected, so `svelte-autofixer` was not run on the page change. A browser check needs the owner's passkey sign-in.
 - **Text version**: change `CONSENT_TEXT_VERSION` whenever the consent text changes, so a new agreement is needed.
+
+### F-64: Retrieval errors came from a stopped embedder; restarted, 10 of 10 retrieve (2026-12-07)
+- **Cause**: the embedder (`backend/local/embedder`, port 8080) had stopped (its log ends with "Shutting down" at 03:46). Honcho's memory search calls it for embeddings, so five of the F-59 answers lost retrieval. The Honcho log shows `APIConnectionError` from `embedding_client.py`.
+- **Fix**: restarted the embedder alone, with the same command as `native/start.sh`. It answers `/v1/embeddings` again. Nothing else changed.
+- **Rerun** (same ten synthetic questions, `reasoning_level=max`): 10 of 10 retrieved memory and named the peanut allergy, with no connection errors. Caveats: two answers called the peer "Mira" (the synthetic peer is `api`), so the synthetic persona name needs a check; one answer still said it had no reaction plan on file, which is correct, not a gap in the system.
+- **Process note**: after any `stop.sh`, check that port 8080 listens again (`runbook.md`, section 2) before testing.
+- **New**: `backend/local/native/dashboard.sh start|stop` starts and stops the dashboard on localhost (runbook gap, Task 20). Tested: stop, then start, answers 200.
