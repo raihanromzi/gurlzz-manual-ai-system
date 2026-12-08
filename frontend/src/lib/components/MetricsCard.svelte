@@ -16,10 +16,10 @@
 		{#if metrics.entries === 0}
 			<p class="text-muted-foreground">No diary entries yet.</p>
 		{:else}
-			<dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+			<dl class="grid grid-cols-2 gap-4">
 				<div>
-					<dt class="text-muted-foreground text-xs uppercase">Mood mean</dt>
-					<dd class="font-mono text-lg font-semibold">
+					<dt class="text-muted-foreground text-sm">Mood mean</dt>
+					<dd class="text-lg font-semibold tabular-nums">
 						{metrics.meanMood === null ? '–' : `${metrics.meanMood} of 5`}
 					</dd>
 					{#if metrics.meanMood === null}
@@ -27,16 +27,16 @@
 					{/if}
 				</div>
 				<div>
-					<dt class="text-muted-foreground text-xs uppercase">Scored days</dt>
-					<dd class="font-mono text-lg font-semibold">{metrics.moodDays}</dd>
+					<dt class="text-muted-foreground text-sm">Scored days</dt>
+					<dd class="text-lg font-semibold tabular-nums">{metrics.moodDays}</dd>
 				</div>
 				<div>
-					<dt class="text-muted-foreground text-xs uppercase">Confidence</dt>
-					<dd class="text-lg font-semibold capitalize">{metrics.confidence}</dd>
+					<dt class="text-muted-foreground text-sm">Confidence</dt>
+					<dd class="text-lg font-semibold capitalize tabular-nums">{metrics.confidence}</dd>
 				</div>
 				<div>
-					<dt class="text-muted-foreground text-xs uppercase">Missing days</dt>
-					<dd class="font-mono text-lg font-semibold">{metrics.missingDays}</dd>
+					<dt class="text-muted-foreground text-sm">Missing days</dt>
+					<dd class="text-lg font-semibold tabular-nums">{metrics.missingDays}</dd>
 				</div>
 			</dl>
 

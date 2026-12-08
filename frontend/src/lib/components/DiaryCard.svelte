@@ -3,6 +3,8 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
+	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
+	import { Textarea } from '#lib/components/ui/textarea/index.js';
 	import { FEELINGS } from '#lib/diary-feelings.js';
 
 	type Entry = {
@@ -96,11 +98,7 @@
 			<div class="grid grid-cols-2 gap-2">
 				{#each FEELINGS as f (f)}
 					<label class="flex items-center gap-2 text-sm">
-						<input
-							type="checkbox"
-							checked={feelings.includes(f)}
-							onchange={() => toggleFeeling(f)}
-						/>
+						<Checkbox checked={feelings.includes(f)} onCheckedChange={() => toggleFeeling(f)} />
 						{f}
 					</label>
 				{/each}
@@ -109,8 +107,7 @@
 
 		<label class="flex flex-col gap-1 text-sm">
 			Notes
-			<textarea class="min-h-32 border p-2" maxlength="20000" bind:value={text} oninput={changed}
-			></textarea>
+			<Textarea class="min-h-32" maxlength={20000} bind:value={text} oninput={changed} />
 		</label>
 
 		<p class="text-muted-foreground text-xs" aria-live="polite">

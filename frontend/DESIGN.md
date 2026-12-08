@@ -247,7 +247,7 @@ These rules override the Supabase reference above wherever they conflict. They a
 - **Muted text:** the reference sets `muted-foreground` to `#1f1f1f`, which makes muted labels the same colour as body text. The dashboard uses `#5c5c5c` so labels, captions and hints still read as secondary. Contrast on `#fcfcfc` is about 6.5:1.
 - **Mint as text:** `#71e1ac` on white is about 1.6:1, so it is never used for text. Mint is for primary buttons (with `#202623` text), focus rings, chart series and status dots. Links are foreground text with an underline.
 - **Chart line:** the overview line chart uses `chart-2` (`#3981f6`, about 3.6:1 on white) instead of mint, so the line stays visible.
-- **Fonts:** Inter for headings and body. Outfit for buttons, labels and sidebar chrome (`font-ui`). Numbers use the system monospace (`font-mono`).
+- **Fonts:** Inter for headings, body and numbers (numbers use `tabular-nums` so columns line up). Outfit for buttons, labels and sidebar chrome (`font-ui`). Monospace is for code only; no `font-mono` on figures, dates or status text. The reference Do's say Outfit for headlines; the dashboard keeps Inter for headings, as the front matter and Typography section set.
 - **Dark destructive:** the reference has no dark destructive token. The dark theme uses `#e5533d`.
 
 ### Shape
@@ -257,6 +257,8 @@ These rules override the Supabase reference above wherever they conflict. They a
 
 ### Status and emphasis
 
+- **Sentence case:** labels, group headings and table headers use sentence case. No `uppercase` or letter-spaced eyebrows (the Binance look).
+- **Boxes:** every card, KPI tile, panel and bordered box uses `rounded-xl` (cards) or `rounded-lg` (inline boxes, pre blocks, delete zone), with a 1px `border-border`. Native form controls are replaced by shadcn-svelte `Checkbox` and `Textarea`; radios use `accent-primary`.
 - The consent state uses a small status dot bound to the real consent value (`bg-primary` when active, `bg-muted-foreground` otherwise), not coloured text.
 - The destructive colour is for errors and the delete zone only.
 

@@ -87,7 +87,7 @@
 {#snippet today()}
 	<section class="flex flex-col gap-2">
 		<h2 class="text-sm font-medium">Today</h2>
-		<p class="font-mono text-lg">{diary?.date ?? '-'}</p>
+		<p class="text-lg tabular-nums">{diary?.date ?? '-'}</p>
 		<p class="text-sm">
 			Mood: {diary?.mood ?? 'not set'}
 		</p>
@@ -149,23 +149,23 @@
 			</div>
 		</div>
 		<nav class="flex flex-col gap-1 p-3" aria-label="Workspace">
-			<p class="text-muted-foreground px-3 pt-2 pb-1 text-xs uppercase">Workspace</p>
+			<p class="text-muted-foreground px-3 pt-2 pb-1 text-xs">Workspace</p>
 			{#each sections.slice(0, 5) as item (item.href)}
 				<a
 					href={item.href}
 					aria-current={isCurrent(item.href) ? 'location' : undefined}
-					class={`flex items-center gap-3 px-3 py-2 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${tone(item.href)}`}
+					class={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${tone(item.href)}`}
 				>
 					{@render icon(item.icon)}
 					{item.label}
 				</a>
 			{/each}
-			<p class="text-muted-foreground px-3 pt-4 pb-1 text-xs uppercase">Settings</p>
+			<p class="text-muted-foreground px-3 pt-4 pb-1 text-xs">Settings</p>
 			{#each sections.slice(5) as item (item.href)}
 				<a
 					href={item.href}
 					aria-current={isCurrent(item.href) ? 'location' : undefined}
-					class={`flex items-center gap-3 px-3 py-2 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${tone(item.href)}`}
+					class={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${tone(item.href)}`}
 				>
 					{@render icon(item.icon)}
 					{item.label}
@@ -184,7 +184,7 @@
 					<span class="text-muted-foreground">Hermes /</span>
 					{currentLabel}
 				</p>
-				<p class="font-mono text-xs">
+				<p class="text-xs tabular-nums">
 					<span class="text-muted-foreground">Consent </span>
 					<span class="inline-flex items-center gap-1.5">
 						<span
@@ -200,7 +200,7 @@
 					<a
 						href={item.href}
 						aria-current={isCurrent(item.href) ? 'location' : undefined}
-						class={`inline-flex min-h-11 items-center px-3 text-sm whitespace-nowrap ${tone(item.href)}`}
+						class={`inline-flex min-h-11 items-center rounded-lg px-3 text-sm whitespace-nowrap ${tone(item.href)}`}
 					>
 						{item.label}
 					</a>
@@ -212,7 +212,7 @@
 			<main class="flex min-w-0 flex-1 flex-col gap-10 p-6">
 				<!-- Today, shown in the main column below xl where the right panel is hidden -->
 				<section
-					class="border-border bg-card flex flex-col gap-6 border p-6 xl:hidden"
+					class="border-border bg-card flex flex-col gap-6 rounded-xl border p-6 xl:hidden"
 					aria-label="Today"
 				>
 					{@render today()}

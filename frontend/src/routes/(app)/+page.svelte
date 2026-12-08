@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
 	import * as Card from '#lib/components/ui/card/index.js';
+	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import ChatImport from '#lib/components/ChatImport.svelte';
@@ -150,17 +151,27 @@
 	}
 </script>
 
-{#snippet kpi(label: string, value: string | number, hint: string, featured: boolean = false)}
+{#snippet kpi(
+	label: string,
+	value: string | number,
+	hint: string,
+	featured: boolean = false,
+	wide: boolean = false
+)}
 	<div
 		class={featured
-			? 'col-span-2 flex flex-col gap-2 rounded-xl border border-border p-6'
-			: 'flex flex-col gap-2 p-5'}
+			? 'col-span-2 flex flex-col gap-2 rounded-xl border border-border bg-card p-6'
+			: `${wide ? 'col-span-2 xl:col-span-1' : ''} flex flex-col gap-2 rounded-xl border border-border bg-card p-5`}
 	>
-		<p class="text-muted-foreground text-xs uppercase tracking-wide">{label}</p>
-		<p class={featured ? 'font-mono text-5xl font-semibold' : 'font-mono text-2xl font-semibold'}>
+		<p class="text-muted-foreground text-sm">{label}</p>
+		<p
+			class={featured
+				? 'text-5xl font-semibold tabular-nums'
+				: 'text-3xl font-semibold tabular-nums'}
+		>
 			{value}
 		</p>
-		<p class="text-muted-foreground text-xs">{hint}</p>
+		<p class="text-muted-foreground text-sm">{hint}</p>
 	</div>
 {/snippet}
 
@@ -177,7 +188,6 @@
 	{/if}
 
 	<div class="grid grid-cols-2 gap-4 xl:grid-cols-5">
-		{@render kpi('Diary days', data.metrics.entries, 'Days with an entry')}
 		{@render kpi(
 			'Mood mean',
 			data.metrics.meanMood === null ? '–' : `${data.metrics.meanMood} / 5`,
@@ -186,8 +196,9 @@
 				: `${data.metrics.moodDays} ${data.metrics.moodDays === 1 ? 'scored day' : 'scored days'}`,
 			true
 		)}
+		{@render kpi('Diary days', data.metrics.entries, 'Days with an entry')}
 		{@render kpi('Photos', data.photos.length, 'Saved in the vault')}
-		{@render kpi('Reports', data.reports.length, 'Monthly, quarterly, yearly')}
+		{@render kpi('Reports', data.reports.length, 'Monthly, quarterly, yearly', false, true)}
 	</div>
 
 	<div class="grid gap-4 xl:grid-cols-3">
@@ -250,7 +261,7 @@
 					<ul class="divide-border flex flex-col divide-y">
 						{#each data.reports.slice(0, 4) as report (report.kind + report.period)}
 							<li class="flex items-center justify-between gap-2 py-3 text-sm first:pt-0">
-								<span>{report.kind} · <span class="font-mono">{report.period}</span></span>
+								<span>{report.kind} · <span>{report.period}</span></span>
 								<a
 									href="#reports"
 									class="text-foreground text-xs font-medium underline underline-offset-4"
@@ -352,21 +363,32 @@
 			<fieldset class="flex flex-col gap-2">
 				<legend class="sr-only">What to delete</legend>
 				<label class="flex items-center gap-2 text-sm">
-					<input type="radio" name="kind" value="full" bind:group={kind} />
+					<input
+						type="radio"
+						class="accent-primary size-4"
+						name="kind"
+						value="full"
+						bind:group={kind}
+					/>
 					Everything in the deletion list
 				</label>
 				<label class="flex items-center gap-2 text-sm">
-					<input type="radio" name="kind" value="partial" bind:group={kind} />
+					<input
+						type="radio"
+						class="accent-primary size-4"
+						name="kind"
+						value="partial"
+						bind:group={kind}
+					/>
 					Only the categories I pick
 				</label>
 				{#if kind === 'partial'}
 					<div class="ml-6 grid grid-cols-2 gap-2">
 						{#each data.categories as category (category)}
 							<label class="flex items-center gap-2 text-sm">
-								<input
-									type="checkbox"
+								<Checkbox
 									checked={picked.includes(category)}
-									onchange={() => toggle(category)}
+									onCheckedChange={() => toggle(category)}
 								/>
 								{LABELS[category] ?? category}
 							</label>
@@ -374,13 +396,13 @@
 					</div>
 				{/if}
 				<label class="flex items-center gap-2 text-sm">
-					<input type="checkbox" bind:checked={alsoStop} />
+					<Checkbox bind:checked={alsoStop} />
 					Also stop collection
 				</label>
 			</fieldset>
 
 			{#if confirmingDelete}
-				<div class="border-destructive flex flex-col gap-3 border p-4">
+				<div class="border-destructive flex flex-col gap-3 rounded-lg border p-4">
 					<p class="text-sm">
 						Delete {scope.length}
 						{scope.length === 1 ? 'category' : 'categories'} now? Copies held by providers are not reached.

@@ -100,10 +100,10 @@
 						src={`/api/photos/${photo.id}`}
 						alt={photo.caption || 'Photo'}
 						loading="lazy"
-						class="aspect-square w-full object-cover"
+						class="aspect-square w-full rounded-lg object-cover"
 					/>
 					<figcaption class="text-sm">
-						<p class="font-mono text-xs">
+						<p class="text-xs tabular-nums">
 							{photo.date}{photo.location ? ` · ${photo.location}` : ''}
 						</p>
 						{#if photo.caption}<p class="text-muted-foreground">{photo.caption}</p>{/if}

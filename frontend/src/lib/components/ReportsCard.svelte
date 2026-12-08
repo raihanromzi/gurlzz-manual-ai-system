@@ -17,7 +17,7 @@
 			<article class="flex flex-col gap-1">
 				<h3 class="text-sm font-semibold">{report.kind} · {report.period}</h3>
 				<pre
-					class="max-h-96 overflow-auto border p-3 text-sm whitespace-pre-wrap">{report.text}</pre>
+					class="border-border max-h-96 overflow-auto rounded-lg border p-3 text-sm whitespace-pre-wrap">{report.text}</pre>
 			</article>
 		{:else}
 			<p class="text-sm text-muted-foreground">The first report appears after its period ends.</p>
