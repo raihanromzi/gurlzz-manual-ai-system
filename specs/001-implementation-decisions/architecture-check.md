@@ -732,3 +732,9 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Cause**: the card primitive used 16px padding and gaps, sections used 24px gaps, the main column 40px between blocks and 24px padding, and KPI tiles 20 to 24px padding.
 - **Fixed**: card spacing is 12px (`ui/card`, small variant 8px). The main column uses 20px gaps and 16px padding (20px on `xl`). Sections use 16px gaps. Section dividers use 16px top padding. KPI tiles use 16px padding, 6px internal gap, and 24px padding for the mood tile. The right panel is 256px wide with 16px padding.
 - **Checks**: `npm run verify` passes (156 tests). Checked in the browser as `dummy_review`: the overview is denser at 1440px, and at 375px the page does not scroll sideways.
+
+## F-100: one route per section; sidebar follows the URL (owner request 2026-12-08)
+- **Cause**: all sections were one page with `#` anchors. The scroll-spy highlighted a section only when it reached the top 20% of the window, so the last section (Security) never became current at the bottom of the page.
+- **Changed**: each section is its own page: `/` (Overview), `/diary`, `/chats`, `/photos`, `/reports`, `/her-data`, `/security`. The shared data load moved from `(app)/+page.server.ts` to `(app)/+layout.server.ts`, so every page gets the same data. The sidebar, top bar and the Today links use these paths. The current item comes from `page.url.pathname` (`aria-current="page"`), and the scroll-spy and its observer are removed.
+- **Auth**: `hooks.server.ts` guards by login state, not by path, so the new routes need no change there.
+- **Checks**: `npm run verify` passes (156 tests). Each route returns 200 for a signed-in session. The browser shows "Her data" active in the sidebar and "Hermes / Her data" in the breadcrumb on `/her-data`.

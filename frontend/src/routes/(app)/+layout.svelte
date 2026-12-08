@@ -1,46 +1,27 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	let { children } = $props();
 
-	let current = $state('overview');
-	const isCurrent = (href: string) => current === href.slice(1);
+	type Item = { href: string; label: string; icon: string };
+
+	const sections: Item[] = [
+		{ href: '/', label: 'Overview', icon: 'grid' },
+		{ href: '/diary', label: 'Diary', icon: 'book' },
+		{ href: '/chats', label: 'Chats', icon: 'chat' },
+		{ href: '/photos', label: 'Photos', icon: 'image' },
+		{ href: '/reports', label: 'Reports', icon: 'file' },
+		{ href: '/her-data', label: 'Her data', icon: 'shield' },
+		{ href: '/security', label: 'Security', icon: 'key' }
+	];
+
+	// Each section is its own page, so the current one is the page the URL names.
+	const isCurrent = (href: string) => page.url.pathname === href;
 	const tone = (href: string) =>
 		isCurrent(href)
 			? 'bg-sidebar-accent text-sidebar-accent-foreground'
 			: 'text-sidebar-foreground';
 
-	onMount(() => {
-		const hash = location.hash.slice(1);
-		if (hash) current = hash;
-		const targets = sections
-			.map((s) => document.getElementById(s.href.slice(1)))
-			.filter((el): el is HTMLElement => el !== null);
-		const observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) if (entry.isIntersecting) current = entry.target.id;
-			},
-			{ rootMargin: '-20% 0px -70% 0px' }
-		);
-		targets.forEach((el) => observer.observe(el));
-		return () => observer.disconnect();
-	});
-
-	type Item = { href: string; label: string; icon: string };
-
-	const sections: Item[] = [
-		{ href: '#overview', label: 'Overview', icon: 'grid' },
-		{ href: '#diary', label: 'Diary', icon: 'book' },
-		{ href: '#chats', label: 'Chats', icon: 'chat' },
-		{ href: '#photos', label: 'Photos', icon: 'image' },
-		{ href: '#reports', label: 'Reports', icon: 'file' },
-		{ href: '#her-data', label: 'Her data', icon: 'shield' },
-		{ href: '#security', label: 'Security', icon: 'key' }
-	];
-
-	const currentLabel = $derived(
-		sections.find((s) => s.href.slice(1) === current)?.label ?? 'Overview'
-	);
+	const currentLabel = $derived(sections.find((s) => isCurrent(s.href))?.label ?? 'Overview');
 
 	const consent = $derived(page.data.consent?.state ?? 'unknown');
 	const diary = $derived(page.data.diary);
@@ -92,7 +73,7 @@
 			Mood: {diary?.mood ?? 'not set'}
 		</p>
 		<p class="text-sm">Feelings: {diary?.feelings?.length ?? 0} selected</p>
-		<a href="#diary" class="text-foreground text-sm font-medium underline underline-offset-4">
+		<a href="/diary" class="text-foreground text-sm font-medium underline underline-offset-4">
 			Open diary
 		</a>
 	</section>
@@ -114,7 +95,7 @@
 		<h2 class="text-sm font-medium">Latest report</h2>
 		{#if latestReport}
 			<p class="text-sm">{latestReport.kind} · {latestReport.period}</p>
-			<a href="#reports" class="text-foreground text-sm font-medium underline underline-offset-4">
+			<a href="/reports" class="text-foreground text-sm font-medium underline underline-offset-4">
 				Read report
 			</a>
 		{:else}
@@ -125,7 +106,7 @@
 	<section class="border-border flex flex-col gap-2 border-t pt-4">
 		<h2 class="text-sm font-medium">Passkeys</h2>
 		<p class="text-sm">{passkeyCount} registered</p>
-		<a href="#security" class="text-foreground text-sm font-medium underline underline-offset-4">
+		<a href="/security" class="text-foreground text-sm font-medium underline underline-offset-4">
 			Manage passkeys
 		</a>
 	</section>
@@ -153,7 +134,7 @@
 			{#each sections.slice(0, 5) as item (item.href)}
 				<a
 					href={item.href}
-					aria-current={isCurrent(item.href) ? 'location' : undefined}
+					aria-current={isCurrent(item.href) ? 'page' : undefined}
 					class={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${tone(item.href)}`}
 				>
 					{@render icon(item.icon)}
@@ -164,7 +145,7 @@
 			{#each sections.slice(5) as item (item.href)}
 				<a
 					href={item.href}
-					aria-current={isCurrent(item.href) ? 'location' : undefined}
+					aria-current={isCurrent(item.href) ? 'page' : undefined}
 					class={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${tone(item.href)}`}
 				>
 					{@render icon(item.icon)}
@@ -199,7 +180,7 @@
 				{#each sections as item (item.href)}
 					<a
 						href={item.href}
-						aria-current={isCurrent(item.href) ? 'location' : undefined}
+						aria-current={isCurrent(item.href) ? 'page' : undefined}
 						class={`inline-flex min-h-11 items-center rounded-lg px-3 text-sm whitespace-nowrap ${tone(item.href)}`}
 					>
 						{item.label}

@@ -1,4 +1,4 @@
-import type { PageServerLoad } from './$types';
+import type { LayoutServerLoad } from './$types';
 import { loadState } from '../../lib/server/auth/passkey-state';
 import { CONSENT_TEXT_VERSION, DELETION_CATEGORIES } from '../../lib/server/consent/consent';
 import { readConsent } from '../../lib/server/consent/store';
@@ -12,7 +12,7 @@ import { REMINDER_FILE } from '../../lib/server/deletion/config';
 import { listEntries, loadEntry } from '../../lib/server/diary/diary';
 import { listPhotos } from '../../lib/server/photos/store';
 
-export const load: PageServerLoad = () => {
+export const load: LayoutServerLoad = () => {
 	const passkeys = loadState().passkeys.map((p) => ({
 		id: p.id,
 		label: p.label,
