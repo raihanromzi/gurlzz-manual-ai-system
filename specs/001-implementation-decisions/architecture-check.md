@@ -727,3 +727,8 @@ so remote functions are not selected. See [research.md](research.md), Decision 1
 - **Components**: the diary notes field is now the shadcn-svelte `Textarea`, and feeling and delete checkboxes are `Checkbox`. Radios use `accent-primary`. `ui/checkbox` and `ui/textarea` were added by hand because the CLI's dependency install failed (`EALLOWSCRIPTS`); `ui/checkbox` uses an inline SVG tick, not `@lucide/svelte`. `lib/utils.ts` gained the shadcn prop helper types.
 - **DESIGN.md**: the project rules no longer ask for monospace numbers. They now state sentence case, the box rule, and the form-control rule.
 - **Checks**: `npm run verify` passes (0 errors, 156 tests). Checked in the browser as `dummy_review` at 1440px and 375px: no horizontal scroll at 375px and no gaps in the KPI rows.
+
+## F-99: compact spacing across the dashboard (owner request 2026-12-08)
+- **Cause**: the card primitive used 16px padding and gaps, sections used 24px gaps, the main column 40px between blocks and 24px padding, and KPI tiles 20 to 24px padding.
+- **Fixed**: card spacing is 12px (`ui/card`, small variant 8px). The main column uses 20px gaps and 16px padding (20px on `xl`). Sections use 16px gaps. Section dividers use 16px top padding. KPI tiles use 16px padding, 6px internal gap, and 24px padding for the mood tile. The right panel is 256px wide with 16px padding.
+- **Checks**: `npm run verify` passes (156 tests). Checked in the browser as `dummy_review`: the overview is denser at 1440px, and at 375px the page does not scroll sideways.

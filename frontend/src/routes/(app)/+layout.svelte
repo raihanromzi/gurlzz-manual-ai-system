@@ -97,7 +97,7 @@
 		</a>
 	</section>
 
-	<section class="border-border flex flex-col gap-2 border-t pt-6">
+	<section class="border-border flex flex-col gap-2 border-t pt-4">
 		<h2 class="text-sm font-medium">Reminders</h2>
 		{#if reminders.length}
 			<ul class="flex flex-col gap-2 text-sm">
@@ -110,7 +110,7 @@
 		{/if}
 	</section>
 
-	<section class="border-border flex flex-col gap-2 border-t pt-6">
+	<section class="border-border flex flex-col gap-2 border-t pt-4">
 		<h2 class="text-sm font-medium">Latest report</h2>
 		{#if latestReport}
 			<p class="text-sm">{latestReport.kind} · {latestReport.period}</p>
@@ -122,7 +122,7 @@
 		{/if}
 	</section>
 
-	<section class="border-border flex flex-col gap-2 border-t pt-6">
+	<section class="border-border flex flex-col gap-2 border-t pt-4">
 		<h2 class="text-sm font-medium">Passkeys</h2>
 		<p class="text-sm">{passkeyCount} registered</p>
 		<a href="#security" class="text-foreground text-sm font-medium underline underline-offset-4">
@@ -177,7 +177,7 @@
 	<div class="flex min-w-0 flex-1 flex-col">
 		<!-- Top bar -->
 		<header
-			class="border-border bg-background sticky top-0 z-10 flex flex-col gap-2 border-b px-6 py-3 md:flex-row md:items-center md:justify-between md:gap-4"
+			class="border-border bg-background sticky top-0 z-10 flex flex-col gap-2 border-b px-4 py-2.5 xl:px-5 md:flex-row md:items-center md:justify-between md:gap-4"
 		>
 			<div class="flex items-center justify-between gap-4 md:flex-1">
 				<p class="text-sm">
@@ -209,10 +209,10 @@
 		</header>
 
 		<div class="flex min-w-0 flex-1">
-			<main class="flex min-w-0 flex-1 flex-col gap-10 p-6">
+			<main class="flex min-w-0 flex-1 flex-col gap-5 p-4 xl:p-5">
 				<!-- Today, shown in the main column below xl where the right panel is hidden -->
 				<section
-					class="border-border bg-card flex flex-col gap-6 rounded-xl border p-6 xl:hidden"
+					class="border-border bg-card flex flex-col gap-4 rounded-xl border p-4 xl:hidden"
 					aria-label="Today"
 				>
 					{@render today()}
@@ -222,7 +222,7 @@
 
 			<!-- Right panel -->
 			<aside
-				class="border-border bg-card hidden w-72 shrink-0 flex-col gap-6 border-l p-6 xl:flex"
+				class="border-border bg-card hidden w-64 shrink-0 flex-col gap-4 border-l p-4 xl:flex"
 				aria-label="Today"
 			>
 				{@render today()}

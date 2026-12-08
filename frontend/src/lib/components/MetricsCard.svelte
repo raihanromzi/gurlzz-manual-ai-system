@@ -12,7 +12,7 @@
 			From your own diary only. Missing days are not counted as zero.
 		</Card.Description>
 	</Card.Header>
-	<Card.Content class="flex flex-col gap-5 text-sm">
+	<Card.Content class="flex flex-col gap-4 text-sm">
 		{#if metrics.entries === 0}
 			<p class="text-muted-foreground">No diary entries yet.</p>
 		{:else}

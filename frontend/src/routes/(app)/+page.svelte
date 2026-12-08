@@ -160,13 +160,13 @@
 )}
 	<div
 		class={featured
-			? 'col-span-2 flex flex-col gap-2 rounded-xl border border-border bg-card p-6'
-			: `${wide ? 'col-span-2 xl:col-span-1' : ''} flex flex-col gap-2 rounded-xl border border-border bg-card p-5`}
+			? 'col-span-2 flex flex-col gap-1.5 rounded-xl border border-border bg-card p-5'
+			: `${wide ? 'col-span-2 xl:col-span-1' : ''} flex flex-col gap-1.5 rounded-xl border border-border bg-card p-4`}
 	>
 		<p class="text-muted-foreground text-sm">{label}</p>
 		<p
 			class={featured
-				? 'text-5xl font-semibold tabular-nums'
+				? 'text-4xl font-semibold tabular-nums'
 				: 'text-3xl font-semibold tabular-nums'}
 		>
 			{value}
@@ -175,7 +175,7 @@
 	</div>
 {/snippet}
 
-<section id="overview" class="scroll-mt-20 flex flex-col gap-6">
+<section id="overview" class="scroll-mt-20 flex flex-col gap-4">
 	<div>
 		<h1 class="text-2xl font-semibold">Overview</h1>
 		<p class="text-muted-foreground text-sm">
@@ -187,7 +187,7 @@
 		<ReminderCard messages={data.reminders} />
 	{/if}
 
-	<div class="grid grid-cols-2 gap-4 xl:grid-cols-5">
+	<div class="grid grid-cols-2 gap-3 xl:grid-cols-5">
 		{@render kpi(
 			'Mood mean',
 			data.metrics.meanMood === null ? '–' : `${data.metrics.meanMood} / 5`,
@@ -281,7 +281,7 @@
 	</div>
 </section>
 
-<section id="diary" class="scroll-mt-20 grid gap-6 xl:grid-cols-5">
+<section id="diary" class="scroll-mt-20 grid gap-4 xl:grid-cols-5">
 	<div class="xl:col-span-3">
 		<DiaryCard entry={data.diary} />
 	</div>
@@ -290,7 +290,7 @@
 	</div>
 </section>
 
-<section id="chats" class="scroll-mt-20 grid gap-6 xl:grid-cols-2">
+<section id="chats" class="scroll-mt-20 grid gap-4 xl:grid-cols-2">
 	<ChatImport />
 	<ReminderSettingsCard
 		enabled={data.reminderSettings.enabled}
@@ -306,7 +306,7 @@
 	<ReportsCard reports={data.reports} />
 </section>
 
-<section id="her-data" class="scroll-mt-20 grid gap-6 xl:grid-cols-2">
+<section id="her-data" class="scroll-mt-20 grid gap-4 xl:grid-cols-2">
 	<Card.Root>
 		<Card.Header>
 			<Card.Title>Her data</Card.Title>
@@ -315,7 +315,7 @@
 				affected.
 			</Card.Description>
 		</Card.Header>
-		<Card.Content class="flex flex-col gap-5">
+		<Card.Content class="flex flex-col gap-4">
 			{#if consentError}
 				<Alert.Root variant="destructive">
 					<Alert.Description>{consentError}</Alert.Description>
