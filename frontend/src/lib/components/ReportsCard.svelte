@@ -9,8 +9,7 @@
 	<Card.Header>
 		<Card.Title>Reports</Card.Title>
 		<Card.Description>
-			Saved monthly, quarterly and yearly reports, shown as plain text. Reports are written only
-			while consent is active.
+			Monthly, quarterly and yearly reports, as plain text. Written only while consent is active.
 		</Card.Description>
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-4">

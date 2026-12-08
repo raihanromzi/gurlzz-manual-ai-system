@@ -150,10 +150,16 @@
 	}
 </script>
 
-{#snippet kpi(label: string, value: string | number, hint: string, tone?: string)}
-	<div class="flex flex-col gap-2 p-5">
+{#snippet kpi(label: string, value: string | number, hint: string, featured: boolean = false)}
+	<div
+		class={featured
+			? 'col-span-2 flex flex-col gap-2 rounded-xl border border-border p-6'
+			: 'flex flex-col gap-2 p-5'}
+	>
 		<p class="text-muted-foreground text-xs uppercase tracking-wide">{label}</p>
-		<p class={`font-mono text-3xl font-semibold ${tone ?? ''}`}>{value}</p>
+		<p class={featured ? 'font-mono text-5xl font-semibold' : 'font-mono text-2xl font-semibold'}>
+			{value}
+		</p>
 		<p class="text-muted-foreground text-xs">{hint}</p>
 	</div>
 {/snippet}
@@ -170,14 +176,15 @@
 		<ReminderCard messages={data.reminders} />
 	{/if}
 
-	<div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
+	<div class="grid grid-cols-2 gap-4 xl:grid-cols-5">
 		{@render kpi('Diary days', data.metrics.entries, 'Days with an entry')}
 		{@render kpi(
 			'Mood mean',
 			data.metrics.meanMood === null ? '–' : `${data.metrics.meanMood} / 5`,
 			data.metrics.meanMood === null
 				? 'Too few scored days'
-				: `${data.metrics.moodDays} ${data.metrics.moodDays === 1 ? 'scored day' : 'scored days'}`
+				: `${data.metrics.moodDays} ${data.metrics.moodDays === 1 ? 'scored day' : 'scored days'}`,
+			true
 		)}
 		{@render kpi('Photos', data.photos.length, 'Saved in the vault')}
 		{@render kpi('Reports', data.reports.length, 'Monthly, quarterly, yearly')}
